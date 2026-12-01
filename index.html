@@ -171,6 +171,13 @@
   .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
   .tr{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
   .tr b{display:block;font-size:15px;margin-bottom:5px}
+  /* PARTENAIRES : un cadre par partenaire. Logo : <img src="assets/partners/xxx.png" alt="Nom"> à la place du <span class="ph">. */
+  .partners{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin-top:36px}
+  .partner{width:240px;max-width:100%;height:120px;display:flex;align-items:center;justify-content:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;transition:border-color .25s ease,transform .25s ease}
+  .partner:hover{border-color:var(--line2);transform:translateY(-2px)}
+  .partner img{max-width:100%;max-height:64px;object-fit:contain;filter:grayscale(1) brightness(1.7);opacity:.85;transition:filter .25s ease,opacity .25s ease}
+  .partner:hover img{filter:none;opacity:1}
+  .partner .ph{font-size:19px;font-weight:800;letter-spacing:3px;color:var(--muted)}
   .tr span{color:var(--muted);font-size:13.5px;line-height:1.5}
 
   /* BETA */
@@ -375,6 +382,18 @@ des outils</span> <span data-fr="rapides" data-en="fast">rapides</span>
       <div class="tr"><b data-fr="Windows &amp; macOS" data-en="Windows &amp; macOS">Windows &amp; macOS</b><span data-fr="Des applications desktop, pensées pour fonctionner sur les deux plateformes." data-en="Desktop apps, built to run on both platforms.">Des applications desktop, pensées pour fonctionner sur les deux plateformes.</span></div>
       <div class="tr"><b data-fr="Pensés pour aller vite" data-en="Built for speed">Pensés pour aller vite</b><span data-fr="Des interfaces épurées, sans détour : moins de clics, plus de temps pour créer." data-en="Clean, no-nonsense interfaces: fewer clicks, more time to create.">Des interfaces épurées, sans détour : moins de clics, plus de temps pour créer.</span></div>
       <div class="tr"><b data-fr="Une communauté à l'écoute" data-en="A community that listens">Une communauté à l'écoute</b><span data-fr="Sur Discord, vos retours façonnent directement les prochains outils." data-en="On Discord, your feedback directly shapes the next tools.">Sur Discord, vos retours façonnent directement les prochains outils.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTENAIRES : logos dans assets/partners/ (gris au repos, en couleur au survol) -->
+<section id="partners" class="reveal">
+  <div class="wrap">
+    <div class="eyebrow" data-fr="Partenaires" data-en="Partners">Partenaires</div>
+    <div class="h2" data-fr="Ils nous soutiennent" data-en="They support us">Ils nous soutiennent</div>
+    <div class="partners">
+      <div class="partner" title="CINELOC"><img src="assets/partners/cineloc.png" alt="CINELOC" width="502" height="129" loading="lazy" /></div>
+      <div class="partner" title="Upfull"><img src="assets/partners/upfull.png" alt="Upfull" width="600" height="166" loading="lazy" /></div>
     </div>
   </div>
 </section>
