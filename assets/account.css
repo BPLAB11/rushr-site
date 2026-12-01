@@ -407,3 +407,5 @@ span[data-icon]{display:inline-flex;align-items:center;justify-content:center;fl
 .btn-dl.rushr:hover,.btn-dl.rushr:focus-visible{background:var(--rushr);color:var(--rushr-foreground)}
 /* Logo du logiciel (Mes produits) à la place de l'icône. */
 .prod-logo{width:40px;height:36px;display:flex;align-items:center;justify-content:center;flex:none}.prod-logo img{width:40px;height:auto;display:block}
+.bill-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.hint.warn{color:var(--warning)}

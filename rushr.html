@@ -299,6 +299,15 @@
   .foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;width:100%;font-size:12.5px;padding-top:6px}
   .foot-links a{color:var(--muted)}
   .foot-links a:hover{color:var(--text)}
+  /* Tarifs : affichés seulement quand une formule est en vente (billing_plans.on_sale) */
+  .price-card{max-width:440px;margin:36px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:32px;text-align:left}
+  .price-card .p-name{font-weight:700;font-size:15px;color:var(--muted)}
+  .price-card .p-amount{font-family:'Space Grotesk','Inter',sans-serif;font-size:44px;font-weight:700;letter-spacing:-1px;margin-top:6px}
+  .price-card .p-amount small{font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:4px}
+  .price-card ul{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:10px;font-size:14.5px}
+  .price-card li{display:flex;gap:10px}.price-card li::before{content:'';flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-top:8px}
+  .price-card .btn{width:100%;justify-content:center;padding:13px}
+  .price-card .p-note{font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.55}
 </style>
 <script src="assets/consent.js" defer></script>
 <link rel="canonical" href="https://thebackpacklab.com/rushr" />
@@ -499,6 +508,25 @@
   </div>
 </section>
 
+<section id="tarifs" class="beta reveal" data-pricing hidden>
+  <div class="wrap">
+    <div class="eyebrow" data-fr="Tarif" data-en="Pricing">Tarif</div>
+    <div class="h2" data-fr="Une licence, tout RUSHR" data-en="One license, all of RUSHR">Une licence, tout RUSHR</div>
+    <div class="price-card">
+      <div class="p-name" data-price-label>Licence annuelle</div>
+      <div class="p-amount"><span data-price-amount>49 €</span><small data-fr="TTC / an" data-en="incl. VAT / year">TTC / an</small></div>
+      <ul>
+        <li data-fr="2 ordinateurs, Windows ou macOS" data-en="2 computers, Windows or macOS">2 ordinateurs, Windows ou macOS</li>
+        <li data-fr="Toutes les mises à jour pendant l'abonnement" data-en="Every update during the subscription">Toutes les mises à jour pendant l'abonnement</li>
+        <li data-fr="Fonctionne hors ligne jusqu'à 30 jours" data-en="Works offline for up to 30 days">Fonctionne hors ligne jusqu'à 30 jours</li>
+        <li data-fr="Renouvellement automatique, résiliable à tout moment depuis ton compte" data-en="Renews automatically, cancel anytime from your account">Renouvellement automatique, résiliable à tout moment depuis ton compte</li>
+      </ul>
+      <a class="btn btn-primary" data-price-buy href="account?subscribe=rushr_annual&amp;mode=signup" data-fr="S'abonner" data-en="Subscribe">S'abonner</a>
+      <p class="p-note" data-fr="Paiement sécurisé par Stripe. Facture disponible dans ton espace client. La licence étant livrée immédiatement, le droit de rétractation de 14 jours ne s'applique plus une fois l'abonnement validé." data-en="Secure payment by Stripe. Invoice available in your account. Because the license is delivered immediately, the 14-day withdrawal right no longer applies once you subscribe.">Paiement sécurisé par Stripe. Facture disponible dans ton espace client. La licence étant livrée immédiatement, le droit de rétractation de 14 jours ne s'applique plus une fois l'abonnement validé.</p>
+    </div>
+  </div>
+</section>
+
 <section id="beta" class="beta reveal" style="background:#0E131A">
   <div class="wrap">
     <div class="eyebrow" data-fr="Programme beta" data-en="Beta program">Programme beta</div>
@@ -560,6 +588,15 @@
   var SUPABASE_URL="https://vztqykihtnkscwcodkyf.supabase.co";
   var SUPABASE_KEY="sb_publishable_z37RvcwDHOhoyS7GQIxn8Q_ZOifPQ4l";
   var SB=window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  // Tarifs : la section n'apparaît que si une formule RUSHR est en vente (billing_plans.on_sale).
+  SB.from('billing_plans').select('id,label_fr,label_en,amount_cents,currency').eq('product','RUSHR').eq('on_sale',true).order('sort').limit(1).then(function(r){
+    var p=r&&r.data&&r.data[0], sec=document.querySelector('[data-pricing]'); if(!p||!sec) return;
+    var en=document.documentElement.lang==='en';
+    try{ sec.querySelector('[data-price-amount]').textContent=new Intl.NumberFormat(en?'en-IE':'fr-FR',{style:'currency',currency:p.currency||'EUR',maximumFractionDigits:(p.amount_cents%100)?2:0}).format(p.amount_cents/100); }catch(e){}
+    var lb=sec.querySelector('[data-price-label]'); lb.setAttribute('data-fr',p.label_fr); lb.setAttribute('data-en',p.label_en); lb.textContent=en?p.label_en:p.label_fr;
+    sec.querySelector('[data-price-buy]').setAttribute('href','account?subscribe='+encodeURIComponent(p.id)+'&mode=signup');
+    sec.hidden=false; sec.classList.add('visible');
+  },function(){});
 
   (function(){
     var sid = sessionStorage.getItem('bpl_sid');

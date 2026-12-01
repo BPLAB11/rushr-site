@@ -56,7 +56,7 @@ fr:{
  key_title:'Ajouter une clé de licence',key_d:'Associe une licence à ton compte avec sa clé.',key_label:'Clé de licence',key_hint:"Tu la trouves dans l'email reçu ou dans l'application.",key_add:'Ajouter',
  key_ok:'Licence ajoutée',key_ok_d:'Elle est maintenant liée à ton compte.',key_err_nf:'Clé introuvable. Vérifie qu\'elle est correcte.',key_err_claimed:'Cette clé est déjà liée à un autre compte.',key_err:"Impossible d'ajouter la clé, réessaie.",key_err_empty:'Entre une clé de licence.',
  cancel:'Annuler',close:'Fermer',save:'Enregistrer',saved:'Enregistré',
- pur_t:'Aucun achat pour le moment',pur_d:'Tes commandes et tes factures apparaîtront ici.',soon:'Bientôt',pur_orders:'Commandes boutique',pur_shop:'Voir la boutique',pur_lics:'Licences logicielles',pur_free:'Bêta gratuite',pur_lic_none:'Aucune licence pour le moment.',pur_invoice:'Demander la facture',pur_invoice_d:'Besoin d’une facture ? Demande-la au support avec la référence de la commande, on te l’envoie par e-mail.',pur_track:'Suivre le colis',pur_items:'{n} article(s)',pur_shipping:'Livraison',pur_total:'Total',pur_mug:'Mug n°{id}',pur_apparel:'Hoodie n°{id}',ost_paid:'Payée',ost_review:'En préparation',ost_fulfilling:'En production',ost_shipped:'Expédiée',ost_delivered:'Livrée',ost_failed:'Échouée',ost_fulfilment_error:'En cours de traitement',ost_canceled:'Annulée',ost_refunded:'Remboursée',hist_title:'Historique des versions',hist_none:'L’historique apparaîtra ici à chaque nouvelle version.',guide_btn:'Guide d’installation',news_title:'Nouveautés',news_d:'La dernière version de tes logiciels.',news_see:'Voir l’historique',orders_title:'Dernières commandes',orders_see:'Tout voir',
+ pur_t:'Aucun achat pour le moment',pur_d:'Tes commandes et tes factures apparaîtront ici.',soon:'Bientôt',pur_orders:'Commandes boutique',bill_invoices:'Factures',bill_invoice_dl:'Télécharger',bill_invoice_view:'Voir',bill_sub_active:'Abonnement annuel · renouvellement le {d}',bill_sub_ending:'Abonnement résilié · accès jusqu’au {d}',bill_sub_pastdue:'Paiement refusé : mets à jour ta carte pour garder RUSHR',bill_sub_ended:'Abonnement terminé',bill_manage:'Gérer l’abonnement',bill_subscribe:'Passer à la licence annuelle · {p}',bill_per_year:'{p} / an',bill_redirect:'Redirection vers le paiement sécurisé…',bill_err:'Le paiement n’est pas disponible pour le moment. Réessaie plus tard ou écris au support.',bill_ok_t:'Paiement reçu',bill_ok_d:'Ta licence annuelle est activée. Elle apparaît dans Mes licences.',bill_wait_d:'Paiement reçu, ta licence s’active dans quelques secondes.',bill_ttc:'TTC',pur_shop:'Voir la boutique',pur_lics:'Licences logicielles',pur_free:'Bêta gratuite',pur_annual:'Abonnement annuel',pur_lic_none:'Aucune licence pour le moment.',pur_invoice:'Demander la facture',pur_invoice_d:'Besoin d’une facture ? Demande-la au support avec la référence de la commande, on te l’envoie par e-mail.',pur_track:'Suivre le colis',pur_items:'{n} article(s)',pur_shipping:'Livraison',pur_total:'Total',pur_mug:'Mug n°{id}',pur_apparel:'Hoodie n°{id}',ost_paid:'Payée',ost_review:'En préparation',ost_fulfilling:'En production',ost_shipped:'Expédiée',ost_delivered:'Livrée',ost_failed:'Échouée',ost_fulfilment_error:'En cours de traitement',ost_canceled:'Annulée',ost_refunded:'Remboursée',hist_title:'Historique des versions',hist_none:'L’historique apparaîtra ici à chaque nouvelle version.',guide_btn:'Guide d’installation',news_title:'Nouveautés',news_d:'La dernière version de tes logiciels.',news_see:'Voir l’historique',orders_title:'Dernières commandes',orders_see:'Tout voir',
  pf_title:'Profil',pf_d:'Ces informations sont visibles uniquement par toi.',pf_name:'Nom',pf_name_ph:'Ton nom',pf_email:'Email',pf_email_hint:"Pour changer d'adresse, utilise la carte Sécurité.",
  pf_phone:'Téléphone',pf_phone_ph:'+33 6 12 34 56 78',pf_company:'Société / activité',pf_company_ph:'Ta société ou ta chaîne',pf_phone_err:'Numéro invalide : chiffres, espaces et + ( ) . - uniquement.',
  su_2fa:'Activer la double authentification par e-mail (recommandé)',
@@ -129,7 +129,7 @@ en:{
  key_title:'Add a license key',key_d:'Link a license to your account with its key.',key_label:'License key',key_hint:'You can find it in the email you received or in the app.',key_add:'Add',
  key_ok:'License added',key_ok_d:'It is now linked to your account.',key_err_nf:'Key not found. Please check it.',key_err_claimed:'This key is already linked to another account.',key_err:'Could not add the key, please retry.',key_err_empty:'Enter a license key.',
  cancel:'Cancel',close:'Close',save:'Save',saved:'Saved',
- pur_t:'No purchase yet',pur_d:'Your orders and invoices will show up here.',soon:'Soon',pur_orders:'Shop orders',pur_shop:'Visit the shop',pur_lics:'Software licenses',pur_free:'Free beta',pur_lic_none:'No license yet.',pur_invoice:'Request the invoice',pur_invoice_d:'Need an invoice? Ask support with the order reference and we will email it to you.',pur_track:'Track the parcel',pur_items:'{n} item(s)',pur_shipping:'Shipping',pur_total:'Total',pur_mug:'Mug #{id}',pur_apparel:'Hoodie #{id}',ost_paid:'Paid',ost_review:'Being prepared',ost_fulfilling:'In production',ost_shipped:'Shipped',ost_delivered:'Delivered',ost_failed:'Failed',ost_fulfilment_error:'Being processed',ost_canceled:'Canceled',ost_refunded:'Refunded',hist_title:'Version history',hist_none:'The history will show up here with each new version.',guide_btn:'Install guide',news_title:'What’s new',news_d:'The latest version of your software.',news_see:'See the history',orders_title:'Latest orders',orders_see:'See all',
+ pur_t:'No purchase yet',pur_d:'Your orders and invoices will show up here.',soon:'Soon',pur_orders:'Shop orders',bill_invoices:'Invoices',bill_invoice_dl:'Download',bill_invoice_view:'View',bill_sub_active:'Annual subscription · renews on {d}',bill_sub_ending:'Subscription canceled · access until {d}',bill_sub_pastdue:'Payment declined: update your card to keep RUSHR',bill_sub_ended:'Subscription ended',bill_manage:'Manage subscription',bill_subscribe:'Get the annual license · {p}',bill_per_year:'{p} / year',bill_redirect:'Taking you to secure checkout…',bill_err:'Payment is not available right now. Try again later or write to support.',bill_ok_t:'Payment received',bill_ok_d:'Your annual license is active. It shows up in My licenses.',bill_wait_d:'Payment received, your license activates in a few seconds.',bill_ttc:'incl. VAT',pur_shop:'Visit the shop',pur_lics:'Software licenses',pur_free:'Free beta',pur_annual:'Annual subscription',pur_lic_none:'No license yet.',pur_invoice:'Request the invoice',pur_invoice_d:'Need an invoice? Ask support with the order reference and we will email it to you.',pur_track:'Track the parcel',pur_items:'{n} item(s)',pur_shipping:'Shipping',pur_total:'Total',pur_mug:'Mug #{id}',pur_apparel:'Hoodie #{id}',ost_paid:'Paid',ost_review:'Being prepared',ost_fulfilling:'In production',ost_shipped:'Shipped',ost_delivered:'Delivered',ost_failed:'Failed',ost_fulfilment_error:'Being processed',ost_canceled:'Canceled',ost_refunded:'Refunded',hist_title:'Version history',hist_none:'The history will show up here with each new version.',guide_btn:'Install guide',news_title:'What’s new',news_d:'The latest version of your software.',news_see:'See the history',orders_title:'Latest orders',orders_see:'See all',
  pf_title:'Profile',pf_d:'This information is only visible to you.',pf_name:'Name',pf_name_ph:'Your name',pf_email:'Email',pf_email_hint:'To change your address, use the Security card.',
  pf_phone:'Phone',pf_phone_ph:'+33 6 12 34 56 78',pf_company:'Company / activity',pf_company_ph:'Your company or channel',pf_phone_err:'Invalid number: digits, spaces and + ( ) . - only.',
  su_2fa:'Enable email two-step verification (recommended)',
@@ -756,8 +756,37 @@ function productCard(l){
     +(ver?'<span class="badge badge-secondary">v'+esc(ver)+'</span>':'')+'</div>'
     +(btns?'<div class="row" style="margin-top:14px;flex-wrap:wrap;gap:8px">'+btns+(rushr?'<a class="btn btn-ghost" href="guide">'+icon('info')+'<span>'+esc(t('guide_btn'))+'</span></a>':'')+'</div>'
       :(S.versions?'<p class="hint" style="margin-top:12px">'+esc(t('prod_no_build'))+'</p>':''))
+    +(rushr?billingBlock('RUSHR'):'')
     +(rushr?historyBlock('RUSHR'):'')
     +'</div></article>';
+}
+
+/* ---- Abonnement (Stripe) ---- */
+function billingBlock(product){
+  var sub=subFor(product), plan=planFor(product);
+  if(sub){
+    var d=esc(fmtDate(sub.current_period_end)), txt, cls='hint';
+    if(sub.status==='past_due'||sub.status==='unpaid'){ txt=t('bill_sub_pastdue'); cls='hint warn'; }
+    else if(sub.status==='canceled'||sub.status==='incomplete_expired') txt=t('bill_sub_ended');
+    else if(sub.cancel_at_period_end) txt=t('bill_sub_ending',{d:fmtDate(sub.current_period_end)});
+    else txt=t('bill_sub_active',{d:fmtDate(sub.current_period_end)});
+    return '<div class="bill-row"><span class="'+cls+'">'+esc(txt)+'</span><button type="button" class="btn btn-outline btn-sm" data-action="billing-portal">'+esc(t('bill_manage'))+'</button></div>';
+  }
+  if(plan){
+    var price=money(plan.amount_cents,plan.currency);
+    return '<div class="bill-row"><span class="hint">'+esc(t('bill_per_year',{p:price}))+' '+esc(t('bill_ttc'))+'</span><button type="button" class="btn btn-primary btn-sm" data-action="subscribe" data-plan="'+esc(plan.id)+'">'+esc(t('bill_subscribe',{p:price}))+'</button></div>';
+  }
+  return '';
+}
+function invoicesBlock(){
+  var inv=(S.invoices||[]).filter(function(i){return i.status==='paid'||i.status==='open';});
+  if(!inv.length) return '';
+  return '<div class="card-title" style="margin:26px 0 10px">'+esc(t('bill_invoices'))+'</div><div class="card card-flush">'+inv.map(function(i){
+    var pdf=safeUrl(i.invoice_pdf), view=safeUrl(i.hosted_invoice_url);
+    return '<div class="list-row"><span class="ico-box rushr">'+icon('key')+'</span><div class="lr-main"><div class="lr-title"><span class="mono" style="font-size:13px">'+esc(i.number||'—')+'</span>'+(i.status==='open'?'<span class="badge badge-warning">'+esc(t('bill_sub_pastdue').split(':')[0])+'</span>':'')+'</div><div class="lr-sub">'+esc(fmtDate(i.created_at))+' · RUSHR</div></div>'
+      +'<div style="text-align:right;flex:none"><div style="font-weight:600">'+esc(money(i.amount_paid,i.currency))+'</div>'
+      +(pdf?'<a class="hint link" href="'+esc(pdf)+'" target="_blank" rel="noopener noreferrer">'+esc(t('bill_invoice_dl'))+'</a>':(view?'<a class="hint link" href="'+esc(view)+'" target="_blank" rel="noopener noreferrer">'+esc(t('bill_invoice_view'))+'</a>':''))+'</div></div>';
+  }).join('')+'</div>';
 }
 
 /* ---- Historique des versions (une ligne par version, plateformes regroupées) ---- */
@@ -802,11 +831,12 @@ function renderPurchases(){
   var licHtml=lics.length?'<div class="card card-flush">'+lics.map(function(l){
       var free=/beta/i.test(String(l.plan||''))||/^BETA/i.test(String(l.license_key||''));
       return '<div class="list-row"><span class="ico-box '+(isRushr(l.product)?'rushr':'green')+'">'+icon('key')+'</span><div class="lr-main"><div class="lr-title">'+productBadge(l)+(l.plan?'<span class="muted" style="font-size:12.5px">'+esc(l.plan)+'</span>':'')+'</div><div class="lr-sub">'+esc(fmtDate(l.created_at))+'</div></div>'
-        +'<div style="font-weight:600;flex:none">'+esc(free?t('pur_free'):'—')+'</div></div>';
+        +'<div style="font-weight:600;flex:none">'+esc(free?t('pur_free'):(String(l.plan||'').toUpperCase()==='ANNUAL'?t('pur_annual'):'—'))+'</div></div>';
     }).join('')+'</div>'
     :'<div class="card"><p class="hint" style="margin:0">'+esc(t('pur_lic_none'))+'</p></div>';
   return pageHead(t('nav_purchases'),t('page_purchases_d'))
-    +'<div class="card-title" style="margin:4px 0 10px">'+esc(t('pur_orders'))+'</div>'+ordersHtml
+    +invoicesBlock().replace('margin:26px 0 10px','margin:4px 0 10px')
+    +'<div class="card-title" style="margin:'+((S.invoices||[]).some(function(i){return i.status==='paid'||i.status==='open';})?'26px':'4px')+' 0 10px">'+esc(t('pur_orders'))+'</div>'+ordersHtml
     +'<div class="card-title" style="margin:26px 0 10px">'+esc(t('pur_lics'))+'</div>'+licHtml;
 }
 
@@ -985,6 +1015,49 @@ async function loadOrders(){
     S.orders=(r.error||!Array.isArray(r.data))?[]:r.data;
   }catch(e){S.orders=[];}
   if(S.account&&(S.route==='overview'||S.route==='purchases')) renderView(false);
+}
+async function loadBilling(){
+  try{
+    var r=await Promise.all([
+      SB.from('billing_subscriptions').select('stripe_subscription_id,plan_id,status,current_period_end,cancel_at_period_end,license_id,updated_at').order('updated_at',{ascending:false}),
+      SB.from('billing_invoices').select('stripe_invoice_id,number,status,amount_paid,currency,hosted_invoice_url,invoice_pdf,created_at').order('created_at',{ascending:false}).limit(50),
+      SB.from('billing_plans').select('id,product,label_fr,label_en,amount_cents,currency,interval,on_sale').eq('on_sale',true).order('sort')
+    ]);
+    S.subs=r[0].error?[]:(r[0].data||[]); S.invoices=r[1].error?[]:(r[1].data||[]); S.plans=r[2].error?[]:(r[2].data||[]);
+  }catch(e){ S.subs=S.subs||[]; S.invoices=S.invoices||[]; S.plans=S.plans||[]; }
+  if(S.account&&(S.route==='overview'||S.route==='products'||S.route==='purchases')) renderView(false);
+}
+function planFor(product){ return (S.plans||[]).filter(function(p){return String(p.product).toUpperCase()===product;})[0]||null; }
+function subFor(product){
+  return (S.subs||[]).filter(function(x){ var p=(S.plans||[]).filter(function(pl){return pl.id===x.plan_id;})[0]; return !p||String(p.product).toUpperCase()===product; })[0]||null;
+}
+async function startCheckout(planId,el){
+  if(el) el.disabled=true;
+  toast('info',t('bill_redirect'));
+  try{
+    var r=await SB.functions.invoke('billing-checkout',{body:{action:planId?'checkout':'portal',plan_id:planId||null,lang:S.lang}});
+    if(r.error||!r.data||!r.data.url) throw r.error||new Error('no_url');
+    location.href=r.data.url;
+  }catch(e){ if(el) el.disabled=false; toast('error',t('bill_err')); }
+}
+// Retour de Stripe : la licence est attribuée par le webhook, on rafraîchit quelques fois le temps qu'il passe.
+function afterCheckoutReturn(){
+  var q; try{ q=new URLSearchParams(location.search); }catch(e){ return; }
+  if(q.get('checkout')!=='success') return;
+  try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){}
+  toast('success',t('bill_ok_t'),t('bill_wait_d'));
+  var n=0, tick=async function(){
+    n++; await loadBilling(); try{ await fetchAccount(); renderView(false); }catch(e){}
+    var s=subFor('RUSHR'); if(s&&(s.status==='active'||s.status==='trialing')){ toast('success',t('bill_ok_t'),t('bill_ok_d')); return; }
+    if(n<8) setTimeout(tick,2500);
+  };
+  setTimeout(tick,1500);
+}
+// Bouton « S'abonner » de la page Rushr : l'intention survit à la connexion (e-mail ou Microsoft/Google).
+(function(){ try{ var p=new URLSearchParams(location.search).get('subscribe'); if(p&&/^[a-z0-9_]{2,40}$/.test(p)) sessionStorage.setItem('bpl_subscribe',p); }catch(e){} })();
+function resumeSubscribe(){
+  var p=null; try{ p=sessionStorage.getItem('bpl_subscribe'); sessionStorage.removeItem('bpl_subscribe'); }catch(e){}
+  if(p) startCheckout(p);
 }
 async function loadTickets(){
   try{
@@ -1494,8 +1567,8 @@ async function enterApp(){
   var pl=S.account.profile&&S.account.profile.language;
   if(!saved&&(pl==='fr'||pl==='en')&&pl!==S.lang) setLang(pl);
   updateChrome(); renderView(false);
-  loadVersions(); loadTickets(); loadHistory(); loadOrders();
-  setTimeout(resumePending,350);
+  loadVersions(); loadTickets(); loadHistory(); loadOrders(); loadBilling();
+  setTimeout(resumePending,350); afterCheckoutReturn(); resumeSubscribe();
 }
 async function signOut(){
   try{ await SB.auth.signOut(); }catch(e){}
@@ -1513,6 +1586,8 @@ document.addEventListener('click',function(e){
   var id=el.getAttribute('data-id');
   switch(el.getAttribute('data-action')){
     case 'track-dl': trackDownload(el); break;
+    case 'subscribe': startCheckout(el.getAttribute('data-plan'),el); break;
+    case 'billing-portal': startCheckout(null,el); break;
     case 'change-email': changeEmailDialog(); break;
     case 'change-password': changePasswordDialog(); break;
     case 'toggle-2fa': toggle2fa(); break;
