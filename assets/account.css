@@ -30,7 +30,7 @@ button{cursor:pointer}
 #view:focus,#view:focus-visible{outline:none}
 svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .muted{color:var(--muted-foreground)}
 .link{color:var(--primary);text-decoration:underline;text-underline-offset:3px}
 .link:hover{filter:brightness(1.15)}
@@ -132,7 +132,7 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .progress.full>i{background:var(--warning)}
 .avatar{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,rgba(0,255,157,.25),rgba(0,255,157,.08));border:1px solid rgba(0,255,157,.35);color:var(--primary);font-weight:700;font-size:12.5px;flex:none;text-transform:uppercase}
 .avatar-lg{width:56px;height:56px;font-size:19px}
-.kbd{display:inline-flex;align-items:center;height:20px;padding:0 6px;border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;background:var(--secondary);font:600 11px ui-monospace,Menlo,monospace;color:var(--muted-foreground)}
+.kbd{display:inline-flex;align-items:center;height:20px;padding:0 6px;border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;background:var(--secondary);font:600 11px 'JetBrains Mono',ui-monospace,Menlo,monospace;color:var(--muted-foreground)}
 
 /* Alert */
 .alert{display:flex;gap:12px;padding:14px 16px;border:1px solid rgba(0,255,157,.3);background:rgba(0,255,157,.07);border-radius:calc(var(--radius) + 2px)}
@@ -254,7 +254,7 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .lic-prod h3{font-size:15px;font-weight:600}
 .keybox{display:flex;align-items:center;gap:6px;margin-top:16px;padding:6px 6px 6px 14px;border:1px solid var(--input);border-radius:calc(var(--radius) - 2px);background:rgba(255,255,255,.02)}
 .lic-card.rushr .keybox{border-color:rgba(255,106,0,.35)}
-.keybox code{flex:1;min-width:0;font:600 14.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.keybox code{flex:1;min-width:0;font:600 14.5px 'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lic-card.rushr .keybox code{color:#ffa56b}
 .lic-card:not(.rushr) .keybox code{color:var(--primary)}
 .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
