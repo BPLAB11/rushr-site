@@ -18,9 +18,9 @@
 <link href="assets/fonts/inter.css" rel="stylesheet" />
 <style>
   :root{
-    --bg:#0B0B0B; --surface:#141417; --surface2:#1A1A1E; --line:rgba(255,255,255,.07);
-    --line2:rgba(255,255,255,.12); --accent:#35DC8E; --accent2:#5FE8A8;
-    --text:#FFFFFF; --muted:#9A9A9E; --muted2:#6E6E73; --on-accent:#04150C;
+    --bg:#0B0F14; --surface:#141A24; --surface2:#1A2230; --line:rgba(255,255,255,.07);
+    --line2:rgba(255,255,255,.12); --accent:#00FF9D; --accent2:#00C2A8;
+    --text:#F5F7FA; --muted:#89939F; --muted2:#5F6873; --on-accent:#04150C;
     --orange:#FF5A1F; --teal:#00D1B2; --yellow:#FFD400;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -36,7 +36,7 @@
   .accent{color:var(--accent)}
 
   /* NAV */
-  nav{position:sticky;top:0;z-index:50;background:rgba(11,11,11,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav{position:sticky;top:0;z-index:50;background:rgba(11,15,20,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
   .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
   .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.5px;font-size:20px}
   .brand .mark{width:42px;height:42px;display:block}
@@ -64,7 +64,7 @@
 
   /* HERO */
   header{padding:80px 0 8px;position:relative;text-align:center}
-  .hero-glow{position:absolute;top:-120px;left:0;right:0;margin:0 auto;width:760px;max-width:100%;height:420px;background:radial-gradient(closest-side,rgba(53,220,142,.16),transparent);filter:blur(20px);z-index:0;pointer-events:none;animation:glowBreathing 4s ease-in-out infinite}
+  .hero-glow{position:absolute;top:-120px;left:0;right:0;margin:0 auto;width:760px;max-width:100%;height:420px;background:radial-gradient(closest-side,rgba(0,255,157,.16),transparent);filter:blur(20px);z-index:0;pointer-events:none;opacity:.45}
   @keyframes glowBreathing{0%,100%{opacity:.8;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
   .hero-in{position:relative;z-index:1}
   .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:12.5px;color:var(--muted);margin-bottom:22px}
@@ -83,7 +83,7 @@
   /* PRODUCT GRID */
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
-  .card:hover{transform:translateY(-6px);border-color:rgba(53,220,142,.4);box-shadow:0 20px 40px rgba(53,220,142,.12)}
+  .card:hover{transform:translateY(-6px);border-color:rgba(0,255,157,.4);box-shadow:0 20px 40px rgba(0,255,157,.12)}
   .card.pop{animation:cardIn .35s ease both}
   @keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   .thumb{position:relative;aspect-ratio:1/1;background:#17171b}
@@ -99,7 +99,7 @@
   .size{flex:1;background:transparent;border:1px solid var(--line2);color:var(--muted);border-radius:10px;padding:8px 0;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:.15s}
   .size:hover{border-color:var(--accent);color:var(--text)}
   span.size{text-align:center;cursor:default}
-  .size.on{border-color:var(--accent);background:rgba(53,220,142,.12);color:var(--accent2)}
+  .size.on{border-color:var(--accent);background:rgba(0,255,157,.12);color:var(--accent2)}
   .buy{display:flex;align-items:center;justify-content:space-between;gap:12px}
   .price{font-size:20px;font-weight:800;letter-spacing:-.3px}
   .buy .btn{padding:10px 16px}
@@ -149,7 +149,7 @@
   .f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--muted)}
   .f.full{grid-column:1/-1}
   .f input,.f select{background:var(--bg);border:1px solid var(--line2);border-radius:10px;color:var(--text);font:inherit;font-size:14px;padding:10px 12px;min-width:0;width:100%}
-  .f input:focus,.f select:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(53,220,142,.12)}
+  .f input:focus,.f select:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,255,157,.12)}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
   .consent{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.5}
   .consent input{margin-top:3px;accent-color:var(--accent);flex:none}
@@ -205,12 +205,12 @@
   .tile:hover{transform:translateY(-6px)}
   .tile-os{border-color:rgba(139,44,245,.45);box-shadow:0 24px 70px rgba(139,44,245,.18)}
   .tile-os:hover{border-color:rgba(139,44,245,.85);box-shadow:0 30px 90px rgba(139,44,245,.38)}
-  .tile-mug{border-color:rgba(53,220,142,.4);box-shadow:0 24px 70px rgba(53,220,142,.12)}
-  .tile-mug:hover{border-color:rgba(53,220,142,.85);box-shadow:0 30px 90px rgba(53,220,142,.28)}
+  .tile-mug{border-color:rgba(0,255,157,.4);box-shadow:0 24px 70px rgba(0,255,157,.12)}
+  .tile-mug:hover{border-color:rgba(0,255,157,.85);box-shadow:0 30px 90px rgba(0,255,157,.28)}
   .tile-img{overflow:hidden;background:#0a0710}
   .tile-img img{display:block;width:100%;height:auto;transition:transform .7s ease}
   .tile:hover .tile-img img{transform:scale(1.035)}
-  .tile-cap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px;background:linear-gradient(180deg,#121216,#0e0e11)}
+  .tile-cap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px;background:linear-gradient(180deg,#121216,#0E131A)}
   .tile-cap h2{font-size:clamp(20px,3vw,28px);font-weight:800;letter-spacing:-.6px;line-height:1.15}
   .tile-cap p{color:var(--muted);font-size:14px;margin-top:2px}
   .tile-go{flex:none;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;border-radius:999px;padding:10px 18px;transition:.2s}
@@ -222,7 +222,7 @@
   @media(max-width:600px){.home .wrap{gap:20px}.tile-cap{flex-direction:column;align-items:flex-start;padding:14px 16px}.tile-go{align-self:stretch;justify-content:center}}
   /* HOODIES : collection OFFSCOPE (palette violette de la marque) */
   .os{--os:#8B2CF5;--os2:#B879FF;--os-rgb:139,44,245;--os-glow:rgba(139,44,245,.38);position:relative;padding:32px 0 56px}
-  .os-green{--os:#35DC8E;--os2:#5FE8A8;--os-rgb:53,220,142;--os-glow:rgba(53,220,142,.30)}
+  .os-green{--os:#00FF9D;--os2:#00C2A8;--os-rgb:53,220,142;--os-glow:rgba(0,255,157,.30)}
   .os::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 0%,rgba(var(--os-rgb),.18),transparent 70%),radial-gradient(40% 30% at 100% 60%,rgba(var(--os-rgb),.10),transparent 70%);pointer-events:none}
   .os .wrap{position:relative}
   .hero-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
@@ -231,7 +231,7 @@
   .btn-os:hover{filter:brightness(1.12);transform:translateY(-1px)}
   .os-banner{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(var(--os-rgb),.45);box-shadow:0 30px 80px rgba(var(--os-rgb),.22),0 0 0 1px rgba(255,255,255,.04) inset;background:#0a0710}
   .os-banner img{display:block;width:100%;height:auto}
-  .os-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 70%,rgba(11,11,11,.55));pointer-events:none}
+  .os-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 70%,rgba(11,15,20,.55));pointer-events:none}
   .os-head{text-align:center;margin:34px auto 28px;max-width:680px}
   .os-tag{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--os2);border:1px solid rgba(var(--os-rgb),.5);background:rgba(var(--os-rgb),.1);border-radius:999px;padding:6px 14px}
   .os-tag i{width:7px;height:7px;border-radius:50%;background:var(--os);box-shadow:0 0 10px var(--os)}
@@ -262,9 +262,9 @@
   .os-card .btn{padding:9px 14px;font-size:13px}
   .btn-os[disabled]{opacity:.5;cursor:not-allowed;box-shadow:none}
   .os-note{text-align:center;color:var(--muted2);font-size:13px;margin-top:26px}
-  .mug-banner{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(53,220,142,.4);box-shadow:0 30px 80px rgba(53,220,142,.16),0 0 0 1px rgba(255,255,255,.04) inset;background:#06100b;margin-bottom:34px}
+  .mug-banner{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(0,255,157,.4);box-shadow:0 30px 80px rgba(0,255,157,.16),0 0 0 1px rgba(255,255,255,.04) inset;background:#06100b;margin-bottom:34px}
   .mug-banner img{display:block;width:100%;height:auto}
-  .mug-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 70%,rgba(11,11,11,.55));pointer-events:none}
+  .mug-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 70%,rgba(11,15,20,.55));pointer-events:none}
   .sec-head{text-align:center;margin:0 auto 26px}
   .sec-head h2{font-size:clamp(24px,3.6vw,34px);font-weight:800;letter-spacing:-.8px}
   .sec-head h2 span{color:var(--accent)}
@@ -325,7 +325,7 @@
       </picture></div>
       <div class="tile-cap">
         <div><h2>Hoodies OFFSCOPE</h2><p data-fr="Hoodie Series V1.0 · 4 designs" data-en="Hoodie Series V1.0 · 4 designs">Hoodie Series V1.0 · 4 designs</p></div>
-        <span class="tile-go" data-fr="Voir les hoodies &rarr;" data-en="See the hoodies &rarr;">Voir les hoodies &rarr;</span>
+        <span class="tile-go" data-fr="Voir les hoodies" data-en="See the hoodies">Voir les hoodies</span>
       </div>
     </a>
     <a class="tile tile-mug" href="#mugs">
@@ -335,7 +335,7 @@
       </picture></div>
       <div class="tile-cap">
         <div><h2>Mugs BACKPACK LAB</h2><p data-fr="Céramique 11 oz · 12 designs" data-en="11 oz ceramic · 12 designs">Céramique 11 oz · 12 designs</p></div>
-        <span class="tile-go" data-fr="Voir les mugs &rarr;" data-en="See the mugs &rarr;">Voir les mugs &rarr;</span>
+        <span class="tile-go" data-fr="Voir les mugs" data-en="See the mugs">Voir les mugs</span>
       </div>
     </a>
   </div>

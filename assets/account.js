@@ -56,7 +56,7 @@ fr:{
  key_title:'Ajouter une clé de licence',key_d:'Associe une licence à ton compte avec sa clé.',key_label:'Clé de licence',key_hint:"Tu la trouves dans l'email reçu ou dans l'application.",key_add:'Ajouter',
  key_ok:'Licence ajoutée',key_ok_d:'Elle est maintenant liée à ton compte.',key_err_nf:'Clé introuvable. Vérifie qu\'elle est correcte.',key_err_claimed:'Cette clé est déjà liée à un autre compte.',key_err:"Impossible d'ajouter la clé, réessaie.",key_err_empty:'Entre une clé de licence.',
  cancel:'Annuler',close:'Fermer',save:'Enregistrer',saved:'Enregistré',
- pur_t:'Aucun achat pour le moment',pur_d:'Tes commandes et tes factures apparaîtront ici.',soon:'Bientôt',
+ pur_t:'Aucun achat pour le moment',pur_d:'Tes commandes et tes factures apparaîtront ici.',soon:'Bientôt',pur_orders:'Commandes boutique',pur_shop:'Voir la boutique',pur_lics:'Licences logicielles',pur_free:'Bêta gratuite',pur_lic_none:'Aucune licence pour le moment.',pur_invoice:'Demander la facture',pur_invoice_d:'Besoin d’une facture ? Demande-la au support avec la référence de la commande, on te l’envoie par e-mail.',pur_track:'Suivre le colis',pur_items:'{n} article(s)',pur_shipping:'Livraison',pur_total:'Total',pur_mug:'Mug n°{id}',pur_apparel:'Hoodie n°{id}',ost_paid:'Payée',ost_review:'En préparation',ost_fulfilling:'En production',ost_shipped:'Expédiée',ost_delivered:'Livrée',ost_failed:'Échouée',ost_fulfilment_error:'En cours de traitement',ost_canceled:'Annulée',ost_refunded:'Remboursée',hist_title:'Historique des versions',hist_none:'L’historique apparaîtra ici à chaque nouvelle version.',guide_btn:'Guide d’installation',news_title:'Nouveautés',news_d:'La dernière version de tes logiciels.',news_see:'Voir l’historique',orders_title:'Dernières commandes',orders_see:'Tout voir',
  pf_title:'Profil',pf_d:'Ces informations sont visibles uniquement par toi.',pf_name:'Nom',pf_name_ph:'Ton nom',pf_email:'Email',pf_email_hint:"Pour changer d'adresse, utilise la carte Sécurité.",
  pf_phone:'Téléphone',pf_phone_ph:'+33 6 12 34 56 78',pf_company:'Société / activité',pf_company_ph:'Ta société ou ta chaîne',pf_phone_err:'Numéro invalide : chiffres, espaces et + ( ) . - uniquement.',
  su_2fa:'Activer la double authentification par e-mail (recommandé)',
@@ -129,7 +129,7 @@ en:{
  key_title:'Add a license key',key_d:'Link a license to your account with its key.',key_label:'License key',key_hint:'You can find it in the email you received or in the app.',key_add:'Add',
  key_ok:'License added',key_ok_d:'It is now linked to your account.',key_err_nf:'Key not found. Please check it.',key_err_claimed:'This key is already linked to another account.',key_err:'Could not add the key, please retry.',key_err_empty:'Enter a license key.',
  cancel:'Cancel',close:'Close',save:'Save',saved:'Saved',
- pur_t:'No purchase yet',pur_d:'Your orders and invoices will show up here.',soon:'Soon',
+ pur_t:'No purchase yet',pur_d:'Your orders and invoices will show up here.',soon:'Soon',pur_orders:'Shop orders',pur_shop:'Visit the shop',pur_lics:'Software licenses',pur_free:'Free beta',pur_lic_none:'No license yet.',pur_invoice:'Request the invoice',pur_invoice_d:'Need an invoice? Ask support with the order reference and we will email it to you.',pur_track:'Track the parcel',pur_items:'{n} item(s)',pur_shipping:'Shipping',pur_total:'Total',pur_mug:'Mug #{id}',pur_apparel:'Hoodie #{id}',ost_paid:'Paid',ost_review:'Being prepared',ost_fulfilling:'In production',ost_shipped:'Shipped',ost_delivered:'Delivered',ost_failed:'Failed',ost_fulfilment_error:'Being processed',ost_canceled:'Canceled',ost_refunded:'Refunded',hist_title:'Version history',hist_none:'The history will show up here with each new version.',guide_btn:'Install guide',news_title:'What’s new',news_d:'The latest version of your software.',news_see:'See the history',orders_title:'Latest orders',orders_see:'See all',
  pf_title:'Profile',pf_d:'This information is only visible to you.',pf_name:'Name',pf_name_ph:'Your name',pf_email:'Email',pf_email_hint:'To change your address, use the Security card.',
  pf_phone:'Phone',pf_phone_ph:'+33 6 12 34 56 78',pf_company:'Company / activity',pf_company_ph:'Your company or channel',pf_phone_err:'Invalid number: digits, spaces and + ( ) . - only.',
  su_2fa:'Enable email two-step verification (recommended)',
@@ -642,7 +642,13 @@ function renderOverview(){
   }).join(''):emptyState('monitor',t('empty_dev_t'),t('empty_dev_d'));
   var devCard='<div class="card card-flush"><div class="card-header" style="padding-bottom:14px"><div><div class="card-title">'+esc(t('card_devices'))+'</div></div><a class="btn btn-ghost btn-sm" href="#devices">'+esc(t('manage'))+icon('chevron')+'</a></div><div style="border-top:1px solid var(--border)">'+devRows+'</div></div>';
 
-  var side=downloadCard(lics)
+  var news=lics.length?versionHistory('RUSHR')[0]:null;
+  var newsCard=news?'<div class="card"><div class="card-header"><div><div class="card-title">'+esc(t('news_title'))+'</div><div class="card-description">RUSHR v'+esc(news.version)+' · '+esc(fmtDate(news.released_at))+'</div></div></div><div class="card-content">'
+    +(news.changelog?'<pre class="news-pre">'+esc(news.changelog)+'</pre>':'')
+    +'<a class="btn btn-ghost btn-sm" style="margin-top:8px" href="#products">'+esc(t('news_see'))+icon('chevron')+'</a></div></div>':'';
+  var ord=(S.orders||[]).slice(0,3);
+  var ordCard=ord.length?'<div class="card card-flush"><div class="card-header" style="padding-bottom:14px"><div><div class="card-title">'+esc(t('orders_title'))+'</div></div><a class="btn btn-ghost btn-sm" href="#purchases">'+esc(t('orders_see'))+icon('chevron')+'</a></div><div style="border-top:1px solid var(--border)">'+ord.map(orderRow).join('')+'</div></div>':'';
+  var side=downloadCard(lics)+newsCard+ordCard
     +'<div class="card"><div class="card-header"><div><div class="card-title">'+esc(t('help_title'))+'</div><div class="card-description">'+esc(t('help_d'))+'</div></div></div><div class="card-content"><a class="btn btn-outline btn-block" href="#support">'+icon('life')+'<span>'+esc(t('help_btn'))+'</span></a></div></div>';
 
   return consentAlert()
@@ -671,7 +677,8 @@ function downloadCard(lics){
   return '<div class="card"><div class="card-header"><div><div class="card-title">'+esc(t('dl_title'))+'</div><div class="card-description">v'+esc(cur.latest_version)+' · '+esc(t('dl_beta'))+'</div></div><span class="prod-logo"><img src="assets/rushr-logo-96.png" alt="" width="40" height="28"></span></div><div class="card-content">'
     +(url?'<a class="btn btn-outline btn-dl rushr btn-block" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" '+dlAttrs(cur)+'>'+pfIcon(cur.platform)+'<span>'+esc(t('dl_for',{os:os(cur.platform)}))+'</span></a>':'')
     +(otherUrl?'<a class="hint link" style="display:inline-block;margin-top:10px" href="'+esc(otherUrl)+'" target="_blank" rel="noopener noreferrer" '+dlAttrs(other)+'>'+esc(t('dl_other',{os:os(other.platform)}))+'</a>':'')
-    +(cur.changelog?'<details class="notes"><summary>'+icon('chevron','chev')+'<span>'+esc(t('dl_notes'))+'</span></summary><pre>'+esc(cur.changelog)+'</pre></details>':'')
+    // Les notes de version sont dans la carte « Nouveautés » ; on les garde ici seulement si l'historique n'est pas chargé.
+    +(cur.changelog&&!(S.history&&S.history.length)?'<details class="notes"><summary>'+icon('chevron','chev')+'<span>'+esc(t('dl_notes'))+'</span></summary><pre>'+esc(cur.changelog)+'</pre></details>':'')
     +'</div></div>';
 }
 
@@ -747,15 +754,60 @@ function productCard(l){
     +'<div class="lic-top"><div class="lic-prod">'+(rushr?'<span class="prod-logo"><img src="assets/rushr-logo-96.png" alt="" width="40" height="28"></span>':'<span class="ico-box green">'+icon('download')+'</span>')+'<div><h3>'+esc(prod)+'</h3>'
     +(pr?'<div class="card-description" style="margin-top:1px">'+esc(pr[S.lang])+'</div>':'')+'</div></div>'
     +(ver?'<span class="badge badge-secondary">v'+esc(ver)+'</span>':'')+'</div>'
-    +(btns?'<div class="row" style="margin-top:14px;flex-wrap:wrap;gap:8px">'+btns+'</div>'
+    +(btns?'<div class="row" style="margin-top:14px;flex-wrap:wrap;gap:8px">'+btns+(rushr?'<a class="btn btn-ghost" href="guide">'+icon('info')+'<span>'+esc(t('guide_btn'))+'</span></a>':'')+'</div>'
       :(S.versions?'<p class="hint" style="margin-top:12px">'+esc(t('prod_no_build'))+'</p>':''))
+    +(rushr?historyBlock('RUSHR'):'')
     +'</div></article>';
 }
 
+/* ---- Historique des versions (une ligne par version, plateformes regroupées) ---- */
+function versionHistory(product){
+  var seen={}, out=[];
+  (S.history||[]).forEach(function(h){
+    if(String(h.product||'RUSHR').toUpperCase()!==product) return;
+    var k=h.version; if(seen[k]){ if(seen[k].platforms.indexOf(h.platform)<0) seen[k].platforms.push(h.platform); return; }
+    seen[k]={version:h.version,changelog:h.changelog,released_at:h.released_at,platforms:[h.platform]}; out.push(seen[k]);
+  });
+  return out;
+}
+function historyBlock(product){
+  var list=versionHistory(product); if(!S.history) return '';
+  var os=function(x){return t('platform_'+(x==='mac'?'mac':'windows'));};
+  var rows=list.length?list.map(function(v,i){
+    return '<div class="hist-row"><div class="hist-top"><b>v'+esc(v.version)+'</b><span class="hint">'+esc(fmtDate(v.released_at))+' · '+esc(v.platforms.map(os).join(', '))+'</span></div>'
+      +(v.changelog?'<pre>'+esc(v.changelog)+'</pre>':'')+'</div>';
+  }).join(''):'<p class="hint">'+esc(t('hist_none'))+'</p>';
+  return '<details class="notes"><summary>'+icon('chevron','chev')+'<span>'+esc(t('hist_title'))+(list.length?' ('+list.length+')':'')+'</span></summary><div class="hist">'+rows+'</div></details>';
+}
+
 /* ---- Achats ---- */
+function money(c,cur){ try{return new Intl.NumberFormat(locale(),{style:'currency',currency:cur||'EUR'}).format((Number(c)||0)/100);}catch(e){return ((Number(c)||0)/100).toFixed(2)+' '+(cur||'EUR');} }
+function orderStatus(st){ var k='ost_'+st, v=t(k); var cls=(st==='delivered'||st==='shipped')?'badge-success':(st==='failed'||st==='canceled')?'badge-destructive':'badge-secondary'; return '<span class="badge '+cls+'">'+esc(v===k?st:v)+'</span>'; }
+function orderItemsText(o){
+  return (o.items||[]).map(function(i){ return t(i.kind==='mug'?'pur_mug':'pur_apparel',{id:i.id})+(i.size?' · '+i.size+(i.kind==='mug'?' oz':''):'')+(Number(i.qty)>1?' × '+i.qty:''); }).join(', ');
+}
+function orderRow(o){
+  var tr=(Array.isArray(o.tracking)?o.tracking:[]).filter(function(x){return x&&x.url&&safeUrl(x.url);})[0];
+  return '<div class="list-row"><span class="ico-box">'+icon('bag')+'</span><div class="lr-main"><div class="lr-title"><span class="mono" style="font-size:13px">'+esc(o.reference)+'</span>'+orderStatus(o.status)+'</div>'
+    +'<div class="lr-sub">'+esc(fmtDate(o.paid_at||o.created_at))+' · '+esc(orderItemsText(o))+'</div></div>'
+    +'<div style="text-align:right;flex:none"><div style="font-weight:600">'+esc(money(o.total_cents,o.currency))+'</div>'
+    +(tr?'<a class="hint link" href="'+esc(safeUrl(tr.url))+'" target="_blank" rel="noopener noreferrer">'+esc(t('pur_track'))+'</a>':'')+'</div></div>';
+}
 function renderPurchases(){
+  var orders=S.orders||[], lics=(S.account.licenses||[]);
+  var ordersHtml=orders.length
+    ?'<div class="card card-flush">'+orders.map(orderRow).join('')+'</div>'
+     +'<div class="alert" style="margin-top:14px">'+icon('info')+'<div><div class="alert-desc">'+esc(t('pur_invoice_d'))+'</div><div class="alert-actions"><a class="btn btn-outline btn-sm" href="#support">'+esc(t('pur_invoice'))+'</a></div></div></div>'
+    :'<div class="card">'+emptyState('bag',t('pur_t'),t('pur_d'),'<div class="row" style="margin-top:12px"><a class="btn btn-outline" href="shop">'+esc(t('pur_shop'))+'</a></div>')+'</div>';
+  var licHtml=lics.length?'<div class="card card-flush">'+lics.map(function(l){
+      var free=/beta/i.test(String(l.plan||''))||/^BETA/i.test(String(l.license_key||''));
+      return '<div class="list-row"><span class="ico-box '+(isRushr(l.product)?'rushr':'green')+'">'+icon('key')+'</span><div class="lr-main"><div class="lr-title">'+productBadge(l)+(l.plan?'<span class="muted" style="font-size:12.5px">'+esc(l.plan)+'</span>':'')+'</div><div class="lr-sub">'+esc(fmtDate(l.created_at))+'</div></div>'
+        +'<div style="font-weight:600;flex:none">'+esc(free?t('pur_free'):'—')+'</div></div>';
+    }).join('')+'</div>'
+    :'<div class="card"><p class="hint" style="margin:0">'+esc(t('pur_lic_none'))+'</p></div>';
   return pageHead(t('nav_purchases'),t('page_purchases_d'))
-    +'<div class="card">'+emptyState('bag',t('pur_t'),t('pur_d'),'<span class="badge badge-secondary" style="margin-top:14px">'+esc(t('soon'))+'</span>')+'</div>';
+    +'<div class="card-title" style="margin:4px 0 10px">'+esc(t('pur_orders'))+'</div>'+ordersHtml
+    +'<div class="card-title" style="margin:26px 0 10px">'+esc(t('pur_lics'))+'</div>'+licHtml;
 }
 
 /* ---- Profil ---- */
@@ -920,6 +972,19 @@ async function loadVersions(){
     }catch(e){}
     if(!r.error&&r.data) { S.versions=r.data; if(S.account&&(S.route==='overview'||S.route==='products')) renderView(false); }
   }catch(e){}
+}
+async function loadHistory(){
+  try{
+    var r=await SB.from('app_version_history').select('product,platform,version,changelog,mandatory,released_at').order('released_at',{ascending:false}).limit(60);
+    if(!r.error&&r.data){ S.history=r.data; if(S.account&&(S.route==='overview'||S.route==='products')) renderView(false); }
+  }catch(e){}
+}
+async function loadOrders(){
+  try{
+    var r=await SB.rpc('get_my_orders');
+    S.orders=(r.error||!Array.isArray(r.data))?[]:r.data;
+  }catch(e){S.orders=[];}
+  if(S.account&&(S.route==='overview'||S.route==='purchases')) renderView(false);
 }
 async function loadTickets(){
   try{
@@ -1429,7 +1494,7 @@ async function enterApp(){
   var pl=S.account.profile&&S.account.profile.language;
   if(!saved&&(pl==='fr'||pl==='en')&&pl!==S.lang) setLang(pl);
   updateChrome(); renderView(false);
-  loadVersions(); loadTickets();
+  loadVersions(); loadTickets(); loadHistory(); loadOrders();
   setTimeout(resumePending,350);
 }
 async function signOut(){

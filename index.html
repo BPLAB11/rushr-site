@@ -26,9 +26,9 @@
 <link href="assets/support-coin.css" rel="stylesheet" />
 <style>
   :root{
-    --bg:#0B0B0B; --surface:#141417; --surface2:#1A1A1E; --line:rgba(255,255,255,.07);
-    --line2:rgba(255,255,255,.12); --accent:#35DC8E; --accent2:#5FE8A8;
-    --text:#FFFFFF; --muted:#9A9A9E; --muted2:#6E6E73; --on-accent:#04150C;
+    --bg:#0B0F14; --surface:#141A24; --surface2:#1A2230; --line:rgba(255,255,255,.07);
+    --line2:rgba(255,255,255,.12); --accent:#00FF9D; --accent2:#00C2A8;
+    --text:#F5F7FA; --muted:#89939F; --muted2:#5F6873; --on-accent:#04150C;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;overflow-x:hidden;scroll-padding-top:80px}
@@ -43,7 +43,7 @@
   .accent{color:var(--accent)}
 
   /* NAV */
-  nav{position:sticky;top:0;z-index:50;background:rgba(11,11,11,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav{position:sticky;top:0;z-index:50;background:rgba(11,15,20,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
   .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
   .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.5px;font-size:20px}
   .brand .mark{width:42px;height:42px;display:block}
@@ -67,9 +67,9 @@
   header>.wrap{width:100%}
   /* Fond LetterGlitch (îlot React, islands/) : voile sombre au centre pour garder le texte lisible, fondu vers la page en bas */
   /* Vidéo du hero : muette, en boucle (assets/hero/). Le voile ci-dessous garde le titre lisible. */
-  .hero-video{position:absolute;inset:0;width:100%;height:100%;z-index:0;object-fit:cover;object-position:50% 56%;background:#0B0B0B}
+  .hero-video{position:absolute;inset:0;width:100%;height:100%;z-index:0;object-fit:cover;object-position:50% 56%;background:#0B0F14}
   .glitch-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.95}
-  .glitch-veil{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 70% 62% at 50% 50%,rgba(11,11,11,.9) 0%,rgba(11,11,11,.55) 55%,rgba(11,11,11,0) 100%),linear-gradient(to bottom,rgba(11,11,11,0) 70%,var(--bg) 100%)}
+  .glitch-veil{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 70% 62% at 50% 50%,rgba(11,15,20,.9) 0%,rgba(11,15,20,.55) 55%,rgba(11,15,20,0) 100%),linear-gradient(to bottom,rgba(11,15,20,0) 70%,var(--bg) 100%)}
   .hero{position:relative;z-index:1;text-align:center;align-items:center;pointer-events:none}
   .hero a,.hero button{pointer-events:auto}
   .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:12.5px;color:var(--muted);margin-bottom:22px}
@@ -87,7 +87,7 @@
   header .hero .rot-h1 .text-rotate{display:inline-flex;vertical-align:baseline;white-space:nowrap;margin-left:.28em}
   /* Grand écran : les textes du hero passent à droite, sur la partie sombre de la vidéo (le décor lumineux reste à gauche) */
   @media(min-width:900px){
-    header .glitch-veil{background:linear-gradient(90deg,rgba(11,11,11,0) 0%,rgba(11,11,11,0) 38%,rgba(11,11,11,.72) 62%,rgba(11,11,11,.88) 100%),linear-gradient(to bottom,rgba(11,11,11,0) 70%,var(--bg) 100%)}
+    header .glitch-veil{background:linear-gradient(90deg,rgba(11,15,20,0) 0%,rgba(11,15,20,0) 38%,rgba(11,15,20,.72) 62%,rgba(11,15,20,.88) 100%),linear-gradient(to bottom,rgba(11,15,20,0) 70%,var(--bg) 100%)}
     header .wrap.hero{display:flex;flex-direction:column;align-items:flex-end}
     header .hero>*{width:min(600px,50%)}
     header .hero .rot-h1{font-size:clamp(32px,4vw,56px);text-align:left}
@@ -147,7 +147,7 @@
   .lc.sqx{--rgb:47,140,255;--tc:#7DBAFF;border-color:rgba(47,140,255,.3)}
   .lc .art{aspect-ratio:1920/819;background:#0b0b0d;overflow:hidden}
   .lc .art img{display:block;width:100%;height:100%;object-fit:cover}
-  .lc .art.ph{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(20px,2.4vw,28px);letter-spacing:6px;color:rgba(255,255,255,.55);background:radial-gradient(closest-side,rgba(154,154,158,.22),transparent),repeating-linear-gradient(135deg,#121215 0 14px,#16161a 14px 28px)}
+  .lc .art.ph{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(20px,2.4vw,28px);letter-spacing:6px;color:rgba(255,255,255,.55);background:radial-gradient(closest-side,rgba(154,154,158,.22),transparent),repeating-linear-gradient(135deg,#111721 0 14px,#16161a 14px 28px)}
   .lc .body{display:flex;flex-direction:column;flex:1;padding:20px 24px 24px}
   .lc .tag{align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--tc);background:rgba(var(--rgb),.14);border:1px solid rgba(var(--rgb),.45);border-radius:6px;padding:4px 9px;margin-bottom:12px}
   .lc h3{font-size:20px;font-weight:800;letter-spacing:.3px}
@@ -373,7 +373,7 @@ des outils</span> <span data-fr="rapides" data-en="fast">rapides</span>
 </section>
 
 <!-- BACKPACK LAB -->
-<section id="trust" class="reveal" style="background:#0E0E11">
+<section id="trust" class="reveal" style="background:#0E131A">
   <div class="wrap">
     <div class="eyebrow" data-fr="Backpack Lab" data-en="Backpack Lab">Backpack Lab</div>
     <div class="h2" data-fr="Des outils faits par des monteurs" data-en="Tools built by editors">Des outils faits par des monteurs</div>
