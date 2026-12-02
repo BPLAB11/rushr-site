@@ -16,7 +16,9 @@
    Un clic lance la pièce (elle se retourne en l'air et retombe sur l'autre face), puis le lien
    s'ouvre dans un nouvel onglet. Avec « réduire les animations », le lien s'ouvre tout de suite. */
 (function(){
-  var SUPPORT_URL = 'https://donate.stripe.com/5kQ4gB2S94bB4b83CfcbC00';
+  // Vide depuis le 2026-12-02 : les blocs de don sont retirés pour garder une seule action (la bêta, puis l'achat).
+  // Ancien lien, à remettre pour les réafficher : https://donate.stripe.com/5kQ4gB2S94bB4b83CfcbC00
+  var SUPPORT_URL = '';
 
   // https uniquement, sans caractère pouvant casser un attribut.
   function safeUrl(u){ return /^https:\/\/[^\s"'<>]+$/.test(String(u || '')) ? u : ''; }
