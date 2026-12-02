@@ -10,14 +10,14 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="BACKPACK LAB" />
 <meta property="og:title" content="Software — BACKPACK LAB" />
-<meta property="og:description" content="Les logiciels desktop de Backpack Lab pour les créateurs vidéo : Rushr, le logiciel de dérushage, et d'autres outils à venir. Windows et macOS." />
+<meta property="og:description" content="Les logiciels desktop de Backpack Lab pour les créateurs vidéo : Rushr, le logiciel de dérushage, RENAME, le renommage de fichiers en lot, et d'autres outils à venir. Windows et macOS." />
 <meta property="og:url" content="https://thebackpacklab.com/software" />
 <meta property="og:image" content="https://thebackpacklab.com/assets/og-backpacklab.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://thebackpacklab.com/assets/og-backpacklab.png" />
-<meta name="description" data-fr="Les logiciels desktop de Backpack Lab pour les créateurs vidéo : Rushr, le logiciel de dérushage, et d'autres outils à venir. Windows et macOS." data-en="Backpack Lab desktop software for video creators: Rushr, the footage culling app, and more tools to come. Windows and macOS." content="Les logiciels desktop de Backpack Lab pour les créateurs vidéo : Rushr, le logiciel de dérushage, et d'autres outils à venir. Windows et macOS." />
+<meta name="description" data-fr="Les logiciels desktop de Backpack Lab pour les créateurs vidéo : Rushr, le logiciel de dérushage, RENAME, le renommage de fichiers en lot, et d'autres outils à venir. Windows et macOS." data-en="Backpack Lab desktop software for video creators: Rushr, the footage culling app, RENAME, the batch file renamer, and more tools to come. Windows and macOS." content="Les logiciels desktop de Backpack Lab pour les créateurs vidéo : Rushr, le logiciel de dérushage, RENAME, le renommage de fichiers en lot, et d'autres outils à venir. Windows et macOS." />
 <link href="assets/fonts/inter.css?v=2" rel="stylesheet" />
 <style>
   :root{
@@ -93,7 +93,7 @@
   .featured .os span{font-size:11px;color:var(--muted);border:1px solid var(--line2);border-radius:6px;padding:2px 8px}
 
   /* Rushr keeps its own orange identity on this green page */
-  .featured.rushr{border-color:rgba(255,106,0,.3)}
+  .featured.rushr{--bc:39%;border-color:rgba(255,106,0,.3)}
   .featured.rushr:hover,.featured.rushr.tilt-3d:hover{border-color:rgba(255,106,0,.55);box-shadow:0 30px 60px rgba(255,106,0,.22)}
   .featured.rushr .tag{color:#FF8A3D;background:rgba(255,106,0,.14);border-color:rgba(255,106,0,.4)}
   .featured.rushr li .c{color:#FF8A3D}
@@ -128,7 +128,7 @@
     .featured.rb .rb-cta .btn{font-size:14px;padding:10px 18px;border-radius:10px}
   }
   /* SoundBox: same card, violet identity, text column squeezed between the logo and the wave */
-  .featured.sbx{--bl:5.1%;--bt:5%;--bc:23%;--bw:25.5%;border-color:rgba(176,43,255,.35)}
+  .featured.sbx{--bl:7.3%;--bt:5%;--bc:37%;--bw:31%;border-color:rgba(176,43,255,.35)}
   .featured.sbx:hover{border-color:rgba(176,43,255,.55);box-shadow:0 30px 60px rgba(176,43,255,.22)}
   .featured.sbx .tag{text-transform:uppercase;letter-spacing:1px;color:#CC8CFF;background:rgba(176,43,255,.16);border-color:rgba(176,43,255,.5)}
   .featured.sbx p{font-size:max(12px,1.3cqw);line-height:1.55;color:#C9C3D3}
@@ -144,6 +144,14 @@
   .featured.sqx .rb-cta .btn-primary{background:#2F8CFF;color:#fff}
   .featured.sqx ul + .rb-cta{margin-top:1.2cqw}
   .soft.wide{margin-top:18px}
+  /* RENAME: same banner card, red identity; text column under the logo, left of the app window */
+  .featured.rnm{--bl:6.8%;--bt:5%;--bc:39%;--bw:33%;margin-top:18px;border-color:rgba(209,2,2,.35)}
+  .featured.rnm:hover,.featured.rnm.tilt-3d:hover{border-color:rgba(209,2,2,.6);box-shadow:0 30px 60px rgba(209,2,2,.22)}
+  .featured.rnm .tag{text-transform:uppercase;letter-spacing:1px;color:#FF5A5A;background:rgba(209,2,2,.16);border-color:rgba(209,2,2,.5)}
+  .featured.rnm li .c{color:#FF4D4D}
+  .featured.rnm p{color:#D3C6C6}
+  .featured.rnm .rb-cta .btn-primary{background:#D10202;color:#fff}
+  .featured.rnm .rb-cta .btn-primary:hover{background:#E82020}
   .featured.rushr .m-logo .d{background:#FF6A00}
   .featured.rushr .m-nav.on{background:#FF6A00;color:#150A03}
   .featured.rushr .m-card.sel{border-color:#FF6A00}
@@ -280,8 +288,8 @@
     <!-- FEATURED: RUSHR -->
     <div class="featured rushr rb tilt-3d">
       <picture class="rb-bg">
-        <source media="(max-width:700px)" srcset="assets/rushr-banner-sm.webp" />
-        <img src="assets/rushr-banner.webp" width="1920" height="819" alt="Rushr : l'interface du logiciel de dérushage sur un ordinateur portable, dans une ambiance de salle de montage" />
+        <source media="(max-width:700px)" srcset="assets/rushr-banner-sm.webp?v=2" />
+        <img src="assets/rushr-banner.webp?v=2" width="1920" height="819" alt="Rushr : le Rush Manager, avec les clips tagués par catégorie, l'aperçu et les catégories" />
       </picture>
       <a href="rushr" class="rb-hit" aria-label="Rushr" tabindex="-1"></a>
       <h2 class="sr-only">Rushr</h2>
@@ -300,6 +308,29 @@
       </div>
     </div>
 
+    <!-- RENAME -->
+    <div class="featured rnm rb tilt-3d">
+      <picture class="rb-bg">
+        <source media="(max-width:700px)" srcset="assets/rename-banner-sm.webp?v=2" />
+        <img src="assets/rename-banner.webp?v=2" width="1920" height="819" loading="lazy" alt="RENAME : la liste des fichiers avec leur nouveau nom, et le panneau des actions de renommage" />
+      </picture>
+      <a href="rename" class="rb-hit" aria-label="RENAME" tabindex="-1"></a>
+      <h2 class="sr-only">RENAME</h2>
+      <span class="tag" data-fr="Disponible · Gratuit sur Windows" data-en="Available · Free on Windows">Disponible · Gratuit sur Windows</span>
+      <div class="rb-copy">
+        <p data-fr="Renommez des centaines de fichiers en un clic. Glissez vos fichiers, choisissez une action, voyez le résultat avant de valider." data-en="Rename hundreds of files in one click. Drop your files, pick an action, see the result before you confirm.">Renommez des centaines de fichiers en un clic. Glissez vos fichiers, choisissez une action, voyez le résultat avant de valider.</p>
+        <ul>
+          <li><span class="c">✓</span> <span data-fr="Six actions : remplacer, enlever, ajouter, numéroter, majuscules, nouveau nom" data-en="Six actions: replace, remove, add, number, case, new name">Six actions : remplacer, enlever, ajouter, numéroter, majuscules, nouveau nom</span></li>
+          <li><span class="c">✓</span> <span data-fr="Aperçu avant de renommer, et annulation du dernier renommage" data-en="Preview before renaming, and undo for the last rename">Aperçu avant de renommer, et annulation du dernier renommage</span></li>
+          <li><span class="c">✓</span> <span data-fr="Gratuit jusqu'à 20 fichiers par lot, Premium sans limite" data-en="Free up to 20 files per batch, Premium with no limit">Gratuit jusqu'à 20 fichiers par lot, Premium sans limite</span></li>
+        </ul>
+        <div class="rb-cta">
+          <a href="https://github.com/BPLAB11/rushr-site/releases/download/rename-1.0.0/RENAME_win_1.0.0.exe" class="btn btn-primary" data-track="download" data-track-label="RENAME 1.0.0 (software)" data-fr="Télécharger RENAME" data-en="Download RENAME">Télécharger RENAME</a>
+          <a href="rename" class="btn btn-ghost" data-fr="En savoir plus" data-en="Learn more">En savoir plus</a>
+        </div>
+      </div>
+    </div>
+
     <!-- OTHER SOFTWARE -->
     <div class="soon-head">
       <div class="eyebrow" data-fr="La suite" data-en="What's next">La suite</div>
@@ -307,8 +338,8 @@
       <p class="lead" data-fr="Backpack Lab développe en continu de nouveaux outils pour les créateurs. Voici un aperçu de ce qui se prépare." data-en="Backpack Lab keeps building new tools for creators. Here's a glimpse of what's in the works.">Backpack Lab développe en continu de nouveaux outils.</p>
       <div class="featured sbx rb tilt-3d" style="margin-top:40px">
         <picture class="rb-bg">
-          <source media="(max-width:700px)" srcset="assets/soundbox-banner-sm.webp" />
-          <img src="assets/soundbox-banner.webp" width="1920" height="819" loading="lazy" alt="SoundBox : l'interface du soundboard sur un ordinateur portable, avec un casque et des ondes sonores violettes" />
+          <source media="(max-width:700px)" srcset="assets/soundbox-banner-sm.webp?v=2" />
+          <img src="assets/soundbox-banner.webp?v=2" width="1920" height="819" loading="lazy" alt="SoundBox : la bibliothèque de sons, avec la liste des effets, leur forme d'onde et le lecteur" />
         </picture>
         <h3 class="sr-only">SoundBox</h3>
         <span class="tag" data-fr="Prochainement" data-en="Coming next">Prochainement</span>
@@ -319,8 +350,8 @@
       </div>
       <div class="featured sqx rb tilt-3d" style="margin-top:18px">
         <picture class="rb-bg">
-          <source media="(max-width:700px)" srcset="assets/soniq-banner-sm.webp" />
-          <img src="assets/soniq-banner.webp" width="1920" height="819" loading="lazy" alt="SONIQ : l'interface d'analyse de morceaux (BPM, tonalité, forme d'onde) sur un ordinateur portable dans un studio bleu" />
+          <source media="(max-width:700px)" srcset="assets/soniq-banner-sm.webp?v=2" />
+          <img src="assets/soniq-banner.webp?v=2" width="1920" height="819" loading="lazy" alt="SONIQ : l'analyse d'un morceau, avec le BPM, la tonalité, la forme d'onde et la grille de beats" />
         </picture>
         <h3 class="sr-only">SONIQ</h3>
         <span class="tag" data-fr="Prochainement" data-en="Coming next">Prochainement</span>
@@ -332,13 +363,6 @@
             <li><span class="c">✓</span> <span data-fr="Export CSV et XML Rekordbox" data-en="CSV and Rekordbox XML export">Export CSV et XML Rekordbox</span></li>
           </ul>
           <div class="rb-cta"><a href="soniq" class="btn btn-primary" data-fr="Découvrir SONIQ" data-en="Discover SONIQ">Découvrir SONIQ</a></div>
-        </div>
-      </div>
-      <div class="soft-grid" style="grid-template-columns:1fr;margin-top:18px">
-        <div class="soft tilt-3d">
-          <span class="tag" data-fr="Bientôt" data-en="Coming soon">Bientôt</span>
-          <h3>RENAME</h3>
-          <p data-fr="Un outil de renommage par lot : appliquez des règles et des patterns personnalisables à des centaines de fichiers médias en une seule opération." data-en="A batch renaming tool: apply customizable rules and patterns to hundreds of media files in a single operation.">Un outil de renommage par lot pour vos fichiers médias.</p>
         </div>
       </div>
     </div>
