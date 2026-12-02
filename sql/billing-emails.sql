@@ -153,3 +153,9 @@ revoke all on function public.billing_send_renewal_reminders() from public, anon
 
 select cron.unschedule('billing-renewal-reminders') where exists (select 1 from cron.job where jobname = 'billing-renewal-reminders');
 select cron.schedule('billing-renewal-reminders', '0 9 * * *', $$select public.billing_send_renewal_reminders()$$);
+
+-- Durcissement (conseiller de sécurité Supabase).
+alter function public.billing_terms_url() set search_path = public;
+alter function public.billing_fmt_amount(integer, text) set search_path = public;
+revoke all on function public.billing_subscriptions_confirm() from public, anon, authenticated;
+revoke all on function public.render_billing_email_html(text,text,text,text,text,timestamptz,timestamptz) from anon, authenticated;
