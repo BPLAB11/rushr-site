@@ -86,6 +86,13 @@
   .sub{color:var(--muted);font-size:clamp(15px,2.2vw,19px);max-width:640px;margin:20px auto 0}
   .cta{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap}
   .cta .btn{padding:13px 24px;font-size:15px}
+  .hero-local{color:var(--text);font-size:15px;font-weight:600;max-width:640px;margin:14px auto 0}
+  .hero-beta{display:flex;gap:10px;justify-content:center;margin:26px auto 0;max-width:520px}
+  .hero-beta input{flex:1;min-width:0;background:#0E131A;border:1px solid var(--line2);border-radius:10px;color:var(--text);padding:13px 16px;font-size:15px;font-family:inherit}
+  .hero-beta input:focus{outline:none;border-color:var(--accent)}
+  .hero-beta .btn{padding:13px 22px;font-size:15px;white-space:nowrap}
+  .hero-note{color:var(--muted);font-size:13px;max-width:560px;margin:12px auto 0;line-height:1.55}
+  .hero-note a{color:var(--text);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
   .mark{height:34px;width:auto}
 
   /* DEMO VIDEO SECTION */
@@ -276,6 +283,8 @@
     .hero-logo-wrap{height:auto;width:min(74%,320px)}
     .cta{flex-direction:column;gap:10px}
     .cta .btn{width:100%;justify-content:center}
+    .hero-beta{flex-direction:column}
+    .hero-beta .btn{width:100%;justify-content:center}
     .nav-right .btn-primary{display:none}
     .beta-card{padding:22px}
     .mock{margin-top:34px}
@@ -320,7 +329,7 @@
     <a class="brand" href="/"><img class="brand-logo" src="assets/logo.png" alt="RUSHR" /></a>
     <div class="nav-right">
       <div class="nav-links">
-        <a href="/" data-fr="← Backpack Lab" data-en="← Backpack Lab">← Backpack Lab</a>
+        <a href="/" data-fr="Backpack Lab" data-en="Backpack Lab">Backpack Lab</a>
         <a href="#features" data-fr="Fonctionnalités" data-en="Features">Fonctionnalités</a>
         <a href="#faq" data-fr="FAQ" data-en="FAQ">FAQ</a>
         <a href="support" data-fr="Support" data-en="Support">Support</a>
@@ -334,7 +343,7 @@
     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="/" data-fr="← Backpack Lab" data-en="← Backpack Lab">← Backpack Lab</a>
+    <a href="/" data-fr="Backpack Lab" data-en="Backpack Lab">Backpack Lab</a>
     <a href="#features" data-fr="Fonctionnalités" data-en="Features">Fonctionnalités</a>
     <a href="#faq" data-fr="FAQ" data-en="FAQ">FAQ</a>
     <a href="support" data-fr="Support" data-en="Support">Support</a>
@@ -347,13 +356,16 @@
   <div class="wrap hero">
     <div>
       <div class="hero-logo-wrap"><img class="hero-logo" src="assets/mark.png" alt="RUSHR" /></div>
-      <span class="pill"><span class="d"></span><span data-fr="Recherche préliminaire · V1 Beta" data-en="Research preview · V1 Beta">Recherche préliminaire · V1 Beta</span></span>
+      <span class="pill"><span class="d"></span><span data-fr="Bêta gratuite · Windows et macOS" data-en="Free beta · Windows &amp; macOS">Bêta gratuite · Windows et macOS</span></span>
       <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><filter id="morph-threshold"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"/></filter></defs></svg>
       <h1 class="morph-h1"><span class="sr-only" data-fr="Triez vos rushes. Montez plus vite." data-en="Sort your rushes. Edit faster.">Triez vos rushes. Montez plus vite.</span><span class="morph" id="morph" aria-hidden="true"><span id="morph-a">Dérushage</span><span id="morph-b"></span></span></h1>
       <p class="sub" data-fr="RUSHR est l'outil de dérushage pour trier ses rushs vidéo. Structurez votre projet, importez, prévisualisez et taguez vos prises — le tout avant d'ouvrir votre logiciel de montage." data-en="RUSHR is the dérushage tool for creators. Build your project structure, import, preview and tag your takes — all before you open your editing software.">RUSHR est l'outil de dérushage pour trier ses rushs vidéo. Structurez votre projet, importez, prévisualisez et taguez vos prises — le tout avant d'ouvrir votre logiciel de montage.</p>
-      <div class="cta">
-        <a href="#beta" class="btn btn-primary" data-fr="Rejoindre la beta" data-en="Join the beta">Rejoindre la beta</a><a href="download" class="btn btn-ghost" data-fr="Télécharger Rushr" data-en="Download Rushr">Télécharger Rushr</a>
-      </div>
+      <p class="hero-local" data-fr="Vos rushes restent sur votre disque : rien n'est envoyé en ligne, aucun temps d'envoi." data-en="Your footage stays on your drive: nothing is uploaded, no upload time.">Vos rushes restent sur votre disque : rien n'est envoyé en ligne, aucun temps d'envoi.</p>
+      <form class="hero-beta" id="heroBeta" onsubmit="return heroBetaGo(event)">
+        <input id="hbEmail" type="email" required autocomplete="email" data-fr-ph="vous@email.com" data-en-ph="you@email.com" placeholder="vous@email.com" aria-label="E-mail" />
+        <button type="submit" class="btn btn-primary" data-track="cta_beta" data-track-label="hero_form" data-fr="Rejoindre la beta" data-en="Join the beta">Rejoindre la beta</button>
+      </form>
+      <p class="hero-note"><span data-fr="Gratuit pendant la bêta. Le lien d'installation arrive par e-mail, même si vous êtes sur téléphone." data-en="Free during the beta. The install link comes by email, even if you're on your phone.">Gratuit pendant la bêta. Le lien d'installation arrive par e-mail, même si vous êtes sur téléphone.</span> <a href="download" data-fr="Déjà inscrit ? Télécharger Rushr" data-en="Already signed up? Download Rushr">Déjà inscrit ? Télécharger Rushr</a></p>
     </div>
 
     <div class="mock" aria-hidden="true">
@@ -531,12 +543,12 @@
   <div class="wrap">
     <div class="eyebrow" data-fr="Programme beta" data-en="Beta program">Programme beta</div>
     <div class="h2" data-fr="Devenez bêta-testeur" data-en="Become a beta tester">Devenez bêta-testeur</div>
-    <p class="lead" data-fr="RUSHR est en recherche préliminaire. Laissez votre email pour recevoir l'accès et aider à façonner l'outil." data-en="RUSHR is in research preview. Drop your email to get access and help shape the tool.">Laissez votre email pour recevoir l'accès.</p>
+    <p class="lead" data-fr="Rushr est gratuit pendant la bêta. Laissez votre e-mail pour recevoir votre licence et le lien de téléchargement, et aidez-nous à façonner l'outil." data-en="Rushr is free during the beta. Drop your email to get your license and download link, and help us shape the tool.">Rushr est gratuit pendant la bêta. Laissez votre e-mail pour recevoir votre licence et le lien de téléchargement, et aidez-nous à façonner l'outil.</p>
 
     <div class="beta-card">
       <form id="betaForm" class="beta-form" onsubmit="return submitBeta(event)">
         <input id="bfName" type="text" required data-fr-ph="Votre nom" data-en-ph="Your name" placeholder="Votre nom" />
-        <input id="bfEmail" type="email" required placeholder="vous@email.com" />
+        <input id="bfEmail" type="email" required data-fr-ph="vous@email.com" data-en-ph="you@email.com" placeholder="vous@email.com" />
         <div class="beta-platform">
           <label><input type="radio" name="bfPlatform" value="WIN" checked /> Windows</label>
           <label><input type="radio" name="bfPlatform" value="MAC" /> macOS (Apple Silicon)</label>
@@ -698,6 +710,20 @@
     document.getElementById('lfr').classList.toggle('on', lang==='fr');
     document.getElementById('len').classList.toggle('on', lang==='en');
     try{ localStorage.setItem('bpl_lang', lang); }catch(e){}
+  }
+
+  // Formulaire du haut de page : on garde l'e-mail, on devine le système, puis on termine dans le formulaire complet.
+  function heroBetaGo(e){
+    e.preventDefault();
+    var email=document.getElementById('hbEmail').value.trim();
+    document.getElementById('bfEmail').value=email;
+    var mac=/Mac|iPhone|iPad/i.test(navigator.platform||navigator.userAgent||'');
+    var radio=document.querySelector('input[name="bfPlatform"][value="'+(mac?'MAC':'WIN')+'"]');
+    if(radio) radio.checked=true;
+    var sec=document.getElementById('beta');
+    if(sec) sec.scrollIntoView({behavior:'smooth',block:'start'});
+    setTimeout(function(){ var n=document.getElementById('bfName'); if(n) n.focus({preventScroll:true}); },450);
+    return false;
   }
 
   async function submitBeta(e){
