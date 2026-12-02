@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Connexion | The Backpack Lab</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/bp-favicon-32.png?v=2" />
+<link href="/assets/fonts/inter.css?v=2" rel="stylesheet" />
+<style>
+  /* Connexion d'une app de bureau (RENAME…) dans le navigateur.
+     L'app ouvre /auth/app-signin#app=rename&port=49152&state=…&key=… (clé publique RSA éphémère).
+     On ouvre ici une session NEUVE (jamais enregistrée dans le navigateur), on passe le captcha et la
+     double vérification si besoin, puis on renvoie à l'app son jeton de rafraîchissement chiffré avec
+     sa clé publique, sur http://127.0.0.1:<port>/callback. Seule l'app peut le déchiffrer. */
+  :root{--bg:#0B0B0D;--surface:#141416;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--accent:#D10202;--accent2:#FF5A55;--text:#F5F5F7;--muted:#8E8E96}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.5;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 18px;-webkit-font-smoothing:antialiased}
+  .card{width:100%;max-width:400px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px 28px}
+  .logo{display:block;height:20px;width:auto;margin:0 auto 20px}
+  h1{font-size:20px;font-weight:700;text-align:center}
+  .lead{color:var(--muted);font-size:14px;text-align:center;margin-top:6px}
+  .step{margin-top:22px}
+  .step[hidden]{display:none}
+  #gBtn{display:flex;justify-content:center;min-height:44px;color-scheme:light}
+  .sep{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;margin:18px 0}
+  .sep::before,.sep::after{content:'';flex:1;height:1px;background:var(--line2)}
+  label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+  input{width:100%;background:#0E0E11;border:1px solid var(--line2);border-radius:10px;color:var(--text);padding:12px 14px;font-size:15px;font-family:inherit}
+  input:focus{outline:none;border-color:var(--accent2)}
+  input.code{letter-spacing:6px;text-align:center;font-size:20px;font-weight:600}
+  .btn{display:flex;align-items:center;justify-content:center;width:100%;border-radius:10px;font-weight:600;font-size:15px;padding:12px;cursor:pointer;border:1px solid transparent;font-family:inherit;margin-top:16px;background:var(--accent);color:#fff}
+  .btn:hover{background:#E8302E}
+  .btn:disabled{opacity:.6;cursor:default}
+  .links{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:16px;font-size:13px}
+  .links a,.links button{color:var(--muted);background:none;border:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+  .links a:hover,.links button:hover{color:var(--text)}
+  .msg{min-height:20px;font-size:13.5px;margin-top:12px;text-align:center}
+  .msg.err{color:#FF6B6B}
+  .msg.ok{color:#7DDC9B}
+  #captchaBox{display:flex;justify-content:center;margin-top:10px}
+  .done{text-align:center}
+  .done .big{font-size:40px;line-height:1;margin-bottom:10px;color:#7DDC9B}
+</style>
+</head>
+<body>
+<main class="card">
+  <img class="logo" id="appLogo" src="/assets/logo.png" alt="" />
+  <h1 id="title">Connexion</h1>
+  <p class="lead" id="lead"></p>
+
+  <!-- 1. Choix : Google ou e-mail + mot de passe -->
+  <section class="step" id="stepLogin">
+    <div id="gBtn"></div><div id="gFallback" hidden></div>
+    <div class="sep" data-t="or">ou</div>
+    <form id="pwForm" novalidate>
+      <label for="email" data-t="email">E-mail</label>
+      <input id="email" type="email" autocomplete="email" required />
+      <label for="pw" data-t="pw">Mot de passe</label>
+      <input id="pw" type="password" autocomplete="current-password" required />
+      <button class="btn" type="submit" id="pwBtn" data-t="signin">Se connecter</button>
+    </form>
+    <div class="links">
+      <button type="button" id="toCode" data-t="nopw">Pas de mot de passe ? Recevoir un code par e-mail</button>
+      <a href="/auth/forgot" target="_blank" rel="noopener" data-t="forgot">Mot de passe oublié</a>
+    </div>
+  </section>
+
+  <!-- 2. Code reçu par e-mail (comptes sans mot de passe) -->
+  <section class="step" id="stepOtp" hidden>
+    <form id="otpEmailForm" novalidate>
+      <label for="otpEmail" data-t="email">E-mail</label>
+      <input id="otpEmail" type="email" autocomplete="email" required />
+      <button class="btn" type="submit" id="otpSendBtn" data-t="sendcode">Recevoir un code</button>
+    </form>
+    <form id="otpForm" novalidate hidden>
+      <label for="otpCode" data-t="code">Code reçu par e-mail</label>
+      <input id="otpCode" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required />
+      <button class="btn" type="submit" id="otpBtn" data-t="verify">Valider</button>
+    </form>
+    <div class="links"><button type="button" class="back" data-t="back">Retour</button></div>
+  </section>
+
+  <!-- 3. Double vérification par e-mail (si activée sur le compte) -->
+  <section class="step" id="step2fa" hidden>
+    <p class="lead" data-t="tfLead">Ce compte utilise la double vérification. Entre le code que nous venons d'envoyer par e-mail.</p>
+    <form id="tfForm" novalidate>
+      <label for="tfCode" data-t="code">Code reçu par e-mail</label>
+      <input id="tfCode" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required />
+      <button class="btn" type="submit" id="tfBtn" data-t="verify">Valider</button>
+    </form>
+    <div class="links"><button type="button" id="tfResend" data-t="resend">Renvoyer un code</button></div>
+  </section>
+
+  <!-- 4. Terminé -->
+  <section class="step done" id="stepDone" hidden>
+    <div class="big">&#10003;</div>
+    <p data-t="done">C'est fait. Retourne dans l'application : tu y es connecté. Tu peux fermer cet onglet.</p>
+  </section>
+
+  <div id="captchaBox"></div>
+  <p class="msg" id="msg" role="status"></p>
+</main>
+
+<script src="/assets/vendor/supabase.js"></script>
+<script src="/assets/turnstile.js?v=20261109"></script>
+<script src="/assets/google-signin.js?v=20261202"></script>
+<script>
+(function(){
+  var APPS={ rename:{ name:'RENAME', logo:'/assets/rename-logo-sm.png' } };
+  var lang=(navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en';
+  document.documentElement.lang=lang;
+  var T={
+    fr:{or:'ou',email:'E-mail',pw:'Mot de passe',signin:'Se connecter',nopw:'Pas de mot de passe ? Recevoir un code par e-mail',forgot:'Mot de passe oublié',
+        sendcode:'Recevoir un code',code:'Code reçu par e-mail',verify:'Valider',back:'Retour',resend:'Renvoyer un code',
+        tfLead:"Ce compte utilise la double vérification. Entre le code que nous venons d'envoyer par e-mail.",
+        done:"C'est fait. Retourne dans l'application : tu y es connecté. Tu peux fermer cet onglet.",
+        title:'Connecte {app} à ton compte',lead:'Utilise le compte The Backpack Lab avec lequel tu as acheté, avec Google ou ton e-mail.',
+        bad:"Ce lien de connexion n'est pas valide. Relance la connexion depuis l'application.",
+        wait:'Connexion…',sent:'Code envoyé. Regarde ta boîte mail (et les spams).',
+        e_login:"E-mail ou mot de passe incorrect. Si tu as créé ton compte avec Google, utilise le bouton Google.",
+        e_confirm:"Ton adresse e-mail n'est pas encore confirmée : ouvre le lien reçu à l'inscription.",
+        e_empty:'Remplis les deux champs.',e_code:'Code incorrect ou expiré.',e_left:'Code incorrect. Essais restants : {n}.',
+        e_locked:'Trop d\'essais. Demande un nouveau code.',e_soon:'Attends quelques secondes avant de redemander un code.',
+        e_nouser:"Aucun compte avec cette adresse. Crée-le sur thebackpacklab.com/account.",
+        e_google:'Connexion Google impossible. Réessaie.',e_gen:'Une erreur est survenue. Réessaie.',e_app:"Impossible de renvoyer la connexion à l'application. Vérifie qu'elle est ouverte, puis relance."},
+    en:{or:'or',email:'Email',pw:'Password',signin:'Sign in',nopw:'No password? Get a code by email',forgot:'Forgot password',
+        sendcode:'Get a code',code:'Code received by email',verify:'Confirm',back:'Back',resend:'Send a new code',
+        tfLead:'This account uses two-step verification. Enter the code we just emailed you.',
+        done:"Done. Go back to the app: you're signed in. You can close this tab.",
+        title:'Connect {app} to your account',lead:'Use the The Backpack Lab account you bought with, through Google or your email.',
+        bad:'This sign-in link is not valid. Start signing in again from the app.',
+        wait:'Signing in…',sent:'Code sent. Check your inbox (and spam).',
+        e_login:'Incorrect email or password. If you created your account with Google, use the Google button.',
+        e_confirm:'Your email is not confirmed yet: open the link you got when you signed up.',
+        e_empty:'Fill in both fields.',e_code:'Wrong or expired code.',e_left:'Wrong code. Attempts left: {n}.',
+        e_locked:'Too many attempts. Ask for a new code.',e_soon:'Wait a few seconds before asking for a new code.',
+        e_nouser:'No account with this email. Create one on thebackpacklab.com/account.',
+        e_google:'Google sign-in failed. Try again.',e_gen:'Something went wrong. Try again.',e_app:'Could not send the sign-in back to the app. Make sure it is open, then start again.'}
+  }[lang];
+  function t(k,v){ var s=T[k]||k; if(v) Object.keys(v).forEach(function(x){ s=s.replace('{'+x+'}',v[x]); }); return s; }
+  function $(id){ return document.getElementById(id); }
+  document.querySelectorAll('[data-t]').forEach(function(el){ el.textContent=t(el.getAttribute('data-t')); });
+
+  function msg(text,kind){ var m=$('msg'); m.textContent=text||''; m.className='msg'+(kind?' '+kind:''); }
+  function show(id){ ['stepLogin','stepOtp','step2fa','stepDone'].forEach(function(s){ $(s).hidden=(s!==id); }); msg(''); }
+
+  // ---- Paramètres envoyés par l'app (dans le fragment : jamais transmis au serveur) ----
+  var p=new URLSearchParams(location.hash.replace(/^#/,''));
+  var app=APPS[p.get('app')||''];
+  var port=parseInt(p.get('port')||'',10);
+  var state=p.get('state')||'';
+  var key=p.get('key')||'';
+  // Port limité à la plage de l'app et hôte fixe 127.0.0.1 : la page ne peut renvoyer le jeton nulle part ailleurs.
+  var valid=!!app && port>=49152 && port<=49200 && /^[A-Za-z0-9_-]{16,64}$/.test(state) && /^[A-Za-z0-9_-]{200,800}$/.test(key);
+  try{ history.replaceState(null,'',location.pathname); }catch(e){}
+
+  if(!valid){ $('title').textContent=t('bad'); ['stepLogin','captchaBox'].forEach(function(id){ $(id).hidden=true; }); return; }
+  $('title').textContent=t('title',{app:app.name});
+  $('lead').textContent=t('lead');
+  $('appLogo').src=app.logo; $('appLogo').alt=app.name;
+
+  // Session neuve, gardée en mémoire seulement : la session du site dans ce navigateur n'est pas touchée.
+  var SB=window.supabase.createClient('https://vztqykihtnkscwcodkyf.supabase.co','sb_publishable_z37RvcwDHOhoyS7GQIxn8Q_ZOifPQ4l',
+    {auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'bpl-app-signin'}});
+  var session=null, otpEmail='';
+
+  BPLCaptcha.mount($('captchaBox'));
+  BPLGoogle.init({ sb:SB, holder:$('gBtn'), fallback:$('gFallback'), lang:function(){ return lang; },
+    onSuccess:function(d){ signedIn(d&&d.session); },
+    onError:function(){ msg(t('e_google'),'err'); } });
+
+  function b64u(bytes){ var s=''; bytes.forEach(function(b){ s+=String.fromCharCode(b); }); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+  function unb64u(s){ s=s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='='; var r=atob(s), a=new Uint8Array(r.length); for(var i=0;i<r.length;i++) a[i]=r.charCodeAt(i); return a; }
+
+  async function signedIn(s){
+    if(!s||!s.refresh_token){ msg(t('e_gen'),'err'); return; }
+    session=s;
+    try{
+      var st=await SB.rpc('sec_status');
+      if(!st.error&&st.data&&st.data.needs_second_factor){ show('step2fa'); await sendTwoFactor(); return; }
+    }catch(e){}
+    handoff();
+  }
+
+  async function handoff(){
+    try{
+      var pub=await crypto.subtle.importKey('spki',unb64u(key),{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
+      var enc=new Uint8Array(await crypto.subtle.encrypt({name:'RSA-OAEP'},pub,new TextEncoder().encode(session.refresh_token)));
+      session=null;
+      show('stepDone');
+      location.href='http://127.0.0.1:'+port+'/callback?state='+encodeURIComponent(state)+'&data='+b64u(enc);
+    }catch(e){ console.error('handoff failed:',e); msg(t('e_app'),'err'); }
+  }
+
+  function errText(e){
+    var m=String((e&&(e.code||e.message))||e||'');
+    if(/invalid_credentials|Invalid login/i.test(m)) return t('e_login');
+    if(/not confirmed|email_not_confirmed/i.test(m)) return t('e_confirm');
+    if(/otp_expired|expired|invalid.*token|Token has expired/i.test(m)) return t('e_code');
+    if(/Signups not allowed|user_not_found|otp_disabled/i.test(m)) return t('e_nouser');
+    if(/rate|too many|security purposes/i.test(m)) return t('e_soon');
+    return t('e_gen');
+  }
+
+  // ---- E-mail + mot de passe ----
+  $('pwForm').addEventListener('submit',async function(e){
+    e.preventDefault();
+    var email=$('email').value.trim(), pw=$('pw').value;
+    if(!email||!pw){ msg(t('e_empty'),'err'); return; }
+    $('pwBtn').disabled=true; msg(t('wait'));
+    try{
+      var r=await BPLCaptcha.withToken(function(ct){ return SB.auth.signInWithPassword({email:email,password:pw,options:{captchaToken:ct}}); });
+      if(r.error) throw r.error;
+      await signedIn(r.data.session);
+    }catch(ex){ msg(errText(ex),'err'); }
+    finally{ $('pwBtn').disabled=false; }
+  });
+
+  // ---- Code par e-mail (comptes créés sans mot de passe) ----
+  $('toCode').addEventListener('click',function(){ $('otpEmail').value=$('email').value.trim(); show('stepOtp'); });
+  document.querySelectorAll('.back').forEach(function(b){ b.addEventListener('click',function(){ $('otpForm').hidden=true; $('otpEmailForm').hidden=false; show('stepLogin'); }); });
+  $('otpEmailForm').addEventListener('submit',async function(e){
+    e.preventDefault();
+    otpEmail=$('otpEmail').value.trim(); if(!otpEmail){ msg(t('e_empty'),'err'); return; }
+    $('otpSendBtn').disabled=true; msg(t('wait'));
+    try{
+      var r=await BPLCaptcha.withToken(function(ct){ return SB.auth.signInWithOtp({email:otpEmail,options:{shouldCreateUser:false,captchaToken:ct}}); });
+      if(r.error) throw r.error;
+      $('otpEmailForm').hidden=true; $('otpForm').hidden=false; msg(t('sent'),'ok'); $('otpCode').focus();
+    }catch(ex){ msg(errText(ex),'err'); }
+    finally{ $('otpSendBtn').disabled=false; }
+  });
+  $('otpForm').addEventListener('submit',async function(e){
+    e.preventDefault();
+    var code=$('otpCode').value.replace(/\D/g,''); if(!code){ msg(t('e_code'),'err'); return; }
+    $('otpBtn').disabled=true; msg(t('wait'));
+    try{
+      var r=await SB.auth.verifyOtp({email:otpEmail,token:code,type:'email'});
+      if(r.error) throw r.error;
+      await signedIn(r.data.session);
+    }catch(ex){ msg(errText(ex),'err'); }
+    finally{ $('otpBtn').disabled=false; }
+  });
+
+  // ---- Double vérification (après un mot de passe) ----
+  async function sendTwoFactor(){
+    try{
+      var r=await SB.rpc('sec_send_login_code'); if(r.error) throw r.error;
+      var s=r.data&&r.data.status;
+      if(s==='sent') msg(t('sent'),'ok'); else if(s==='too_soon') msg(t('e_soon'),'err'); else if(s==='limit') msg(t('e_locked'),'err'); else if(s==='not_needed') handoff();
+    }catch(ex){ msg(t('e_gen'),'err'); }
+  }
+  $('tfResend').addEventListener('click',sendTwoFactor);
+  $('tfForm').addEventListener('submit',async function(e){
+    e.preventDefault();
+    var code=$('tfCode').value.replace(/\D/g,''); if(!code){ msg(t('e_code'),'err'); return; }
+    $('tfBtn').disabled=true;
+    try{
+      var r=await SB.rpc('sec_verify_login_code',{p_code:code}); if(r.error) throw r.error;
+      var d=r.data||{};
+      if(d.status==='ok'){ handoff(); return; }
+      if(d.status==='invalid') msg(t('e_left',{n:d.left}),'err');
+      else if(d.status==='locked') msg(t('e_locked'),'err');
+      else msg(t('e_code'),'err');
+    }catch(ex){ msg(t('e_gen'),'err'); }
+    finally{ $('tfBtn').disabled=false; }
+  });
+})();
+</script>
+</body>
+</html>

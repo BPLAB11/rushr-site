@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title data-fr="RENAME — Renommer des fichiers en lot, simplement | Windows" data-en="RENAME — Batch rename files, simply | Windows">RENAME — Renommer des fichiers en lot, simplement | Windows</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/rename-favicon-32.png" />
+<link rel="apple-touch-icon" href="assets/rename-apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="BACKPACK LAB" />
+<meta property="og:title" content="RENAME — Renommer des fichiers en lot, simplement" />
+<meta property="og:description" content="Remplace, enlève, ajoute, numérote : renomme des centaines de fichiers en un clic, avec l'aperçu avant de valider. Gratuit jusqu'à 20 fichiers par lot." />
+<meta property="og:url" content="https://thebackpacklab.com/rename" />
+<meta property="og:image" content="https://thebackpacklab.com/assets/rename-favicon-512.png" />
+<meta name="twitter:card" content="summary" />
+<meta name="description" data-fr="RENAME : logiciel Windows pour renommer des fichiers en lot. Remplacer, enlever, ajouter, numéroter, changer la casse, avec l'aperçu avant de valider. Gratuit jusqu'à 20 fichiers par lot." data-en="RENAME: Windows app to batch rename files. Replace, remove, add, number, change case, with a preview before you apply. Free up to 20 files per batch." content="RENAME : logiciel Windows pour renommer des fichiers en lot. Remplacer, enlever, ajouter, numéroter, changer la casse, avec l'aperçu avant de valider. Gratuit jusqu'à 20 fichiers par lot." />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"RENAME","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows","description":"Logiciel pour renommer des fichiers en lot : remplacer, enlever, ajouter, numéroter, changer la casse, avec aperçu avant de valider.","url":"https://thebackpacklab.com/rename","offers":[{"@type":"Offer","name":"Gratuit","price":"0","priceCurrency":"EUR"},{"@type":"Offer","name":"Mensuel","price":"4.99","priceCurrency":"EUR"},{"@type":"Offer","name":"Annuel","price":"14.99","priceCurrency":"EUR"},{"@type":"Offer","name":"À vie","price":"24.99","priceCurrency":"EUR"}],"publisher":{"@type":"Organization","name":"BACKPACK LAB","url":"https://thebackpacklab.com/"}}</script>
+<link href="assets/fonts/inter.css?v=2" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0B0B0D; --surface:#141416; --surface2:#1B1B1F; --line:rgba(255,255,255,.07);
+    --line2:rgba(255,255,255,.12); --accent:#D10202; --accent2:#FF5A55;
+    --text:#F5F5F7; --muted:#8E8E96; --muted2:#606068;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:hidden;scroll-padding-top:80px}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  ::-webkit-scrollbar{width:10px;background:var(--surface)}
+  ::-webkit-scrollbar-thumb{background:var(--accent);border-radius:5px}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(11,11,13,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand img{height:22px;width:auto;display:block}
+  .nav-right{display:flex;align-items:center;gap:18px}
+  .nav-links{display:flex;gap:22px;font-size:14px;color:var(--muted)}
+  .nav-links a{white-space:nowrap}
+  .nav-links a:hover{color:var(--text)}
+  .lang{display:flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
+  .lang button{background:transparent;border:0;color:var(--muted);font-size:12px;font-weight:600;padding:5px 9px;cursor:pointer;font-family:inherit}
+  .lang button.on{background:var(--accent);color:#fff}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;font-weight:600;font-size:14px;padding:10px 18px;cursor:pointer;border:1px solid transparent;font-family:inherit;transition:.15s;white-space:nowrap}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:#E8302E}
+  .btn-ghost{background:transparent;border-color:var(--line2);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent2);color:var(--accent2)}
+  .btn[aria-disabled="true"]{opacity:.55;cursor:default;pointer-events:none}
+  .menu-btn{display:none;flex-direction:column;justify-content:center;gap:5px;width:30px;height:30px;background:transparent;border:0;cursor:pointer;padding:0}
+  .menu-btn span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:.25s ease}
+  .menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-btn.open span:nth-child(2){opacity:0}
+  .menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .mobile-menu{display:none;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line)}
+  .mobile-menu a{padding:14px 24px;font-size:15px;color:var(--muted);border-bottom:1px solid var(--line)}
+
+  /* HERO */
+  header{padding:76px 0 56px;position:relative;text-align:center}
+  .hero-glow{position:absolute;top:-140px;left:0;right:0;margin:0 auto;width:760px;max-width:100%;height:440px;background:radial-gradient(closest-side,rgba(209,2,2,.22),transparent);filter:blur(24px);pointer-events:none}
+  .hero{position:relative}
+  .hero-logo{width:min(520px,86%);height:auto;margin:0 auto 26px;display:block}
+  .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:12.5px;color:var(--muted);margin-bottom:20px}
+  .pill .d{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  h1{font-size:clamp(32px,5.4vw,54px);line-height:1.08;font-weight:800;letter-spacing:-1px;max-width:820px;margin:0 auto}
+  h1 em{font-style:normal;color:var(--accent2)}
+  .sub{color:var(--muted);font-size:clamp(15px,2.1vw,18.5px);max-width:640px;margin:18px auto 0}
+  .cta{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+  .cta .btn{padding:13px 24px;font-size:15px}
+  .hero-note{color:var(--muted);font-size:13px;margin-top:12px}
+
+  /* DEMO avant / après */
+  .demo{max-width:860px;margin:50px auto 0;border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:#0F0F12;text-align:left;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .demo-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#141418;border-bottom:1px solid var(--line)}
+  .demo-bar i{width:11px;height:11px;border-radius:50%;background:#2a2a2e;display:block}
+  .demo-bar span{margin-left:10px;font-size:12px;color:var(--muted)}
+  .demo-rule{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .chip{font-size:12px;font-weight:600;border:1px solid var(--line2);border-radius:8px;padding:5px 10px;color:var(--muted);cursor:pointer;background:transparent;font-family:inherit}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .demo table{width:100%;border-collapse:collapse;font-size:13.5px}
+  .demo th{font-size:10.5px;letter-spacing:1.2px;color:var(--muted2);font-weight:700;text-align:left;padding:10px 16px;border-bottom:1px solid var(--line)}
+  .demo td{padding:9px 16px;border-bottom:1px solid var(--line);font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:0}
+  .demo td.old{color:var(--muted);width:50%}
+  .demo td.new{color:var(--text)}
+  .demo td.new b{color:var(--accent2);font-weight:600}
+  .demo tr:last-child td{border-bottom:0}
+  .demo-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line);background:#121215;font-size:12.5px;color:var(--muted)}
+  .demo-foot .btn{padding:7px 14px;font-size:13px}
+
+  /* SECTIONS */
+  section{padding:72px 0}
+  .eyebrow{color:var(--accent2);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;text-align:center}
+  .h2{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.5px;text-align:center;margin-top:10px}
+  .lead{color:var(--muted);text-align:center;max-width:620px;margin:14px auto 0;font-size:16px}
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+  .feat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;transition:transform .3s ease,border-color .3s ease}
+  .feat:hover{transform:translateY(-5px);border-color:rgba(209,2,2,.45)}
+  .feat .ic{width:48px;height:48px;border-radius:12px;background:rgba(209,2,2,.12);border:1.5px solid rgba(209,2,2,.4);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+  .feat .ic svg{width:24px;height:24px;stroke:var(--accent2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .feat h3{font-size:17px;font-weight:700;margin-bottom:6px}
+  .feat p{color:var(--muted);font-size:14px;line-height:1.55}
+  .feat code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:var(--text);background:var(--surface2);border-radius:5px;padding:1px 5px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+  .step{padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+  .step .n{font-size:13px;font-weight:700;color:#fff;background:var(--accent);width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .step h4{font-size:15.5px;font-weight:700;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:13.5px}
+
+  /* TARIFS */
+  #tarifs{background:#0E0E11}
+  .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px;align-items:stretch}
+  .plan{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 22px;display:flex;flex-direction:column;transition:border-color .25s ease,box-shadow .25s ease}
+  .plan.featured{border:2px solid var(--accent);background:linear-gradient(160deg,var(--surface),rgba(209,2,2,.08))}
+  .plan.picked{box-shadow:0 0 0 3px rgba(255,90,85,.35)}
+  .ribbon{position:absolute;top:-12px;left:22px;font-size:11px;font-weight:700;letter-spacing:.4px;color:#fff;background:var(--accent);border-radius:999px;padding:3px 10px}
+  .ribbon.soft{background:var(--surface2);border:1px solid var(--line2);color:var(--text)}
+  .plan .p-name{font-weight:700;font-size:15px}
+  .plan .p-amount{font-size:36px;font-weight:800;letter-spacing:-1px;margin-top:8px;line-height:1.1}
+  .plan .p-per{font-size:13px;color:var(--muted);margin-top:4px;min-height:21px}
+  .plan ul{list-style:none;margin:20px 0 24px;display:grid;gap:9px;font-size:14px;flex:1}
+  .plan li{display:flex;gap:10px;color:#D8D8DC}
+  .plan li::before{content:'';flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-top:8px}
+  .plan li.dim{color:var(--muted)}
+  .plan li.dim::before{background:var(--muted2)}
+  .plan .btn{width:100%;padding:12px}
+  .price-note{max-width:760px;margin:26px auto 0;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.6}
+  .price-note a{color:var(--text);text-decoration:underline;text-underline-offset:2px}
+  .soon{display:none;text-align:center;margin-top:18px;font-size:13.5px;color:var(--accent2)}
+  .pricing-off .soon{display:block}
+
+  /* FAQ */
+  .faq{margin:46px auto 0;max-width:800px}
+  .faq-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+  .faq-question{padding:18px 22px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:600;font-size:15px}
+  .faq-question::after{content:'+';font-size:20px;color:var(--accent2);font-weight:700;transition:transform .3s ease}
+  .faq-item.open .faq-question::after{transform:rotate(45deg)}
+  .faq-answer{padding:0 22px 18px;color:var(--muted);font-size:14px;line-height:1.6;display:none}
+  .faq-item.open .faq-answer{display:block}
+
+  footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:13px}
+  .foot-in{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .foot-in img{height:16px;width:auto}
+  .foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;width:100%;font-size:12.5px;padding-top:6px}
+  .foot-links a:hover{color:var(--text)}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  @media(max-width:1000px){ .plans{grid-template-columns:1fr 1fr;gap:22px 16px} }
+  @media(max-width:860px){
+    .features{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .menu-btn{display:flex}
+    .mobile-menu.show{display:flex}
+    section{padding:56px 0}
+  }
+  @media(max-width:600px){
+    .wrap{padding:0 18px}
+    header{padding:44px 0 36px}
+    .features,.plans{grid-template-columns:1fr}
+    .cta{flex-direction:column}
+    .cta .btn{width:100%}
+    .demo td.old{display:none}
+    .demo th:first-child{display:none}
+  }
+</style>
+<script src="assets/consent.js" defer></script>
+<link rel="canonical" href="https://thebackpacklab.com/rename" />
+<script>(function(){var p=location.pathname;if(/\.html$/.test(p)){try{history.replaceState(null,'',p.replace(/\.html$/,'')+location.search+location.hash);}catch(e){}}})();</script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="rename" aria-label="RENAME"><img src="assets/rename-logo-sm.png" alt="RENAME" width="160" height="22" /></a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="/" data-fr="Backpack Lab" data-en="Backpack Lab">Backpack Lab</a>
+        <a href="#fonctions" data-fr="Fonctions" data-en="Features">Fonctions</a>
+        <a href="#tarifs" data-fr="Tarifs" data-en="Pricing">Tarifs</a>
+        <a href="#faq" data-fr="FAQ" data-en="FAQ">FAQ</a>
+        <a href="account" data-fr="Mon compte" data-en="My account">Mon compte</a>
+      </div>
+      <div class="lang">
+        <button id="lfr" class="on" onclick="setLang('fr')">FR</button>
+        <button id="len" onclick="setLang('en')">EN</button>
+      </div>
+      <button class="menu-btn" id="menuBtn" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="/" data-fr="Backpack Lab" data-en="Backpack Lab">Backpack Lab</a>
+    <a href="#fonctions" data-fr="Fonctions" data-en="Features">Fonctions</a>
+    <a href="#tarifs" data-fr="Tarifs" data-en="Pricing">Tarifs</a>
+    <a href="#faq" data-fr="FAQ" data-en="FAQ">FAQ</a>
+    <a href="account" data-fr="Mon compte" data-en="My account">Mon compte</a>
+  </div>
+</nav>
+
+<header>
+  <div class="hero-glow"></div>
+  <div class="wrap hero">
+    <img class="hero-logo" src="assets/rename-logo.webp" width="900" height="126" alt="RENAME" />
+    <span class="pill"><span class="d"></span><span data-fr="Windows · Gratuit jusqu'à 20 fichiers par lot" data-en="Windows · Free up to 20 files per batch">Windows · Gratuit jusqu'à 20 fichiers par lot</span></span>
+    <h1 data-fr="Renomme des centaines de fichiers <em>en un clic</em>." data-en="Rename hundreds of files <em>in one click</em>.">Renomme des centaines de fichiers <em>en un clic</em>.</h1>
+    <p class="sub" data-fr="Glisse tes fichiers, choisis une action, regarde le résultat, puis clique sur Renommer. Rien ne change tant que tu n'as pas validé, et tu peux annuler." data-en="Drop your files, pick an action, check the result, then click Rename. Nothing changes until you confirm, and you can undo.">Glisse tes fichiers, choisis une action, regarde le résultat, puis clique sur Renommer. Rien ne change tant que tu n'as pas validé, et tu peux annuler.</p>
+    <div class="cta">
+      <a class="btn btn-primary" id="dlHero" href="#tarifs" data-track="download" data-track-label="rename_hero" data-fr="Télécharger RENAME" data-en="Download RENAME">Télécharger RENAME</a>
+      <a class="btn btn-ghost" id="ctaPricing" href="#tarifs" data-fr="Voir les tarifs" data-en="See pricing">Voir les tarifs</a>
+    </div>
+    <p class="hero-note" id="dlNote" data-fr="Toutes les fonctions sont incluses dans la version gratuite." data-en="Every feature is included in the free version.">Toutes les fonctions sont incluses dans la version gratuite.</p>
+
+    <div class="demo" aria-label="Exemple de renommage">
+      <div class="demo-bar"><i></i><i></i><i></i><span data-fr="Aperçu avant de renommer" data-en="Preview before renaming">Aperçu avant de renommer</span></div>
+      <div class="demo-rule" role="tablist">
+        <button class="chip on" data-demo="replace" data-fr="Remplacer" data-en="Replace">Remplacer</button>
+        <button class="chip" data-demo="number" data-fr="Numéroter" data-en="Number">Numéroter</button>
+        <button class="chip" data-demo="template" data-fr="Nouveau nom" data-en="New name">Nouveau nom</button>
+        <button class="chip" data-demo="case" data-fr="Majuscules" data-en="Case">Majuscules</button>
+      </div>
+      <table>
+        <thead><tr><th data-fr="NOM ACTUEL" data-en="CURRENT NAME">NOM ACTUEL</th><th data-fr="NOUVEAU NOM" data-en="NEW NAME">NOUVEAU NOM</th></tr></thead>
+        <tbody id="demoRows"></tbody>
+      </table>
+      <div class="demo-foot"><span id="demoHint"></span><span class="btn btn-primary" aria-hidden="true" data-fr="Renommer 5 éléments" data-en="Rename 5 items">Renommer 5 éléments</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="fonctions" class="reveal">
+  <div class="wrap">
+    <div class="eyebrow" data-fr="Fonctions" data-en="Features">Fonctions</div>
+    <div class="h2" data-fr="Six actions, zéro prise de tête" data-en="Six actions, zero hassle">Six actions, zéro prise de tête</div>
+    <p class="lead" data-fr="Chaque action se règle en quelques champs. Les options avancées restent cachées tant que tu n'en as pas besoin." data-en="Each action takes a couple of fields. Advanced options stay hidden until you need them.">Chaque action se règle en quelques champs. Les options avancées restent cachées tant que tu n'en as pas besoin.</p>
+    <div class="features">
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h11M4 17h11M15 4l3 3-3 3M15 14l3 3-3 3"/></svg></div>
+        <h3 data-fr="Remplacer" data-en="Replace">Remplacer</h3>
+        <p data-fr="Un mot par un autre dans tous les noms, avec respect de la casse ou expressions régulières si tu veux aller plus loin." data-en="Swap one word for another in every name, with case matching or regular expressions if you want to go further.">Un mot par un autre dans tous les noms, avec respect de la casse ou expressions régulières si tu veux aller plus loin.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M9 6l-4 6 4 6"/></svg></div>
+        <h3 data-fr="Enlever" data-en="Remove">Enlever</h3>
+        <p data-fr="Supprime un texte partout (« copie », « (1) »…) ou un nombre de caractères à un endroit précis du nom." data-en="Strip a text everywhere (“copy”, “(1)”…) or a number of characters at a precise spot in the name.">Supprime un texte partout (« copie », « (1) »…) ou un nombre de caractères à un endroit précis du nom.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+        <h3 data-fr="Ajouter" data-en="Add">Ajouter</h3>
+        <p data-fr="Du texte au début, à la fin ou au milieu du nom. Tu peux aussi changer l'extension de tous les fichiers d'un coup." data-en="Text at the start, the end or in the middle of the name. You can also change the extension of every file at once.">Du texte au début, à la fin ou au milieu du nom. Tu peux aussi changer l'extension de tous les fichiers d'un coup.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 7h2v10M11 9a2 2 0 1 1 4 0c0 2-4 3-4 8h4M19 7h-2"/></svg></div>
+        <h3 data-fr="Numéroter" data-en="Number">Numéroter</h3>
+        <p data-fr="01, 02, 03… au début, à la fin ou à une position précise. Choisis le départ, le pas, le nombre de chiffres et l'ordre des fichiers." data-en="01, 02, 03… at the start, the end or a precise position. Pick the start, step, number of digits and file order.">01, 02, 03… au début, à la fin ou à une position précise. Choisis le départ, le pas, le nombre de chiffres et l'ordre des fichiers.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 18l4-12 4 12M5.5 14h5M15 12h5M15 18h5M17.5 12v6"/></svg></div>
+        <h3 data-fr="Majuscules et espaces" data-en="Case and spaces">Majuscules et espaces</h3>
+        <p data-fr="Tout en majuscules, en minuscules ou une majuscule à chaque mot. Nettoie aussi les espaces en trop et les tirets bas." data-en="All caps, lowercase or a capital on each word. Also cleans extra spaces and underscores.">Tout en majuscules, en minuscules ou une majuscule à chaque mot. Nettoie aussi les espaces en trop et les tirets bas.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div>
+        <h3 data-fr="Nouveau nom" data-en="New name">Nouveau nom</h3>
+        <p data-fr="Écris un nom complet et clique sur les éléments à insérer : numéro, nom actuel, date, heure, dossier. Exemple : <code>Vacances {date} {n}</code>." data-en="Type a full name and click the pieces to insert: number, current name, date, time, folder. Example: <code>Holidays {date} {n}</code>.">Écris un nom complet et clique sur les éléments à insérer : numéro, nom actuel, date, heure, dossier. Exemple : <code>Vacances {date} {n}</code>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="comment" class="reveal" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow" data-fr="Comment ça marche" data-en="How it works">Comment ça marche</div>
+    <div class="h2" data-fr="Trois étapes, c'est tout" data-en="Three steps, that's all">Trois étapes, c'est tout</div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h4 data-fr="Ajoute tes fichiers" data-en="Add your files">Ajoute tes fichiers</h4><p data-fr="Glisse des fichiers ou des dossiers entiers dans la fenêtre. Photos, vidéos, documents : tout type de fichier." data-en="Drop files or whole folders into the window. Photos, videos, documents: any file type.">Glisse des fichiers ou des dossiers entiers dans la fenêtre. Photos, vidéos, documents : tout type de fichier.</p></div>
+      <div class="step"><div class="n">2</div><h4 data-fr="Choisis une action" data-en="Pick an action">Choisis une action</h4><p data-fr="Le nouveau nom s'affiche en direct à côté de l'ancien. Tu peux même corriger un nom à la main dans la liste." data-en="The new name shows up live next to the old one. You can even fix a name by hand in the list.">Le nouveau nom s'affiche en direct à côté de l'ancien. Tu peux même corriger un nom à la main dans la liste.</p></div>
+      <div class="step"><div class="n">3</div><h4 data-fr="Clique sur Renommer" data-en="Click Rename">Clique sur Renommer</h4><p data-fr="C'est fait. Une erreur ? Le bouton Annuler remet les anciens noms." data-en="Done. Made a mistake? The Undo button puts the old names back.">C'est fait. Une erreur ? Le bouton Annuler remet les anciens noms.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tarifs" class="reveal">
+  <div class="wrap" id="pricingWrap">
+    <div class="eyebrow" data-fr="Tarifs" data-en="Pricing">Tarifs</div>
+    <div class="h2" data-fr="Toutes les fonctions, même en gratuit" data-en="Every feature, even for free">Toutes les fonctions, même en gratuit</div>
+    <p class="lead" data-fr="Premium enlève seulement la limite de 20 fichiers par lot. Prends le mois pour un gros tri, ou paie une fois pour toujours." data-en="Premium only removes the 20-files-per-batch limit. Take a month for a big cleanup, or pay once for good.">Premium enlève seulement la limite de 20 fichiers par lot. Prends le mois pour un gros tri, ou paie une fois pour toujours.</p>
+
+    <div class="plans">
+      <div class="plan" data-plan-card="free">
+        <div class="p-name" data-fr="Gratuit" data-en="Free">Gratuit</div>
+        <div class="p-amount">0 €</div>
+        <div class="p-per" data-fr="pour toujours" data-en="forever">pour toujours</div>
+        <ul>
+          <li data-fr="20 fichiers par lot" data-en="20 files per batch">20 fichiers par lot</li>
+          <li data-fr="Toutes les actions" data-en="Every action">Toutes les actions</li>
+          <li data-fr="Annulation du dernier renommage" data-en="Undo the last rename">Annulation du dernier renommage</li>
+          <li class="dim" data-fr="Sans compte" data-en="No account needed">Sans compte</li>
+        </ul>
+        <a class="btn btn-ghost" id="dlFree" href="#tarifs" data-track="download" data-track-label="rename_free" data-fr="Télécharger" data-en="Download">Télécharger</a>
+      </div>
+
+      <div class="plan" data-plan-card="monthly">
+        <div class="p-name" data-fr="Mensuel" data-en="Monthly">Mensuel</div>
+        <div class="p-amount">4,99 €</div>
+        <div class="p-per" data-fr="par mois, sans engagement" data-en="per month, cancel anytime">par mois, sans engagement</div>
+        <ul>
+          <li data-fr="Fichiers illimités" data-en="Unlimited files">Fichiers illimités</li>
+          <li data-fr="Toutes les mises à jour" data-en="Every update">Toutes les mises à jour</li>
+          <li data-fr="Support par e-mail" data-en="Email support">Support par e-mail</li>
+          <li data-fr="1 PC" data-en="1 PC">1 PC</li>
+        </ul>
+        <a class="btn btn-ghost" data-buy="rename_monthly" href="account?subscribe=rename_monthly&amp;mode=signup" data-track="select_plan" data-track-label="rename_monthly" data-fr="Choisir Mensuel" data-en="Choose Monthly">Choisir Mensuel</a>
+      </div>
+
+      <div class="plan featured" data-plan-card="yearly">
+        <span class="ribbon" data-fr="Le plus choisi" data-en="Most popular">Le plus choisi</span>
+        <div class="p-name" data-fr="Annuel" data-en="Yearly">Annuel</div>
+        <div class="p-amount">14,99 €</div>
+        <div class="p-per" data-fr="par an, soit 1,25 € par mois" data-en="per year, that's €1.25 a month">par an, soit 1,25 € par mois</div>
+        <ul>
+          <li data-fr="Fichiers illimités" data-en="Unlimited files">Fichiers illimités</li>
+          <li data-fr="Toutes les mises à jour" data-en="Every update">Toutes les mises à jour</li>
+          <li data-fr="Support par e-mail" data-en="Email support">Support par e-mail</li>
+          <li data-fr="2 PC" data-en="2 PCs">2 PC</li>
+        </ul>
+        <a class="btn btn-primary" data-buy="rename_annual" href="account?subscribe=rename_annual&amp;mode=signup" data-track="select_plan" data-track-label="rename_annual" data-fr="Choisir Annuel" data-en="Choose Yearly">Choisir Annuel</a>
+      </div>
+
+      <div class="plan" data-plan-card="lifetime">
+        <span class="ribbon soft" data-fr="Payé une fois" data-en="Pay once">Payé une fois</span>
+        <div class="p-name" data-fr="À vie" data-en="Lifetime">À vie</div>
+        <div class="p-amount">24,99 €</div>
+        <div class="p-per" data-fr="un seul paiement" data-en="one-time payment">un seul paiement</div>
+        <ul>
+          <li data-fr="Fichiers illimités" data-en="Unlimited files">Fichiers illimités</li>
+          <li data-fr="Mises à jour à vie" data-en="Lifetime updates">Mises à jour à vie</li>
+          <li data-fr="Support par e-mail" data-en="Email support">Support par e-mail</li>
+          <li data-fr="3 PC" data-en="3 PCs">3 PC</li>
+        </ul>
+        <a class="btn btn-ghost" data-buy="rename_lifetime" href="account?subscribe=rename_lifetime&amp;mode=signup" data-track="select_plan" data-track-label="rename_lifetime" data-fr="Choisir À vie" data-en="Choose Lifetime">Choisir À vie</a>
+      </div>
+    </div>
+
+    <p class="soon" data-fr="Les offres Premium arrivent très bientôt. La version gratuite est déjà complète." data-en="Premium plans are coming very soon. The free version is already complete.">Les offres Premium arrivent très bientôt. La version gratuite est déjà complète.</p>
+    <p class="price-note" data-fr="Paiement sécurisé par Stripe. TVA non applicable, art. 293 B du CGI. Facture disponible dans ton espace client. Les abonnements se résilient à tout moment depuis &lt;a href=&quot;account&quot;&gt;ton compte&lt;/a&gt;. La licence étant livrée immédiatement, le droit de rétractation de 14 jours ne s'applique plus une fois l'achat validé." data-en="Secure payment by Stripe. VAT not applicable, art. 293 B of the French tax code. Invoice available in your account. Subscriptions can be canceled anytime from &lt;a href=&quot;account&quot;&gt;your account&lt;/a&gt;. Because the license is delivered immediately, the 14-day withdrawal right no longer applies once you buy.">Paiement sécurisé par Stripe. TVA non applicable, art. 293 B du CGI. Facture disponible dans ton espace client. Les abonnements se résilient à tout moment depuis <a href="account">ton compte</a>. La licence étant livrée immédiatement, le droit de rétractation de 14 jours ne s'applique plus une fois l'achat validé.</p>
+  </div>
+</section>
+
+<section id="faq" class="reveal">
+  <div class="wrap">
+    <div class="eyebrow">FAQ</div>
+    <div class="h2" data-fr="Questions fréquentes" data-en="Frequently asked questions">Questions fréquentes</div>
+    <div class="faq">
+      <div class="faq-item">
+        <div class="faq-question" data-fr="La version gratuite est-elle limitée dans le temps ?" data-en="Is the free version time-limited?">La version gratuite est-elle limitée dans le temps ?</div>
+        <div class="faq-answer" data-fr="Non. Elle est gratuite pour toujours, avec toutes les actions. La seule limite : 20 fichiers par lot. Pour en renommer plus, tu peux faire plusieurs lots ou passer à Premium." data-en="No. It's free forever, with every action. The only limit: 20 files per batch. To rename more, run several batches or go Premium.">Non. Elle est gratuite pour toujours, avec toutes les actions. La seule limite : 20 fichiers par lot. Pour en renommer plus, tu peux faire plusieurs lots ou passer à Premium.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" data-fr="Comment activer Premium dans l'app ?" data-en="How do I activate Premium in the app?">Comment activer Premium dans l'app ?</div>
+        <div class="faq-answer" data-fr="Achète ton offre ici avec ton compte The Backpack Lab. Dans RENAME, clique sur « Passer à Premium », puis sur « Se connecter » : ton navigateur s'ouvre, connecte-toi comme sur le site, avec Google ou avec ton e-mail et ton mot de passe. Le badge passe à Premium. Si tu viens de payer, clique sur « Vérifier ma licence »." data-en="Buy your plan here with your The Backpack Lab account. In RENAME, click “Go Premium”, then “Sign in”: your browser opens, sign in as you do on the site, with Google or with your email and password. The badge switches to Premium. If you just paid, click “Check my license”.">Achète ton offre ici avec ton compte The Backpack Lab. Dans RENAME, clique sur « Passer à Premium », puis sur « Se connecter » : ton navigateur s'ouvre, connecte-toi comme sur le site, avec Google ou avec ton e-mail et ton mot de passe. Le badge passe à Premium. Si tu viens de payer, clique sur « Vérifier ma licence ».</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" data-fr="Et si je me trompe ?" data-en="What if I make a mistake?">Et si je me trompe ?</div>
+        <div class="faq-answer" data-fr="Rien n'est renommé avant que tu cliques sur Renommer : tu vois tous les nouveaux noms avant. Après coup, le bouton Annuler remet les anciens noms du dernier renommage. RENAME te prévient aussi si deux fichiers risquent d'avoir le même nom." data-en="Nothing is renamed before you click Rename: you see every new name first. Afterwards, the Undo button restores the names of the last rename. RENAME also warns you if two files would end up with the same name.">Rien n'est renommé avant que tu cliques sur Renommer : tu vois tous les nouveaux noms avant. Après coup, le bouton Annuler remet les anciens noms du dernier renommage. RENAME te prévient aussi si deux fichiers risquent d'avoir le même nom.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" data-fr="Mes fichiers sont-ils envoyés en ligne ?" data-en="Are my files uploaded anywhere?">Mes fichiers sont-ils envoyés en ligne ?</div>
+        <div class="faq-answer" data-fr="Non. Tout se passe sur ton ordinateur. RENAME se connecte seulement pour vérifier ta licence Premium." data-en="No. Everything happens on your computer. RENAME only goes online to check your Premium license.">Non. Tout se passe sur ton ordinateur. RENAME se connecte seulement pour vérifier ta licence Premium.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" data-fr="Je suis abonné, puis-je passer à l'offre À vie ?" data-en="I'm subscribed, can I switch to Lifetime?">Je suis abonné, puis-je passer à l'offre À vie ?</div>
+        <div class="faq-answer" data-fr="Oui. Achète l'offre À vie : ton abonnement s'arrête tout seul à la fin de la période déjà payée, sans nouveau prélèvement." data-en="Yes. Buy the Lifetime plan: your subscription stops on its own at the end of the period you already paid, with no further charge.">Oui. Achète l'offre À vie : ton abonnement s'arrête tout seul à la fin de la période déjà payée, sans nouveau prélèvement.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" data-fr="Ça marche sur Mac ?" data-en="Does it work on Mac?">Ça marche sur Mac ?</div>
+        <div class="faq-answer" data-fr="Pas encore : RENAME est disponible sur Windows 10 et 11." data-en="Not yet: RENAME runs on Windows 10 and 11.">Pas encore : RENAME est disponible sur Windows 10 et 11.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <img src="assets/rename-logo-sm.png" alt="RENAME" width="114" height="16" />
+    <div data-fr="© 2026 BACKPACK LAB · RENAME. Tous droits réservés." data-en="© 2026 BACKPACK LAB · RENAME. All rights reserved.">© 2026 BACKPACK LAB · RENAME. Tous droits réservés.</div>
+    <a href="mailto:contact@thebackpacklab.com">contact@thebackpacklab.com</a>
+    <div class="foot-links">
+      <a href="software" data-fr="Nos logiciels" data-en="Our software">Nos logiciels</a>
+      <a href="terms" data-fr="CGV" data-en="Terms">CGV</a>
+      <a href="legal" data-fr="Mentions légales" data-en="Legal notice">Mentions légales</a>
+      <a href="privacy" data-fr="Confidentialité" data-en="Privacy">Confidentialité</a>
+      <a href="#" onclick="window.BPLConsent&&window.BPLConsent.open();return false" data-fr="Gérer mes cookies" data-en="Manage my cookies">Gérer mes cookies</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/vendor/supabase.js"></script>
+<script>
+  // Lien de l'installateur Windows. Vide tant que RENAME n'est pas publié : les boutons mènent aux tarifs.
+  var RENAME_DOWNLOAD_URL = "";
+
+  var SUPABASE_URL="https://vztqykihtnkscwcodkyf.supabase.co";
+  var SUPABASE_KEY="sb_publishable_z37RvcwDHOhoyS7GQIxn8Q_ZOifPQ4l";
+  var SB=window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  function lang(){ return document.documentElement.lang==='en'?'en':'fr'; }
+
+  // Téléchargement
+  (function(){
+    if(!RENAME_DOWNLOAD_URL){
+      var n=document.getElementById('dlNote');
+      n.setAttribute('data-fr','Le téléchargement ouvre très bientôt. Toutes les fonctions seront incluses dans la version gratuite.');
+      n.setAttribute('data-en','Downloads open very soon. Every feature will be included in the free version.');
+      document.getElementById('dlHero').style.display='none';
+      document.getElementById('ctaPricing').className='btn btn-primary';
+      var f=document.getElementById('dlFree');
+      f.removeAttribute('href'); f.setAttribute('aria-disabled','true');
+      f.setAttribute('data-fr','Bientôt disponible'); f.setAttribute('data-en','Coming soon');
+      return;
+    }
+    ['dlHero','dlFree'].forEach(function(id){ var a=document.getElementById(id); a.href=RENAME_DOWNLOAD_URL; });
+  })();
+
+  // Achat : les boutons ne sont actifs que si les offres RENAME sont en vente (billing_plans.on_sale),
+  // ou avec ?preview=1 pour tester le paiement avant l'ouverture.
+  (function(){
+    var q=new URLSearchParams(location.search);
+    var preview=q.get('preview')==='1';
+    var wrap=document.getElementById('pricingWrap');
+    function lock(){
+      wrap.classList.add('pricing-off');
+      document.querySelectorAll('[data-buy]').forEach(function(a){
+        a.setAttribute('aria-disabled','true'); a.removeAttribute('href');
+        a.setAttribute('data-fr','Bientôt disponible'); a.setAttribute('data-en','Coming soon');
+        a.textContent=lang()==='en'?'Coming soon':'Bientôt disponible';
+      });
+    }
+    if(preview) return;
+    SB.from('billing_plans').select('id').eq('product','RENAME').eq('on_sale',true).then(function(r){
+      var ids=((r&&r.data)||[]).map(function(p){return p.id;});
+      if(!ids.length){ lock(); return; }
+      document.querySelectorAll('[data-buy]').forEach(function(a){ if(ids.indexOf(a.getAttribute('data-buy'))<0){ a.setAttribute('aria-disabled','true'); a.removeAttribute('href'); } });
+    },lock);
+
+    // Depuis l'app : /rename?plan=monthly|yearly|lifetime#tarifs met l'offre choisie en avant.
+    var plan=q.get('plan');
+    var card=plan&&document.querySelector('[data-plan-card="'+plan.replace(/[^a-z]/g,'')+'"]');
+    if(card) card.classList.add('picked');
+  })();
+
+  // Démo avant / après
+  (function(){
+    var files=['IMG_4821.jpg','IMG_4822.jpg','IMG_4823 (1).jpg','IMG_4824.jpg','IMG_4830.jpg'];
+    var demos={
+      replace:{hint:{fr:'Remplacer « IMG_ » par « Marseille_ »',en:'Replace “IMG_” with “Marseille_”'},
+        map:function(f){ return f.replace('IMG_','<b>Marseille_</b>'); }},
+      number:{hint:{fr:'Numéroter à la fin, à partir de 01',en:'Number at the end, starting at 01'},
+        map:function(f,i){ var d=f.lastIndexOf('.'); return f.slice(0,d)+'<b>_'+String(i+1).padStart(2,'0')+'</b>'+f.slice(d); }},
+      template:{hint:{fr:'Nouveau nom : Vacances {date} {n}',en:'New name: Holidays {date} {n}'},
+        map:function(f,i){ return '<b>'+(lang()==='en'?'Holidays':'Vacances')+' 2026-08-1'+(i<3?4:5)+' '+String(i+1).padStart(2,'0')+'</b>.jpg'; }},
+      'case':{hint:{fr:'Tout en minuscules, sans espaces en trop',en:'All lowercase, extra spaces removed'},
+        map:function(f){ return '<b>'+f.toLowerCase().replace(' (1)','')+'</b>'; }}
+    };
+    var cur='replace';
+    function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+    function render(){
+      var d=demos[cur];
+      document.getElementById('demoRows').innerHTML=files.map(function(f,i){
+        return '<tr><td class="old">'+esc(f)+'</td><td class="new">'+d.map(esc(f),i)+'</td></tr>';
+      }).join('');
+      document.getElementById('demoHint').textContent=d.hint[lang()];
+    }
+    document.querySelectorAll('[data-demo]').forEach(function(b){
+      b.addEventListener('click',function(){
+        cur=b.getAttribute('data-demo');
+        document.querySelectorAll('[data-demo]').forEach(function(x){ x.classList.toggle('on',x===b); });
+        render();
+      });
+    });
+    window.renderDemo=render;
+    render();
+  })();
+
+  // Statistiques de visite (même système que les autres pages).
+  (function(){
+    var sid=sessionStorage.getItem('bpl_sid');
+    if(!sid){ sid='xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0,v=c=='x'?r:(r&0x3|0x8);return v.toString(16);}); try{sessionStorage.setItem('bpl_sid',sid);}catch(e){} }
+    window.BPL_SID=sid;
+    var noTrack=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)||location.protocol==='file:';
+    try{ if(localStorage.getItem('bpl_no_track')==='1') noTrack=true; }catch(e){}
+    if(noTrack) return;
+    var ua=navigator.userAgent;
+    var device=/Mobi|Android/i.test(ua)?'mobile':'desktop';
+    var browser=/Edg\//.test(ua)?'Edge':/Chrome\//.test(ua)?'Chrome':/Firefox\//.test(ua)?'Firefox':/Safari\//.test(ua)?'Safari':'Other';
+    var utm={};
+    try{
+      var q=new URLSearchParams(location.search);
+      ['utm_source','utm_medium','utm_campaign'].forEach(function(k){ if(q.get(k)) utm[k]=q.get(k); });
+      if(Object.keys(utm).length) sessionStorage.setItem('bpl_utm',JSON.stringify(utm)); else utm=JSON.parse(sessionStorage.getItem('bpl_utm')||'{}');
+    }catch(e){ utm={}; }
+    var pvId=null, visibleMs=0, visibleSince=document.visibilityState==='visible'?Date.now():null;
+    function visibleTotal(){ return visibleMs+(visibleSince?Date.now()-visibleSince:0); }
+    SB.rpc('analytics_track',{p_session_id:sid,p_path:location.pathname,p_referrer:document.referrer||null,p_country:null,p_device:device,p_browser:browser,p_lang:document.documentElement.lang||'fr',p_utm_source:utm.utm_source||null,p_utm_medium:utm.utm_medium||null,p_utm_campaign:utm.utm_campaign||null}).then(function(r){ if(!r.error) pvId=r.data; });
+    function trackEvent(ev,label){ try{ SB.rpc('analytics_event',{p_session_id:sid,p_event:ev,p_label:(label||'').slice(0,120)||null,p_path:location.pathname}).then(function(){}); }catch(e){} }
+    window.bplTrack=trackEvent;
+    document.addEventListener('click',function(e){
+      var el=e.target.closest&&e.target.closest('[data-track]'); if(!el) return;
+      trackEvent(el.getAttribute('data-track'),el.getAttribute('data-track-label')||(el.textContent||'').trim());
+    },true);
+    function ping(){ if(!pvId) return; fetch(SUPABASE_URL+'/rest/v1/rpc/analytics_ping',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY},body:JSON.stringify({p_id:pvId,p_duration_ms:visibleTotal()})}); }
+    document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden'){ if(visibleSince){ visibleMs+=Date.now()-visibleSince; visibleSince=null; } ping(); } else if(!visibleSince){ visibleSince=Date.now(); } });
+    window.addEventListener('pagehide',ping);
+    function heartbeat(){ SB.rpc('analytics_heartbeat',{p_session_id:sid,p_path:location.pathname}).then(function(){}); }
+    heartbeat(); var hb=setInterval(heartbeat,20000); window.addEventListener('pagehide',function(){ clearInterval(hb); });
+  })();
+
+  function toggleMenu(){
+    document.getElementById('menuBtn').classList.toggle('open');
+    document.getElementById('mobileMenu').classList.toggle('show');
+  }
+  document.querySelectorAll('.mobile-menu a').forEach(function(a){ a.addEventListener('click',toggleMenu); });
+
+  function setLang(l){
+    document.documentElement.lang=l;
+    document.querySelectorAll('[data-fr]').forEach(function(el){ var v=el.getAttribute('data-'+l); if(v!==null) el.innerHTML=v; });
+    var meta=document.querySelector('meta[name="description"]'); if(meta){ var m=meta.getAttribute('data-'+l); if(m) meta.setAttribute('content',m); }
+    document.getElementById('lfr').classList.toggle('on',l==='fr');
+    document.getElementById('len').classList.toggle('on',l==='en');
+    try{ localStorage.setItem('bpl_lang',l); }catch(e){}
+    if(window.renderDemo) window.renderDemo();
+  }
+  (function(){
+    var saved=null; try{ saved=localStorage.getItem('bpl_lang'); }catch(e){}
+    setLang(saved||((navigator.language||'en').toLowerCase().indexOf('fr')===0?'fr':'en'));
+  })();
+
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    item.querySelector('.faq-question').addEventListener('click',function(){ item.classList.toggle('open'); });
+  });
+
+  (function(){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+  })();
+</script>
+<script src="assets/nav-account.js" defer></script>
+<script src="assets/lang-globe.js"></script>
+</body>
+</html>
