@@ -157,7 +157,7 @@ select cron.unschedule('expire-licenses') where exists (select 1 from cron.job w
 select cron.schedule('expire-licenses', '15 3 * * *', $$select public.expire_due_licenses()$$);
 
 insert into public.billing_plans(id, product, plan, label_fr, label_en, amount_cents, currency, interval, max_devices, stripe_price_id_test, sort)
-values ('rushr_annual', 'RUSHR', 'ANNUAL', 'Licence annuelle', 'Annual license', 4900, 'EUR', 'year', 2, 'price_1UhvBa2MNvGuFtkN4uy9fxG7', 1)
+values ('rushr_annual', 'RUSHR', 'ANNUAL', 'Licence annuelle', 'Annual license', 4900, 'EUR', 'year', 2, 'price_1Ui1oKRusJl2wZoPY1QRKSPf', 1)
 on conflict (id) do update set stripe_price_id_test = excluded.stripe_price_id_test;
 
 -- Affichage sur le site (prix, boutons S'abonner) seulement quand on_sale = true : à activer au lancement,
