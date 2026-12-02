@@ -44,10 +44,21 @@
       });
       o.holder.style.display='flex';
       var w=Math.max(200,Math.min(400,o.holder.clientWidth||320));
-      google.accounts.id.renderButton(o.holder,{
-        type:'standard',theme:'filled_black',size:'large',text:'continue_with',
-        shape:'rectangular',logo_alignment:'left',width:w,locale:(o.lang&&o.lang())||'fr'
-      });
+      var shown='';
+      function render(){
+        var loc=(o.lang&&o.lang())||'fr';
+        if(loc===shown) return;
+        shown=loc;
+        o.holder.innerHTML='';
+        google.accounts.id.renderButton(o.holder,{
+          type:'standard',theme:'filled_black',size:'large',text:'continue_with',
+          shape:'rectangular',logo_alignment:'left',width:w,locale:loc
+        });
+      }
+      render();
+      // Google dessine le bouton une seule fois, dans la langue du moment : on le redessine
+      // quand la page change de langue (globe du pied de page).
+      new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
       o.fallback.style.display='none';
     });
   }
