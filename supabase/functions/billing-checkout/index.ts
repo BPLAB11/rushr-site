@@ -7,7 +7,8 @@
 // Secrets: STRIPE_SECRET_KEY (sk_test_... or sk_live_...)
 // Optional: SHOP_SITE_URL (default https://thebackpacklab.com),
 //           STRIPE_AUTOMATIC_TAX = "on" once Stripe Tax is set up in the dashboard,
-//           STRIPE_TOS = "on" once the terms URL is set in the dashboard (Checkout then shows a required checkbox).
+//           STRIPE_TOS = "on" once the terms URL is set in the dashboard (Checkout then shows a required checkbox),
+//           INVOICE_FOOTER (default: the VAT exemption notice of a French micro-entreprise; "" for none).
 // Deploy with verify_jwt = false: the user's token is checked here (and CORS preflight must pass).
 import Stripe from "npm:stripe@17.7.0";
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -16,6 +17,8 @@ const SITE = (Deno.env.get("SHOP_SITE_URL") ?? "https://thebackpacklab.com").rep
 const ALLOWED_ORIGINS = [SITE, "https://www.thebackpacklab.com", "http://localhost:8123", "http://localhost:8765"];
 const SECRET = Deno.env.get("STRIPE_SECRET_KEY") ?? "";
 const LIVE = SECRET.startsWith("sk_live_") || SECRET.startsWith("rk_live_");
+// Mandatory on invoices while BACKPACK LAB is under the VAT franchise (franchise en base).
+const FOOTER = Deno.env.get("INVOICE_FOOTER") ?? "TVA non applicable, art. 293 B du CGI";
 
 const stripe = new Stripe(SECRET || "sk_unset", { httpClient: Stripe.createFetchHttpClient() });
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
@@ -36,8 +39,12 @@ const reply = (req: Request, body: unknown, status = 200) => new Response(JSON.s
 
 async function customerFor(userId: string, email: string): Promise<string> {
   const { data } = await db.from("billing_customers").select("stripe_customer_id, livemode").eq("user_id", userId).maybeSingle();
-  if (data?.stripe_customer_id && data.livemode === LIVE) return data.stripe_customer_id;
-  const c = await stripe.customers.create({ email, metadata: { user_id: userId } });
+  const invoice_settings = { footer: FOOTER };
+  if (data?.stripe_customer_id && data.livemode === LIVE) {
+    await stripe.customers.update(data.stripe_customer_id, { invoice_settings });
+    return data.stripe_customer_id;
+  }
+  const c = await stripe.customers.create({ email, metadata: { user_id: userId }, invoice_settings });
   await db.from("billing_customers").upsert({ user_id: userId, stripe_customer_id: c.id, livemode: LIVE });
   return c.id;
 }
