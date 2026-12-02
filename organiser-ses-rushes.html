@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Organiser ses rushes : l'arborescence idéale d'un projet vidéo — BACKPACK LAB</title>
+<meta name="description" content="Comment organiser ses rushes vidéo : une arborescence de dossiers prête à copier, des règles de nommage, des modèles par type de tournage et une méthode de sauvegarde." />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/bp-favicon-32.png?v=2" />
+<link rel="icon" type="image/x-icon" href="assets/bp-favicon.ico?v=2" />
+<link rel="canonical" href="https://thebackpacklab.com/organiser-ses-rushes" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Organiser ses rushes : l'arborescence idéale d'un projet vidéo" />
+<meta property="og:description" content="Une arborescence prête à copier, des règles de nommage et des modèles par type de tournage pour ne plus jamais chercher un fichier." />
+<meta property="og:url" content="https://thebackpacklab.com/organiser-ses-rushes" />
+<meta property="og:image" content="https://thebackpacklab.com/assets/og-rushr.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Organiser ses rushes : l'arborescence idéale d'un projet vidéo","description":"Comment organiser ses rushes vidéo : une arborescence de dossiers prête à copier, des règles de nommage, des modèles par type de tournage et une méthode de sauvegarde.","inLanguage":"fr","datePublished":"2026-12-02","dateModified":"2026-12-02","image":"https://thebackpacklab.com/assets/og-rushr.png","mainEntityOfPage":"https://thebackpacklab.com/organiser-ses-rushes","author":{"@type":"Organization","name":"BACKPACK LAB","url":"https://thebackpacklab.com/"},"publisher":{"@type":"Organization","name":"BACKPACK LAB","url":"https://thebackpacklab.com/","logo":{"@type":"ImageObject","url":"https://thebackpacklab.com/assets/bp-favicon-512.png"}}}</script>
+<link href="assets/fonts/inter.css?v=2" rel="stylesheet" />
+<style>
+  :root{--bg:#0B0F14;--surface:#141A24;--surface2:#1A2230;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);
+    --accent:#00FF9D;--accent2:#00C2A8;--rushr:#FF6A00;--text:#F5F7FA;--muted:#89939F;--muted2:#5F6873;--on-accent:#04150C}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+  a{color:var(--accent2);text-decoration:underline;text-underline-offset:2px}
+  a:hover{color:var(--accent)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px;width:100%}
+  nav.top{position:sticky;top:0;z-index:40;background:rgba(11,15,20,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.5px;font-size:20px;color:var(--text);text-decoration:none}
+  .brand img{width:42px;height:42px;border-radius:6px;display:block}
+  .nav-cta{font-size:13px;font-weight:700;text-decoration:none;color:var(--on-accent);background:var(--accent);border-radius:8px;padding:8px 14px;white-space:nowrap}
+  .nav-cta:hover{color:var(--on-accent);background:var(--accent2)}
+  @media(max-width:600px){.brand{font-size:17px;gap:10px}.brand img{width:36px;height:36px}}
+  @media(max-width:380px){.brand{font-size:15px;gap:8px}.brand img{width:32px;height:32px}.nav-cta{padding:7px 10px;font-size:12px}}
+  main{flex:1;padding:34px 0 56px}
+  .crumbs{color:var(--muted2);font-size:13px;margin-bottom:18px}
+  .crumbs a{color:var(--muted);text-decoration:none}
+  .crumbs a:hover{color:var(--accent2)}
+  .eyebrow{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--rushr);margin-bottom:10px}
+  h1{font-size:clamp(28px,5.2vw,42px);font-weight:800;letter-spacing:-.9px;line-height:1.15}
+  .meta{color:var(--muted2);font-size:13px;margin:10px 0 22px}
+  .lead{font-size:17px;color:#E6E6E8;margin:0 0 18px}
+  h2{font-size:clamp(20px,3.4vw,24px);font-weight:800;margin:44px 0 12px;letter-spacing:-.3px;line-height:1.3}
+  h3{font-size:16.5px;font-weight:700;margin:24px 0 8px;color:#fff}
+  p{color:#D6D6DA;font-size:15.5px;margin:0 0 14px}
+  ul,ol{margin:0 0 16px 22px;color:#D6D6DA;font-size:15.5px}
+  li{margin:0 0 7px}
+  b,strong{color:#fff}
+  code{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;background:var(--surface2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:#E6E6E8}
+  .toc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:0 0 10px}
+  .toc b{display:block;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted2);margin-bottom:8px}
+  .toc ol{margin:0 0 0 20px;font-size:14.5px}
+  .toc li{margin:0 0 4px}
+  .toc a{color:#D6D6DA;text-decoration:none}
+  .toc a:hover{color:var(--accent2)}
+  .tree{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 16px;font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;line-height:1.75;color:#E6E6E8;white-space:pre;overflow-x:auto}
+  .tip{border-left:3px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0;padding:14px 18px;margin:0 0 16px}
+  .tip p{margin:0;font-size:14.5px}
+  .tw{overflow-x:auto;margin:0 0 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+  table{width:100%;border-collapse:collapse;min-width:520px}
+  th,td{text-align:left;padding:11px 16px;font-size:14px;border-bottom:1px solid var(--line);vertical-align:top;color:#D6D6DA}
+  th{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--accent);font-weight:700}
+  tr:last-child td{border-bottom:0}
+  .cta{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(255,106,0,.14),rgba(255,106,0,.03));border:1px solid rgba(255,106,0,.35);border-radius:16px;padding:24px;margin:30px 0}
+  .cta h2{margin:0 0 8px;font-size:22px}
+  .cta p{margin:0 0 16px}
+  .cta img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line2);margin:0 0 18px}
+  .btn{display:inline-block;font-weight:700;font-size:14.5px;text-decoration:none;border-radius:10px;padding:12px 18px}
+  .btn-r{background:var(--rushr);color:#fff}
+  .btn-r:hover{color:#fff;filter:brightness(1.08)}
+  .faq dt{font-weight:700;color:#fff;font-size:15.5px;margin:18px 0 6px}
+  .faq dd{color:#D6D6DA;font-size:15.5px;margin:0 0 6px}
+  footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted2);font-size:12.5px;text-align:center}
+  footer a{color:var(--muted);text-decoration:none;margin:0 9px}
+  footer a:hover{color:var(--text)}
+</style>
+<script>(function(){var p=location.pathname;if(/\.html$|\/index$/.test(p)){p=p.replace(/\/index(\.html)?$/,'/').replace(/\.html$/,'');try{history.replaceState(null,'',(p||'/')+location.search+location.hash);}catch(e){}}})();</script>
+<script src="assets/consent.js" defer></script>
+</head>
+<body>
+<nav class="top"><div class="wrap nav-in">
+  <a class="brand" href="/"><img src="assets/bp-mark.png" alt="" />BACKPACK&nbsp;LAB</a>
+  <a class="nav-cta" href="rushr">Découvrir Rushr</a>
+</div></nav>
+
+<main><article class="wrap">
+<div class="crumbs"><a href="/">Accueil</a> › <a href="derushage">Guide du dérushage</a> › Organiser ses rushes</div>
+<span class="eyebrow">Guide</span>
+<h1>Organiser ses rushes : l'arborescence idéale d'un projet vidéo</h1>
+<p class="meta">Par BACKPACK LAB · Publié le 2 décembre 2026 · 7 min de lecture</p>
+
+<p class="lead">Un projet vidéo mal rangé se paie trois fois : quand on cherche un plan au montage, quand le client demande une modification six mois plus tard, et le jour où un disque lâche. Une bonne arborescence règle les trois problèmes à la fois. Voici une structure prête à copier, les règles de nommage qui vont avec, et des variantes selon le type de tournage.</p>
+
+<nav class="toc" aria-label="Sommaire">
+  <b>Sommaire</b>
+  <ol>
+    <li><a href="#principes">Les 4 principes d'une bonne arborescence</a></li>
+    <li><a href="#structure">La structure de base, prête à copier</a></li>
+    <li><a href="#nommage">Nommer ses dossiers et ses fichiers</a></li>
+    <li><a href="#modeles">Des modèles selon le type de tournage</a></li>
+    <li><a href="#sauvegarde">Sauvegarder et archiver</a></li>
+    <li><a href="#erreurs">Les erreurs les plus courantes</a></li>
+    <li><a href="#faq">Questions fréquentes</a></li>
+  </ol>
+</nav>
+
+<h2 id="principes">Les 4 principes d'une bonne arborescence</h2>
+<ul>
+  <li><strong>Toujours la même.</strong> Une structure identique d'un projet à l'autre devient un réflexe : vous savez où chercher sans réfléchir, et un collaborateur aussi.</li>
+  <li><strong>Un seul dossier par projet.</strong> Rushs, sons, musiques, graphismes, fichiers de montage et exports vivent sous un même dossier racine. Copier ou archiver le projet revient alors à copier un seul dossier.</li>
+  <li><strong>Peu de niveaux, peu de catégories.</strong> Au-delà de trois ou quatre niveaux de profondeur, ou d'une dizaine de catégories, on passe plus de temps à naviguer qu'à travailler.</li>
+  <li><strong>Les originaux ne bougent pas.</strong> Le contenu des cartes est copié tel quel, une fois pour toutes. Le tri se fait par copie ou dans le logiciel, jamais en renommant les fichiers d'origine.</li>
+</ul>
+
+<h2 id="structure">La structure de base, prête à copier</h2>
+<p>Cette structure convient à la grande majorité des projets. Les numéros gardent l'ordre des dossiers stable, quel que soit le tri de votre explorateur de fichiers :</p>
+<div class="tree">2026-12-02_CLIENT_PROJET/
+├── 01_RUSHES/
+│   ├── _CARTES/            copie brute des cartes, intouchable
+│   │   ├── CAM-A_CARTE-01/
+│   │   ├── CAM-B_CARTE-01/
+│   │   └── SON_CARTE-01/
+│   ├── INTERVIEWS/
+│   ├── PLANS_ILLUSTRATION/
+│   ├── DRONE/
+│   └── REJETS/
+├── 02_SON/
+│   ├── ENREGISTREMENTS/
+│   └── MUSIQUE/
+├── 03_GRAPHISMES/
+├── 04_PROJET/              fichiers de montage et sauvegardes auto
+├── 05_EXPORTS/
+│   ├── V1/
+│   └── FINAL/
+└── 06_DOCS/                devis, brief, autorisations, scripts</div>
+<h3>Pourquoi un dossier _CARTES à part</h3>
+<p>Le dossier <code>_CARTES</code> contient la copie exacte de chaque carte, avec la structure de dossiers d'origine de la caméra. Certains formats professionnels en ont besoin pour être relus correctement, et c'est votre référence en cas de doute. Les catégories (<code>INTERVIEWS</code>, <code>DRONE</code>…) reçoivent ensuite les plans triés, par copie, au moment du <a href="derushage">dérushage</a>.</p>
+<h3>Pourquoi un dossier REJETS</h3>
+<p>Un plan raté n'est pas forcément inutile : un raccord, un son d'ambiance, une transition peuvent sauver un montage. Le dossier <code>REJETS</code> vous en débarrasse sans rien supprimer. Vous ferez le ménage à l'archivage, pas avant.</p>
+
+<h2 id="nommage">Nommer ses dossiers et ses fichiers</h2>
+<h3>Le dossier du projet</h3>
+<p>Commencez par la date au format <code>AAAA-MM-JJ</code>, puis le client et le projet : <code>2026-12-02_CLIENT_PROJET</code>. Ce format se trie naturellement dans l'ordre chronologique, sur n'importe quel système.</p>
+<h3>Les règles simples qui évitent les ennuis</h3>
+<ul>
+  <li>pas d'accents ni de caractères spéciaux (<code>é</code>, <code>&amp;</code>, <code>/</code>, <code>:</code>) : certains logiciels et systèmes les gèrent mal ;</li>
+  <li>des tirets bas ou des tirets plutôt que des espaces ;</li>
+  <li>des majuscules pour les dossiers, pour les distinguer d'un coup d'œil des fichiers ;</li>
+  <li>des numéros sur deux chiffres (<code>01</code>, <code>02</code>…) pour que <code>10</code> ne passe pas avant <code>2</code>.</li>
+</ul>
+<h3>Faut-il renommer les rushs ?</h3>
+<p>En règle générale, non. Gardez les noms d'origine des fichiers caméra : ils permettent de retrouver un plan sur la carte, et certains formats en dépendent. Rangés dans le bon dossier, des noms comme <code>C0042.MP4</code> suffisent. Si vous tenez à renommer, faites-le sur une copie, jamais sur les fichiers du dossier <code>_CARTES</code>.</p>
+<h3>Les exports</h3>
+<p>Nommez chaque export avec le projet, la version et la date : <code>CLIENT_PROJET_V2_2026-12-10.mp4</code>. Fini les <code>final_final_v3_OK.mp4</code> : la version la plus récente se voit tout de suite.</p>
+
+<h2 id="modeles">Des modèles selon le type de tournage</h2>
+<p>La structure de base reste la même ; seules les catégories du dossier <code>01_RUSHES</code> changent. Voici des points de départ :</p>
+<div class="tw"><table>
+  <thead><tr><th>Type de tournage</th><th>Catégories de rushs</th></tr></thead>
+  <tbody>
+    <tr><td>Interview, documentaire</td><td>INTERVIEWS, PLANS_ILLUSTRATION, AMBIANCES, ARCHIVES, REJETS</td></tr>
+    <tr><td>Mariage, événement</td><td>PREPARATIFS, CEREMONIE, COCKTAIL, SOIREE, DRONE, SON, REJETS</td></tr>
+    <tr><td>Clip musical</td><td>PLAYBACK, PLANS_ARTISTE, FIGURANTS, AMBIANCES, REJETS</td></tr>
+    <tr><td>Vidéo YouTube, vlog</td><td>FACE_CAMERA, B-ROLL, ECRAN, REJETS</td></tr>
+    <tr><td>Publicité, produit</td><td>PACKSHOT, MISE_EN_SITUATION, DETAILS, DRONE, REJETS</td></tr>
+  </tbody>
+</table></div>
+<p>Pour un tournage sur plusieurs jours, ajoutez un niveau par jour dans <code>_CARTES</code> (<code>JOUR-01</code>, <code>JOUR-02</code>…), mais gardez les catégories communes : au montage, on cherche une interview, pas un mardi.</p>
+<div class="tip"><p><strong>Astuce :</strong> enregistrez votre arborescence vide comme modèle. À chaque nouveau projet, vous dupliquez le modèle au lieu de recréer les dossiers à la main, et votre structure reste identique d'un projet à l'autre.</p></div>
+
+<h2 id="sauvegarde">Sauvegarder et archiver</h2>
+<p>La règle la plus répandue est la règle du <strong>3-2-1</strong> :</p>
+<ul>
+  <li><strong>3 copies</strong> de vos rushs (l'original et deux sauvegardes) ;</li>
+  <li>sur <strong>2 supports différents</strong> (par exemple un SSD de travail et un disque dur) ;</li>
+  <li>dont <strong>1 hors de chez vous</strong> (chez un proche, au bureau, ou dans le cloud).</li>
+</ul>
+<p>Ne formatez une carte qu'une fois au moins deux copies vérifiées. Et une fois le projet livré, archivez le dossier racine complet : grâce à l'arborescence unique, rien ne manque le jour où le client revient.</p>
+<p>Au moment d'archiver, vous pouvez enfin faire le ménage : supprimer les fichiers de cache et de rendu de votre logiciel (ils se régénèrent), et décider si les <code>REJETS</code> valent la place qu'ils prennent.</p>
+
+<h2 id="erreurs">Les erreurs les plus courantes</h2>
+<ul>
+  <li><strong>Laisser les rushs sur le bureau ou dans « Téléchargements ».</strong> Tout ce qui appartient au projet doit être sous le dossier du projet, y compris la musique et les logos envoyés par le client.</li>
+  <li><strong>Changer de structure à chaque projet.</strong> C'est la répétition qui fait gagner du temps.</li>
+  <li><strong>Trier en déplaçant les originaux.</strong> En cas d'erreur, vous ne savez plus d'où vient un fichier. Copiez, ne déplacez pas.</li>
+  <li><strong>Mélanger plusieurs projets sur une même carte sans les séparer.</strong> Videz et rangez les cartes après chaque tournage.</li>
+  <li><strong>Garder les fichiers de projet loin des médias.</strong> Si le fichier de montage est ailleurs, les liens vers les médias se cassent au premier déplacement du projet.</li>
+</ul>
+
+<section class="cta" id="rushr">
+  <img src="assets/rushr-app-shot.webp" alt="Interface de Rushr : rushs importés, aperçu du clip et tags au clavier" width="2400" height="1633" loading="lazy" />
+  <h2>Une arborescence propre en un clic, avec Rushr</h2>
+  <p><strong>Rushr</strong> applique cette méthode pour vous :</p>
+  <ul>
+    <li>vous enregistrez votre arborescence comme modèle et la recréez en un clic à chaque projet ;</li>
+    <li>vous importez vos cartes, visionnez les rushs dans le lecteur intégré et taguez chaque prise d'une touche (1 à 9) ;</li>
+    <li>« Préparer » copie chaque rush dans le bon dossier, sans toucher aux originaux ;</li>
+    <li>l'export XML recrée la même organisation en chutiers dans DaVinci Resolve ou Premiere Pro.</li>
+  </ul>
+  <p>Rushr fonctionne hors ligne sur Windows et macOS, et il est gratuit pendant la bêta.</p>
+  <a class="btn btn-r" href="rushr#beta">Rejoindre la bêta de Rushr</a>
+</section>
+
+<h2 id="faq">Questions fréquentes</h2>
+<dl class="faq">
+  <dt>Faut-il un dossier par caméra ?</dt>
+  <dd>Dans la copie brute des cartes, oui : <code>CAM-A_CARTE-01</code>, <code>CAM-B_CARTE-01</code>… permettent de savoir d'où vient chaque fichier. Dans les catégories triées, non : on range par contenu (interview, drone), pas par caméra.</dd>
+  <dt>Où ranger le fichier de projet de montage ?</dt>
+  <dd>Dans le dossier du projet, à côté des médias (<code>04_PROJET</code> dans la structure ci-dessus). Ainsi, en copiant le dossier racine sur un autre disque, le logiciel retrouve ses médias plus facilement.</dd>
+  <dt>Combien de temps garder les rushs d'un projet livré ?</dt>
+  <dd>Cela dépend de votre contrat et de votre activité. Beaucoup de vidéastes gardent au moins les rushs sélectionnés et le projet de montage plusieurs années, au cas où le client demande une nouvelle version.</dd>
+  <dt>Cette structure marche-t-elle avec DaVinci Resolve et Premiere Pro ?</dt>
+  <dd>Oui. En important le dossier des rushs, les deux logiciels transforment chaque sous-dossier en chutier. Voir nos guides <a href="derushage-davinci-resolve">dérusher dans DaVinci Resolve</a> et <a href="derushage-premiere-pro">dérusher dans Premiere Pro</a>.</dd>
+</dl>
+
+<p style="margin-top:28px">Votre arborescence est prête ? Passez au tri avec notre <a href="derushage">guide du dérushage vidéo</a>. Et pour créer cette structure et y ranger vos rushs automatiquement, <a href="rushr">découvrez Rushr</a>.</p>
+</article></main>
+
+<footer>
+  <a href="rushr">Rushr</a>
+  <a href="derushage">Guide du dérushage</a>
+  <a href="legal">Mentions légales</a>
+  <a href="privacy">Confidentialité</a>
+  <a href="#" onclick="window.BPLConsent&&window.BPLConsent.open();return false">Gérer mes cookies</a>
+  <div style="margin-top:8px">© 2026 BACKPACK LAB</div>
+</footer>
+</body>
+</html>
