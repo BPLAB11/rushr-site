@@ -1329,7 +1329,7 @@ function changePasswordDialog(){
 }
 function changePasswordStep2(){
   openDialog({persistent:true,title:t('cp_title2'),desc:t('cp_d2'),
-    body:'<p class="hint" style="margin-bottom:12px">'+esc(t('pend_hint'))+'</p><form novalidate><div class="field"><label class="label" for="cpCode">'+esc(t('code_label'))+'</label><input id="cpCode" class="input input-otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8"/></div>'
+    body:'<p class="hint" style="margin-bottom:12px">'+esc(t('pend_hint'))+'</p><form novalidate><div class="field"><label class="label" for="cpCode">'+esc(t('code_label'))+'</label><input id="cpCode" class="input input-otp" data-slots="8" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8"/></div>'
       +'<div class="field"><label class="label" for="cpCur">'+esc(t('cp_current'))+'</label><input id="cpCur" class="input" type="password" autocomplete="current-password"/><div class="hint">'+esc(t('cp_current_hint'))+'</div></div>'
       +'<div class="field"><label class="label" for="cpNew">'+esc(t('newpw_label'))+'</label><input id="cpNew" class="input" type="password" autocomplete="new-password"/>'+pwRulesHtml()+'<div class="field-error" role="alert"></div></div></form>',
     actions:[{label:t('cancel'),cls:'btn-outline',onClick:function(api){ clearPending(); api.close(false); }},
@@ -1380,8 +1380,8 @@ function changeEmailStep2(newEmail){
     throw last;
   }
   openDialog({persistent:true,title:t('ce_title2'),desc:t('ce_d2'),
-    body:'<p class="hint" style="margin-bottom:12px">'+esc(t('pend_hint'))+'</p><form novalidate><div class="field"><label class="label" for="ceOld">'+esc(t('ce_code_for',{e:oldEmail}))+'</label><input id="ceOld" class="input input-otp" type="text" inputmode="numeric" autocomplete="off" maxlength="8"/></div>'
-      +'<div class="field"><label class="label" for="ceNewCode">'+esc(t('ce_code_for',{e:newEmail}))+'</label><input id="ceNewCode" class="input input-otp" type="text" inputmode="numeric" autocomplete="off" maxlength="8"/><div class="field-error" role="alert"></div></div></form>',
+    body:'<p class="hint" style="margin-bottom:12px">'+esc(t('pend_hint'))+'</p><form novalidate><div class="field"><label class="label" for="ceOld">'+esc(t('ce_code_for',{e:oldEmail}))+'</label><input id="ceOld" class="input input-otp" data-slots="8" type="text" inputmode="numeric" autocomplete="off" maxlength="8"/></div>'
+      +'<div class="field"><label class="label" for="ceNewCode">'+esc(t('ce_code_for',{e:newEmail}))+'</label><input id="ceNewCode" class="input input-otp" data-slots="8" type="text" inputmode="numeric" autocomplete="off" maxlength="8"/><div class="field-error" role="alert"></div></div></form>',
     actions:[{label:t('cancel'),cls:'btn-outline',onClick:function(api){ clearPending(); api.close(false); }},
       {label:t('ce_confirm'),cls:'btn-primary',onClick:async function(api,btn){
         var c1=$('#ceOld',api.el).value.trim(), c2=$('#ceNewCode',api.el).value.trim();

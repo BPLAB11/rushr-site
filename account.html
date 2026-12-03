@@ -82,7 +82,7 @@
           <p class="lead"><span data-t="code_lead">Nous avons envoyé un code à</span> <b id="codeEmail"></b>.</p>
           <div class="field">
             <label class="label" for="codeInput" data-t="code_label">Code de connexion</label>
-            <input id="codeInput" class="input input-otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="16" required />
+            <input id="codeInput" class="input input-otp" data-slots="8" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="16" required />
             <div class="field-error" id="codeErr" role="alert"></div>
           </div>
           <div class="field" id="newPwField" hidden>
@@ -130,7 +130,7 @@
           </div>
           <div class="field" id="spCodeField" hidden>
             <label class="label" for="spCode" data-t="code_label">Code reçu par email</label>
-            <input id="spCode" class="input input-otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" />
+            <input id="spCode" class="input input-otp" data-slots="8" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" />
             <div class="hint" data-t="sp_code_hint">Pour confirmer que c'est bien toi, nous t'avons envoyé un code par e-mail.</div>
           </div>
           <div class="field-error" id="spErr" role="alert"></div>
@@ -220,6 +220,6 @@
 <script src="assets/google-signin.js?v=20261202"></script>
 <script src="assets/turnstile.js?v=20261109"></script>
 <script src="assets/code-slots.js?v=20261112a"></script>
-<script src="assets/account.js?v=20261202b"></script>
+<script src="assets/account.js?v=20261203a"></script>
 </body>
 </html>

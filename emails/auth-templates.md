@@ -1,7 +1,7 @@
 # Modèles d'e-mails Supabase — connexion par mot de passe
 
 À coller dans Supabase → **Authentication → Emails → Templates**. Les deux modèles contiennent
-`{{ .Token }}` (le code à 6 chiffres) : le site demande ce code sur la page, il n'utilise pas de lien.
+`{{ .Token }}` (le code à 8 chiffres, longueur réglée dans Supabase › Auth) : le site demande ce code sur la page, il n'utilise pas de lien.
 Mise en page inspirée des e-mails de code de sécurité : logo en haut à gauche, texte aligné à gauche,
 code dans un cadre, sections à titres, signature ; version française puis anglaise.
 
