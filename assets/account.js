@@ -833,7 +833,7 @@ function renderPurchases(){
   var ordersHtml=orders.length
     ?'<div class="card card-flush">'+orders.map(orderRow).join('')+'</div>'
      +'<div class="alert" style="margin-top:14px">'+icon('info')+'<div><div class="alert-desc">'+esc(t('pur_invoice_d'))+'</div><div class="alert-actions"><a class="btn btn-outline btn-sm" href="#support">'+esc(t('pur_invoice'))+'</a></div></div></div>'
-    :'<div class="card">'+emptyState('bag',t('pur_t'),t('pur_d'),'<div class="row" style="margin-top:12px"><a class="btn btn-outline" href="shop">'+esc(t('pur_shop'))+'</a></div>')+'</div>';
+    :'<div class="card">'+emptyState('bag',t('pur_t'),t('pur_d'),'')+'</div>';
   var licHtml=lics.length?'<div class="card card-flush">'+lics.map(function(l){
       var free=/beta|partner/i.test(String(l.plan||''))||/^BETA/i.test(String(l.license_key||''));
       return '<div class="list-row"><span class="ico-box '+(isRushr(l.product)?'rushr':'green')+'">'+icon('key')+'</span><div class="lr-main"><div class="lr-title">'+productBadge(l)+(l.plan?'<span class="muted" style="font-size:12.5px">'+esc(l.plan)+'</span>':'')+'</div><div class="lr-sub">'+esc(fmtDate(l.created_at))+'</div></div>'
