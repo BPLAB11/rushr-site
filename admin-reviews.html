@@ -318,6 +318,7 @@
             <select id="vPlatform" class="in">
               <option value="windows">Windows</option>
               <option value="mac">macOS</option>
+              <option value="rename-windows">RENAME (Windows)</option>
             </select>
           </div>
           <div class="fg" style="flex:1"><label>Version</label><input id="vVersion" class="in" placeholder="Ex : 1.0.11-beta" style="width:100%"></div>
@@ -698,7 +699,7 @@
       await loadSiteDownloads();
     }catch(e){ toast('Erreur : '+e.message,'err'); syncSiteDownloadsButton(); }
   }
-  function platformLabel(p){ return p==='mac'?'macOS':(p==='windows'?'Windows':esc(p)); }
+  function platformLabel(p){ return p==='mac'?'macOS':(p==='windows'?'Windows':(p==='rename-windows'?'RENAME (Windows)':esc(p))); }
   function renderVersionsTable(){
     var tb=document.getElementById('vTbody');
     document.getElementById('vEmptyMsg').style.display=VERSIONS.length?'none':'block';

@@ -390,7 +390,9 @@
 <script src="assets/vendor/supabase.js"></script>
 <script>
   // Lien de l'installateur Windows. Vide tant que RENAME n'est pas publié : les boutons mènent aux tarifs.
-  var RENAME_DOWNLOAD_URL = "https://github.com/BPLAB11/rushr-site/releases/download/rename-1.0.0/RENAME_win_1.0.0.exe";
+  // Coupé le 2026-12-03 en attendant RENAME 1.0.1 (Velopack, compte obligatoire).
+  // Ancien lien : https://github.com/BPLAB11/rushr-site/releases/download/rename-1.0.0/RENAME_win_1.0.0.exe
+  var RENAME_DOWNLOAD_URL = "";
 
   var SUPABASE_URL="https://vztqykihtnkscwcodkyf.supabase.co";
   var SUPABASE_KEY="sb_publishable_z37RvcwDHOhoyS7GQIxn8Q_ZOifPQ4l";
@@ -404,11 +406,13 @@
       var n=document.getElementById('dlNote');
       n.setAttribute('data-fr','Le téléchargement ouvre très bientôt. Toutes les fonctions seront incluses dans la version gratuite.');
       n.setAttribute('data-en','Downloads open very soon. Every feature will be included in the free version.');
+      n.textContent=n.getAttribute(lang()==='en'?'data-en':'data-fr');
       document.getElementById('dlHero').style.display='none';
       document.getElementById('ctaPricing').className='btn btn-primary';
       var f=document.getElementById('dlFree');
       f.removeAttribute('href'); f.setAttribute('aria-disabled','true');
       f.setAttribute('data-fr','Bientôt disponible'); f.setAttribute('data-en','Coming soon');
+      f.textContent=f.getAttribute(lang()==='en'?'data-en':'data-fr');
       return;
     }
     document.getElementById('dlHero').href=RENAME_DOWNLOAD_URL;
