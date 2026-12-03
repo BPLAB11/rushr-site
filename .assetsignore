@@ -10,6 +10,7 @@ package.json
 package-lock.json
 vite.config.js
 vite.admin.config.js
+vite.rename.config.js
 components.json
 jsconfig.json
 wrangler.jsonc

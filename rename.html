@@ -9,12 +9,12 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="BACKPACK LAB" />
 <meta property="og:title" content="RENAME — Renommer des fichiers en lot, simplement" />
-<meta property="og:description" content="Remplace, enlève, ajoute, numérote : renomme des centaines de fichiers en un clic, avec l'aperçu avant de valider. Gratuit jusqu'à 20 fichiers par lot." />
+<meta property="og:description" content="Remplace, enlève, ajoute, numérote : renomme des centaines de fichiers en un clic, avec l'aperçu avant de valider. Gratuit jusqu'à 5 fichiers par lot." />
 <meta property="og:url" content="https://thebackpacklab.com/rename" />
 <meta property="og:image" content="https://thebackpacklab.com/assets/rename-favicon-512.png" />
 <meta name="twitter:card" content="summary" />
-<meta name="description" data-fr="RENAME : logiciel Windows pour renommer des fichiers en lot. Remplacer, enlever, ajouter, numéroter, changer la casse, avec l'aperçu avant de valider. Gratuit jusqu'à 20 fichiers par lot." data-en="RENAME: Windows app to batch rename files. Replace, remove, add, number, change case, with a preview before you apply. Free up to 20 files per batch." content="RENAME : logiciel Windows pour renommer des fichiers en lot. Remplacer, enlever, ajouter, numéroter, changer la casse, avec l'aperçu avant de valider. Gratuit jusqu'à 20 fichiers par lot." />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"RENAME","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows","description":"Logiciel pour renommer des fichiers en lot : remplacer, enlever, ajouter, numéroter, changer la casse, avec aperçu avant de valider.","url":"https://thebackpacklab.com/rename","offers":[{"@type":"Offer","name":"Gratuit","price":"0","priceCurrency":"EUR"},{"@type":"Offer","name":"Mensuel","price":"4.99","priceCurrency":"EUR"},{"@type":"Offer","name":"Annuel","price":"14.99","priceCurrency":"EUR"},{"@type":"Offer","name":"À vie","price":"24.99","priceCurrency":"EUR"}],"publisher":{"@type":"Organization","name":"BACKPACK LAB","url":"https://thebackpacklab.com/"}}</script>
+<meta name="description" data-fr="RENAME : logiciel Windows pour renommer des fichiers en lot. Remplacer, enlever, ajouter, numéroter, changer la casse, avec l'aperçu avant de valider. Gratuit jusqu'à 5 fichiers par lot." data-en="RENAME: Windows app to batch rename files. Replace, remove, add, number, change case, with a preview before you apply. Free up to 5 files per batch." content="RENAME : logiciel Windows pour renommer des fichiers en lot. Remplacer, enlever, ajouter, numéroter, changer la casse, avec l'aperçu avant de valider. Gratuit jusqu'à 5 fichiers par lot." />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"RENAME","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows","description":"Logiciel pour renommer des fichiers en lot : remplacer, enlever, ajouter, numéroter, changer la casse, avec aperçu avant de valider.","url":"https://thebackpacklab.com/rename","offers":[{"@type":"Offer","name":"Gratuit","price":"0","priceCurrency":"EUR"},{"@type":"Offer","name":"Mensuel","price":"4.99","priceCurrency":"EUR"},{"@type":"Offer","name":"Annuel","price":"14.99","priceCurrency":"EUR"}],"publisher":{"@type":"Organization","name":"BACKPACK LAB","url":"https://thebackpacklab.com/"}}</script>
 <link href="assets/fonts/inter.css?v=2" rel="stylesheet" />
 <style>
   :root{
@@ -110,7 +110,7 @@
 
   /* TARIFS */
   #tarifs{background:#0E0E11}
-  .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px;align-items:stretch}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:46px;align-items:stretch}
   .plan{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 22px;display:flex;flex-direction:column;transition:border-color .25s ease,box-shadow .25s ease}
   .plan.featured{border:2px solid var(--accent);background:linear-gradient(160deg,var(--surface),rgba(209,2,2,.08))}
   .plan.picked{box-shadow:0 0 0 3px rgba(255,90,85,.35)}
@@ -127,8 +127,8 @@
   .plan .btn{width:100%;padding:12px}
   .price-note{max-width:760px;margin:26px auto 0;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.6}
   .price-note a{color:var(--text);text-decoration:underline;text-underline-offset:2px}
-  .soon{display:none;text-align:center;margin-top:18px;font-size:13.5px;color:var(--accent2)}
-  .pricing-off .soon{display:block}
+  .rp-mount{margin-top:46px}
+  .rp-mount>.plans{margin-top:0}
 
   /* FAQ */
   .faq{margin:46px auto 0;max-width:800px}
@@ -170,6 +170,7 @@
 <script src="assets/consent.js" defer></script>
 <link rel="canonical" href="https://thebackpacklab.com/rename" />
 <script>(function(){var p=location.pathname;if(/\.html$/.test(p)){try{history.replaceState(null,'',p.replace(/\.html$/,'')+location.search+location.hash);}catch(e){}}})();</script>
+<link href="assets/rename-ui/pricing.css?v=1" rel="stylesheet" />
 </head>
 <body>
 
@@ -204,7 +205,7 @@
   <div class="hero-glow"></div>
   <div class="wrap hero">
     <img class="hero-logo" src="assets/rename-logo.webp" width="900" height="126" alt="RENAME" />
-    <span class="pill"><span class="d"></span><span data-fr="Windows · Gratuit jusqu'à 20 fichiers par lot" data-en="Windows · Free up to 20 files per batch">Windows · Gratuit jusqu'à 20 fichiers par lot</span></span>
+    <span class="pill"><span class="d"></span><span data-fr="Windows · Gratuit jusqu'à 5 fichiers par lot" data-en="Windows · Free up to 5 files per batch">Windows · Gratuit jusqu'à 5 fichiers par lot</span></span>
     <h1 data-fr="Renomme des centaines de fichiers <em>en un clic</em>." data-en="Rename hundreds of files <em>in one click</em>.">Renomme des centaines de fichiers <em>en un clic</em>.</h1>
     <p class="sub" data-fr="Glisse tes fichiers, choisis une action, regarde le résultat, puis clique sur Renommer. Rien ne change tant que tu n'as pas validé, et tu peux annuler." data-en="Drop your files, pick an action, check the result, then click Rename. Nothing changes until you confirm, and you can undo.">Glisse tes fichiers, choisis une action, regarde le résultat, puis clique sur Renommer. Rien ne change tant que tu n'as pas validé, et tu peux annuler.</p>
     <div class="cta">
@@ -286,23 +287,27 @@
   <div class="wrap" id="pricingWrap">
     <div class="eyebrow" data-fr="Tarifs" data-en="Pricing">Tarifs</div>
     <div class="h2" data-fr="Toutes les fonctions, même en gratuit" data-en="Every feature, even for free">Toutes les fonctions, même en gratuit</div>
-    <p class="lead" data-fr="Premium enlève seulement la limite de 20 fichiers par lot. Prends le mois pour un gros tri, ou paie une fois pour toujours." data-en="Premium only removes the 20-files-per-batch limit. Take a month for a big cleanup, or pay once for good.">Premium enlève seulement la limite de 20 fichiers par lot. Prends le mois pour un gros tri, ou paie une fois pour toujours.</p>
+    <p class="lead" data-fr="Premium enlève seulement la limite de 5 fichiers par lot. Prends le mois, sans engagement, et arrête quand tu veux." data-en="Premium only removes the 5-files-per-batch limit. Take a month, no commitment, and stop whenever you like.">Premium enlève seulement la limite de 5 fichiers par lot. Prends le mois, sans engagement, et arrête quand tu veux.</p>
 
+    <!-- Grille des tarifs : composant shadcn/ui (islands/rename/, « npm run build:rename ») monté dans #renamePricing.
+         Le HTML ci-dessous sert de secours (référencement, sans JavaScript) et est remplacé au chargement. -->
+    <div id="renamePricing" class="rp-mount">
     <div class="plans">
       <div class="plan" data-plan-card="free">
         <div class="p-name" data-fr="Gratuit" data-en="Free">Gratuit</div>
         <div class="p-amount">0 €</div>
         <div class="p-per" data-fr="pour toujours" data-en="forever">pour toujours</div>
         <ul>
-          <li data-fr="20 fichiers par lot" data-en="20 files per batch">20 fichiers par lot</li>
+          <li data-fr="5 fichiers par lot" data-en="5 files per batch">5 fichiers par lot</li>
           <li data-fr="Toutes les actions" data-en="Every action">Toutes les actions</li>
           <li data-fr="Annulation du dernier renommage" data-en="Undo the last rename">Annulation du dernier renommage</li>
-          <li class="dim" data-fr="Sans compte" data-en="No account needed">Sans compte</li>
+          <li class="dim" data-fr="Compte The Backpack Lab gratuit" data-en="Free The Backpack Lab account">Compte The Backpack Lab gratuit</li>
         </ul>
         <a class="btn btn-ghost" id="dlFree" href="#tarifs" data-track="download" data-track-label="rename_free" data-fr="Télécharger" data-en="Download">Télécharger</a>
       </div>
 
-      <div class="plan" data-plan-card="monthly">
+      <div class="plan featured" data-plan-card="monthly">
+        <span class="ribbon" data-fr="Recommandé" data-en="Recommended">Recommandé</span>
         <div class="p-name" data-fr="Mensuel" data-en="Monthly">Mensuel</div>
         <div class="p-amount">4,99 €</div>
         <div class="p-per" data-fr="par mois, sans engagement" data-en="per month, cancel anytime">par mois, sans engagement</div>
@@ -312,11 +317,10 @@
           <li data-fr="Support par e-mail" data-en="Email support">Support par e-mail</li>
           <li data-fr="1 PC" data-en="1 PC">1 PC</li>
         </ul>
-        <a class="btn btn-ghost" data-buy="rename_monthly" href="account?subscribe=rename_monthly&amp;mode=signup" data-track="select_plan" data-track-label="rename_monthly" data-fr="Choisir Mensuel" data-en="Choose Monthly">Choisir Mensuel</a>
+        <a class="btn btn-primary" data-buy="rename_monthly" href="account?subscribe=rename_monthly&amp;mode=signup" data-track="select_plan" data-track-label="rename_monthly" data-fr="Choisir Mensuel" data-en="Choose Monthly">Choisir Mensuel</a>
       </div>
 
-      <div class="plan featured" data-plan-card="yearly">
-        <span class="ribbon" data-fr="Le plus choisi" data-en="Most popular">Le plus choisi</span>
+      <div class="plan" data-plan-card="yearly">
         <div class="p-name" data-fr="Annuel" data-en="Yearly">Annuel</div>
         <div class="p-amount">14,99 €</div>
         <div class="p-per" data-fr="par an, soit 1,25 € par mois" data-en="per year, that's €1.25 a month">par an, soit 1,25 € par mois</div>
@@ -326,25 +330,11 @@
           <li data-fr="Support par e-mail" data-en="Email support">Support par e-mail</li>
           <li data-fr="2 PC" data-en="2 PCs">2 PC</li>
         </ul>
-        <a class="btn btn-primary" data-buy="rename_annual" href="account?subscribe=rename_annual&amp;mode=signup" data-track="select_plan" data-track-label="rename_annual" data-fr="Choisir Annuel" data-en="Choose Yearly">Choisir Annuel</a>
-      </div>
-
-      <div class="plan" data-plan-card="lifetime">
-        <span class="ribbon soft" data-fr="Payé une fois" data-en="Pay once">Payé une fois</span>
-        <div class="p-name" data-fr="À vie" data-en="Lifetime">À vie</div>
-        <div class="p-amount">24,99 €</div>
-        <div class="p-per" data-fr="un seul paiement" data-en="one-time payment">un seul paiement</div>
-        <ul>
-          <li data-fr="Fichiers illimités" data-en="Unlimited files">Fichiers illimités</li>
-          <li data-fr="Mises à jour à vie" data-en="Lifetime updates">Mises à jour à vie</li>
-          <li data-fr="Support par e-mail" data-en="Email support">Support par e-mail</li>
-          <li data-fr="3 PC" data-en="3 PCs">3 PC</li>
-        </ul>
-        <a class="btn btn-ghost" data-buy="rename_lifetime" href="account?subscribe=rename_lifetime&amp;mode=signup" data-track="select_plan" data-track-label="rename_lifetime" data-fr="Choisir À vie" data-en="Choose Lifetime">Choisir À vie</a>
+        <a class="btn btn-ghost" data-buy="rename_annual" href="account?subscribe=rename_annual&amp;mode=signup" data-track="select_plan" data-track-label="rename_annual" data-fr="Choisir Annuel" data-en="Choose Yearly">Choisir Annuel</a>
       </div>
     </div>
+    </div>
 
-    <p class="soon" data-fr="Les offres Premium arrivent très bientôt. La version gratuite est déjà complète." data-en="Premium plans are coming very soon. The free version is already complete.">Les offres Premium arrivent très bientôt. La version gratuite est déjà complète.</p>
     <p class="price-note" data-fr="Paiement sécurisé par Stripe. TVA non applicable, art. 293 B du CGI. Facture disponible dans ton espace client. Les abonnements se résilient à tout moment depuis &lt;a href=&quot;account&quot;&gt;ton compte&lt;/a&gt;. La licence étant livrée immédiatement, le droit de rétractation de 14 jours ne s'applique plus une fois l'achat validé." data-en="Secure payment by Stripe. VAT not applicable, art. 293 B of the French tax code. Invoice available in your account. Subscriptions can be canceled anytime from &lt;a href=&quot;account&quot;&gt;your account&lt;/a&gt;. Because the license is delivered immediately, the 14-day withdrawal right no longer applies once you buy.">Paiement sécurisé par Stripe. TVA non applicable, art. 293 B du CGI. Facture disponible dans ton espace client. Les abonnements se résilient à tout moment depuis <a href="account">ton compte</a>. La licence étant livrée immédiatement, le droit de rétractation de 14 jours ne s'applique plus une fois l'achat validé.</p>
   </div>
 </section>
@@ -356,11 +346,15 @@
     <div class="faq">
       <div class="faq-item">
         <div class="faq-question" data-fr="La version gratuite est-elle limitée dans le temps ?" data-en="Is the free version time-limited?">La version gratuite est-elle limitée dans le temps ?</div>
-        <div class="faq-answer" data-fr="Non. Elle est gratuite pour toujours, avec toutes les actions. La seule limite : 20 fichiers par lot. Pour en renommer plus, tu peux faire plusieurs lots ou passer à Premium." data-en="No. It's free forever, with every action. The only limit: 20 files per batch. To rename more, run several batches or go Premium.">Non. Elle est gratuite pour toujours, avec toutes les actions. La seule limite : 20 fichiers par lot. Pour en renommer plus, tu peux faire plusieurs lots ou passer à Premium.</div>
+        <div class="faq-answer" data-fr="Non. Elle est gratuite pour toujours, avec toutes les actions. La seule limite : 5 fichiers par lot. Pour en renommer plus, tu peux faire plusieurs lots ou passer à Premium." data-en="No. It's free forever, with every action. The only limit: 5 files per batch. To rename more, run several batches or go Premium.">Non. Elle est gratuite pour toujours, avec toutes les actions. La seule limite : 5 fichiers par lot. Pour en renommer plus, tu peux faire plusieurs lots ou passer à Premium.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" data-fr="Faut-il un compte pour utiliser RENAME ?" data-en="Do I need an account to use RENAME?">Faut-il un compte pour utiliser RENAME ?</div>
+        <div class="faq-answer" data-fr="Oui. Au premier lancement, RENAME te demande de te connecter avec ton compte The Backpack Lab, le même que sur le site et dans nos autres logiciels. La création du compte est gratuite, et la version gratuite de RENAME le reste." data-en="Yes. On first launch, RENAME asks you to sign in with your The Backpack Lab account, the same one as on the site and in our other apps. Creating the account is free, and the free version of RENAME stays free.">Oui. Au premier lancement, RENAME te demande de te connecter avec ton compte The Backpack Lab, le même que sur le site et dans nos autres logiciels. La création du compte est gratuite, et la version gratuite de RENAME le reste.</div>
       </div>
       <div class="faq-item">
         <div class="faq-question" data-fr="Comment activer Premium dans l'app ?" data-en="How do I activate Premium in the app?">Comment activer Premium dans l'app ?</div>
-        <div class="faq-answer" data-fr="Achète ton offre ici avec ton compte The Backpack Lab. Dans RENAME, clique sur « Passer à Premium », puis sur « Se connecter » : ton navigateur s'ouvre, connecte-toi comme sur le site, avec Google ou avec ton e-mail et ton mot de passe. Le badge passe à Premium. Si tu viens de payer, clique sur « Vérifier ma licence »." data-en="Buy your plan here with your The Backpack Lab account. In RENAME, click “Go Premium”, then “Sign in”: your browser opens, sign in as you do on the site, with Google or with your email and password. The badge switches to Premium. If you just paid, click “Check my license”.">Achète ton offre ici avec ton compte The Backpack Lab. Dans RENAME, clique sur « Passer à Premium », puis sur « Se connecter » : ton navigateur s'ouvre, connecte-toi comme sur le site, avec Google ou avec ton e-mail et ton mot de passe. Le badge passe à Premium. Si tu viens de payer, clique sur « Vérifier ma licence ».</div>
+        <div class="faq-answer" data-fr="Achète ton offre ici avec le compte The Backpack Lab que tu utilises dans RENAME. Dans l'app, clique sur « Passer à Premium », puis sur « Vérifier ma licence » : le badge passe à Premium." data-en="Buy your plan here with the The Backpack Lab account you use in RENAME. In the app, click “Go Premium”, then “Check my license”: the badge switches to Premium.">Achète ton offre ici avec le compte The Backpack Lab que tu utilises dans RENAME. Dans l'app, clique sur « Passer à Premium », puis sur « Vérifier ma licence » : le badge passe à Premium.</div>
       </div>
       <div class="faq-item">
         <div class="faq-question" data-fr="Et si je me trompe ?" data-en="What if I make a mistake?">Et si je me trompe ?</div>
@@ -368,11 +362,7 @@
       </div>
       <div class="faq-item">
         <div class="faq-question" data-fr="Mes fichiers sont-ils envoyés en ligne ?" data-en="Are my files uploaded anywhere?">Mes fichiers sont-ils envoyés en ligne ?</div>
-        <div class="faq-answer" data-fr="Non. Tout se passe sur ton ordinateur. RENAME se connecte seulement pour vérifier ta licence Premium." data-en="No. Everything happens on your computer. RENAME only goes online to check your Premium license.">Non. Tout se passe sur ton ordinateur. RENAME se connecte seulement pour vérifier ta licence Premium.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-question" data-fr="Je suis abonné, puis-je passer à l'offre À vie ?" data-en="I'm subscribed, can I switch to Lifetime?">Je suis abonné, puis-je passer à l'offre À vie ?</div>
-        <div class="faq-answer" data-fr="Oui. Achète l'offre À vie : ton abonnement s'arrête tout seul à la fin de la période déjà payée, sans nouveau prélèvement." data-en="Yes. Buy the Lifetime plan: your subscription stops on its own at the end of the period you already paid, with no further charge.">Oui. Achète l'offre À vie : ton abonnement s'arrête tout seul à la fin de la période déjà payée, sans nouveau prélèvement.</div>
+        <div class="faq-answer" data-fr="Non. Tout se passe sur ton ordinateur. RENAME se connecte seulement pour vérifier ton compte et ta licence." data-en="No. Everything happens on your computer. RENAME only goes online to check your account and license.">Non. Tout se passe sur ton ordinateur. RENAME se connecte seulement pour vérifier ton compte et ta licence.</div>
       </div>
       <div class="faq-item">
         <div class="faq-question" data-fr="Ça marche sur Mac ?" data-en="Does it work on Mac?">Ça marche sur Mac ?</div>
@@ -421,35 +411,11 @@
       f.setAttribute('data-fr','Bientôt disponible'); f.setAttribute('data-en','Coming soon');
       return;
     }
-    ['dlHero','dlFree'].forEach(function(id){ var a=document.getElementById(id); a.href=RENAME_DOWNLOAD_URL; });
+    document.getElementById('dlHero').href=RENAME_DOWNLOAD_URL;
+    var f=document.getElementById('dlFree'); if(f) f.href=RENAME_DOWNLOAD_URL;
+    document.getElementById('renamePricing').dataset.download=RENAME_DOWNLOAD_URL;
   })();
 
-  // Achat : les boutons ne sont actifs que si les offres RENAME sont en vente (billing_plans.on_sale),
-  // ou avec ?preview=1 pour tester le paiement avant l'ouverture.
-  (function(){
-    var q=new URLSearchParams(location.search);
-    var preview=q.get('preview')==='1';
-    var wrap=document.getElementById('pricingWrap');
-    function lock(){
-      wrap.classList.add('pricing-off');
-      document.querySelectorAll('[data-buy]').forEach(function(a){
-        a.setAttribute('aria-disabled','true'); a.removeAttribute('href');
-        a.setAttribute('data-fr','Bientôt disponible'); a.setAttribute('data-en','Coming soon');
-        a.textContent=lang()==='en'?'Coming soon':'Bientôt disponible';
-      });
-    }
-    if(preview) return;
-    SB.from('billing_plans').select('id').eq('product','RENAME').eq('on_sale',true).then(function(r){
-      var ids=((r&&r.data)||[]).map(function(p){return p.id;});
-      if(!ids.length){ lock(); return; }
-      document.querySelectorAll('[data-buy]').forEach(function(a){ if(ids.indexOf(a.getAttribute('data-buy'))<0){ a.setAttribute('aria-disabled','true'); a.removeAttribute('href'); } });
-    },lock);
-
-    // Depuis l'app : /rename?plan=monthly|yearly|lifetime#tarifs met l'offre choisie en avant.
-    var plan=q.get('plan');
-    var card=plan&&document.querySelector('[data-plan-card="'+plan.replace(/[^a-z]/g,'')+'"]');
-    if(card) card.classList.add('picked');
-  })();
 
   // Démo avant / après
   (function(){
@@ -550,5 +516,6 @@
 </script>
 <script src="assets/nav-account.js" defer></script>
 <script src="assets/lang-globe.js"></script>
+<script type="module" src="assets/rename-ui/pricing.js?v=1"></script>
 </body>
 </html>

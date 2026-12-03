@@ -6,7 +6,8 @@
   "scripts": {
     "build:islands": "vite build",
     "watch:islands": "vite build --watch",
-    "build:admin": "vite build --config vite.admin.config.js"
+    "build:admin": "vite build --config vite.admin.config.js",
+    "build:rename": "vite build --config vite.rename.config.js"
   },
   "dependencies": {
     "@radix-ui/react-tabs": "^1.2.1",
