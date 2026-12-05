@@ -272,8 +272,8 @@
   @media(max-width:1000px){.os-grid{grid-template-columns:1fr 1fr}}
   @media(max-width:600px){.os-card .cat{display:none}.os-card .buy{flex-direction:column;align-items:stretch}.os-card .buy .btn{justify-content:center}.os-card .price{text-align:center}.os-grid{gap:12px}.os-body{padding:12px 12px 14px}.os-body h3{font-size:15px}.os-body p{font-size:12.5px}.os-foot{flex-direction:column;align-items:stretch}.os-card .btn{justify-content:center}.os-soon{text-align:center}}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
-  .reveal.visible{opacity:1;transform:translateY(0)}
+  .reveal{animation:revealIn .6s ease both}
+  @keyframes revealIn{from{opacity:0}to{opacity:1}}
 </style>
 <script src="assets/consent.js" defer></script>
 <link rel="canonical" href="https://thebackpacklab.com/shop" />
