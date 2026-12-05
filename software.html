@@ -187,6 +187,11 @@
 
   /* OTHER SOFTWARE */
   .soon-head{margin-top:64px}
+  /* Catalogue : les cartes sont rangées par le script (statut et ordre de l'admin) */
+  #catMain>.featured+.featured,#catSoon>.featured+.featured{margin-top:18px}
+  #catSoon{margin-top:40px}
+  .featured.rnm{margin-top:0}
+  .featured.rushr .tag{text-transform:uppercase}
   .eyebrow{color:var(--accent);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;text-align:center}
   .h2c{font-size:clamp(24px,4vw,34px);font-weight:800;letter-spacing:-.5px;text-align:center;margin-top:10px}
   .lead{color:var(--muted);text-align:center;max-width:600px;margin:14px auto 0;font-size:16px}
@@ -246,6 +251,7 @@
 <script src="assets/consent.js" defer></script>
 <link rel="canonical" href="https://thebackpacklab.com/software" />
 <script>(function(){var p=location.pathname;if(/\.html$|\/index$/.test(p)){p=p.replace(/\/index(\.html)?$/,'/').replace(/\.html$/,'');try{history.replaceState(null,'',(p||'/')+location.search+location.hash);}catch(e){}}})();</script>
+<link rel="stylesheet" href="assets/site-content.css?v=20261205" />
 </head>
 <body>
 
@@ -257,7 +263,8 @@
         <a href="software" class="on" data-fr="Software" data-en="Software">Software</a>
         <a href="rushr" data-fr="Rushr" data-en="Rushr">Rushr</a>
         <a href="packs" data-fr="Packs" data-en="Packs">Packs</a>
-        <a href="/#contact" data-fr="Contact" data-en="Contact">Contact</a>
+        <a href="community" data-fr="Communauté" data-en="Community">Communauté</a>
+        <a href="contact" data-fr="Contact" data-en="Contact">Contact</a>
         <a href="account" data-fr="Mon compte" data-en="My account">Mon compte</a>
       </div>
       <div class="lang">
@@ -271,7 +278,8 @@
     <a href="software" class="on" data-fr="Software" data-en="Software">Software</a>
     <a href="rushr" data-fr="Rushr" data-en="Rushr">Rushr</a>
     <a href="packs" data-fr="Packs" data-en="Packs">Packs</a>
-    <a href="/#contact" data-fr="Contact" data-en="Contact">Contact</a>
+    <a href="community" data-fr="Communauté" data-en="Community">Communauté</a>
+    <a href="contact" data-fr="Contact" data-en="Contact">Contact</a>
     <a href="account" data-fr="Mon compte" data-en="My account">Mon compte</a>
   </div>
 </nav>
@@ -291,15 +299,34 @@
 <section class="reveal">
   <div class="wrap">
 
+    <!-- CATALOGUE : recherche et filtres (assets/catalog.js). Statuts : admin, onglet Catalogue -->
+    <div class="cat-tools" id="catTools">
+      <label class="cat-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="catQuery" type="search" autocomplete="off" data-fr-ph="Rechercher un logiciel" data-en-ph="Search software" placeholder="Rechercher un logiciel" aria-label="Rechercher" /></label>
+      <div class="cat-filters" role="group" aria-label="Filtres">
+        <button type="button" class="cat-chip on" data-cat="" data-fr="Toutes catégories" data-en="All categories">Toutes catégories</button>
+        <button type="button" class="cat-chip" data-cat="video" data-fr="Vidéo" data-en="Video">Vidéo</button>
+        <button type="button" class="cat-chip" data-cat="audio" data-fr="Audio" data-en="Audio">Audio</button>
+        <button type="button" class="cat-chip" data-cat="files" data-fr="Fichiers" data-en="Files">Fichiers</button>
+        <span class="cat-sep" aria-hidden="true"></span>
+        <button type="button" class="cat-chip on" data-st="" data-fr="Tous" data-en="All">Tous</button>
+        <button type="button" class="cat-chip" data-st="available" data-fr="Disponible" data-en="Available">Disponible</button>
+        <button type="button" class="cat-chip" data-st="beta" data-fr="Bêta" data-en="Beta">Bêta</button>
+        <button type="button" class="cat-chip" data-st="soon" data-fr="Bientôt disponible" data-en="Coming soon">Bientôt disponible</button>
+      </div>
+    </div>
+    <p class="cat-empty" id="catEmpty" style="display:none" data-fr="Aucun logiciel ne correspond à votre recherche." data-en="No software matches your search.">Aucun logiciel ne correspond à votre recherche.</p>
+
+    <div id="catMain">
     <!-- FEATURED: RUSHR -->
-    <div class="featured rushr rb tilt-3d">
+    <div class="featured rushr rb tilt-3d" data-slug="rushr" data-cat="video" data-status="beta" data-sort="10" data-keys="rushr dérushage derushage rushes rushs vidéo video montage tri tags">
       <picture class="rb-bg">
         <source media="(max-width:700px)" srcset="assets/rushr-banner-sm.webp?v=2" />
         <img src="assets/rushr-banner.webp?v=2" width="1920" height="819" alt="Rushr : le Rush Manager, avec les clips tagués par catégorie, l'aperçu et les catégories" />
       </picture>
       <a href="rushr" class="rb-hit" aria-label="Rushr" tabindex="-1"></a>
       <h2 class="sr-only">Rushr</h2>
-      <span class="tag" data-fr="DISPONIBLE EN BETA" data-en="AVAILABLE IN BETA">DISPONIBLE EN BETA</span>
+      <span class="tag" data-bpl-status="rushr" data-fr="Bêta" data-en="Beta">Bêta</span>
       <div class="rb-copy">
         <p data-fr="L'outil de dérushage pour les créateurs. Structurez votre projet, importez, prévisualisez et taguez vos prises — avant même d'ouvrir votre logiciel de montage." data-en="The dérushage tool for creators. Build your project structure, import, preview and tag your takes — before you even open your editing software.">L'outil de dérushage : triez vos rushes avant le montage.</p>
         <ul>
@@ -315,14 +342,14 @@
     </div>
 
     <!-- RENAME -->
-    <div class="featured rnm rb tilt-3d">
+    <div class="featured rnm rb tilt-3d" data-slug="rename" data-cat="files" data-status="available" data-sort="20" data-keys="rename renommer renommage fichiers files batch lot">
       <picture class="rb-bg">
         <source media="(max-width:700px)" srcset="assets/rename-banner-sm.webp?v=2" />
         <img src="assets/rename-banner.webp?v=2" width="1920" height="819" loading="lazy" alt="RENAME : la liste des fichiers avec leur nouveau nom, et le panneau des actions de renommage" />
       </picture>
       <a href="rename" class="rb-hit" aria-label="RENAME" tabindex="-1"></a>
       <h2 class="sr-only">RENAME</h2>
-      <span class="tag" data-fr="Disponible · Gratuit sur Windows" data-en="Available · Free on Windows">Disponible · Gratuit sur Windows</span>
+      <span class="tag" data-bpl-status="rename" data-extra-fr="Gratuit sur Windows" data-extra-en="Free on Windows" data-fr="Disponible · Gratuit sur Windows" data-en="Available · Free on Windows">Disponible · Gratuit sur Windows</span>
       <div class="rb-copy">
         <p data-fr="Renommez des centaines de fichiers en un clic. Glissez vos fichiers, choisissez une action, voyez le résultat avant de valider." data-en="Rename hundreds of files in one click. Drop your files, pick an action, see the result before you confirm.">Renommez des centaines de fichiers en un clic. Glissez vos fichiers, choisissez une action, voyez le résultat avant de valider.</p>
         <ul>
@@ -338,30 +365,33 @@
       </div>
     </div>
 
+    </div>
+
     <!-- OTHER SOFTWARE -->
-    <div class="soon-head">
+    <div class="soon-head" id="catSoonHead">
       <div class="eyebrow" data-fr="La suite" data-en="What's next">La suite</div>
       <div class="h2c" data-fr="D'autres logiciels arrivent" data-en="More software is coming">D'autres logiciels arrivent</div>
       <p class="lead" data-fr="Backpack Lab développe en continu de nouveaux outils pour les créateurs. Voici un aperçu de ce qui se prépare." data-en="Backpack Lab keeps building new tools for creators. Here's a glimpse of what's in the works.">Backpack Lab développe en continu de nouveaux outils.</p>
-      <div class="featured sbx rb tilt-3d" style="margin-top:40px">
+      <div id="catSoon">
+      <div class="featured sbx rb tilt-3d" data-slug="soundbox" data-cat="audio" data-status="soon" data-sort="30" data-keys="soundbox soundboard sons effets sonores audio musique packs">
         <picture class="rb-bg">
           <source media="(max-width:700px)" srcset="assets/soundbox-banner-sm.webp?v=2" />
           <img src="assets/soundbox-banner.webp?v=2" width="1920" height="819" loading="lazy" alt="SoundBox : la bibliothèque de sons, avec la liste des effets, leur forme d'onde et le lecteur" />
         </picture>
         <h3 class="sr-only">SoundBox</h3>
-        <span class="tag" data-fr="Prochainement" data-en="Coming next">Prochainement</span>
+        <span class="tag" data-fr="Bientôt disponible" data-en="Coming soon">Bientôt disponible</span>
         <div class="rb-copy">
           <p data-fr="Un soundboard pour vidéastes et créateurs : jouez, organisez et exportez vos effets sonores et musiques en un clic, avec des packs de sons prêts à installer. On y travaille activement, la sortie arrive très vite." data-en="A soundboard for videographers and creators: play, organize and export your sound effects and music in one click, with ready-to-install sound packs. We're actively working on it — launch is coming very soon.">Un soundboard pour jouer, organiser et exporter vos effets sonores en un clic. Sortie très prochaine.</p>
           <div class="rb-cta"><a href="soundbox" class="btn btn-primary" data-fr="Découvrir SoundBox" data-en="Discover SoundBox">Découvrir SoundBox</a></div>
         </div>
       </div>
-      <div class="featured sqx rb tilt-3d" style="margin-top:18px">
+      <div class="featured sqx rb tilt-3d" data-slug="soniq" data-cat="audio" data-status="soon" data-sort="40" data-keys="soniq bpm tonalité tonalite key camelot audio musique dj rekordbox">
         <picture class="rb-bg">
           <source media="(max-width:700px)" srcset="assets/soniq-banner-sm.webp?v=2" />
           <img src="assets/soniq-banner.webp?v=2" width="1920" height="819" loading="lazy" alt="SONIQ : l'analyse d'un morceau, avec le BPM, la tonalité, la forme d'onde et la grille de beats" />
         </picture>
         <h3 class="sr-only">SONIQ</h3>
-        <span class="tag" data-fr="Prochainement" data-en="Coming next">Prochainement</span>
+        <span class="tag" data-fr="Bientôt disponible" data-en="Coming soon">Bientôt disponible</span>
         <div class="rb-copy">
           <p data-fr="L'appli qui analyse vos morceaux : BPM, tonalité et grille de beats." data-en="The app that analyzes your tracks: BPM, key and beat grid.">L'appli qui analyse vos morceaux : BPM, tonalité et grille de beats.</p>
           <ul>
@@ -371,6 +401,7 @@
           </ul>
           <div class="rb-cta"><a href="soniq" class="btn btn-primary" data-fr="Découvrir SONIQ" data-en="Discover SONIQ">Découvrir SONIQ</a></div>
         </div>
+      </div>
       </div>
     </div>
 
@@ -385,6 +416,10 @@
     <div class="foot-links">
       <a href="legal" data-fr="Mentions légales" data-en="Legal notice">Mentions légales</a>
       <a href="privacy" data-fr="Confidentialité" data-en="Privacy">Confidentialité</a>
+      <a href="about" data-fr="À propos" data-en="About">À propos</a>
+      <a href="contact" data-fr="Contact" data-en="Contact">Contact</a>
+      <a href="terms" data-fr="CGV" data-en="Terms">CGV</a>
+      <a href="cookies" data-fr="Cookies" data-en="Cookies">Cookies</a>
       <a href="#" onclick="window.BPLConsent&&window.BPLConsent.open();return false" data-fr="Gérer mes cookies" data-en="Manage my cookies">Gérer mes cookies</a>
     </div>
   </div>
@@ -541,5 +576,7 @@
 </script>
 <script src="assets/nav-account.js" defer></script>
 <script src="assets/lang-globe.js"></script>
+<script src="assets/site-content.js?v=20261205"></script>
+<script src="assets/catalog.js?v=20261205"></script>
 </body>
 </html>

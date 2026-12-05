@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Presets & Packs — BACKPACK LAB</title>
+<title>Packs & ressources — BACKPACK LAB</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/bp-favicon-32.png?v=2" />
 <link rel="icon" type="image/x-icon" href="assets/bp-favicon.ico?v=2" />
 <link rel="apple-touch-icon" href="assets/bp-apple-touch-icon.png?v=2" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="BACKPACK LAB" />
-<meta property="og:title" content="Presets &amp; Packs — BACKPACK LAB" />
+<meta property="og:title" content="Packs &amp; ressources — BACKPACK LAB" />
 <meta property="og:description" content="Presets et packs Backpack Lab : LUTs, presets, overlays, sons." />
 <meta property="og:url" content="https://thebackpacklab.com/packs" />
 <meta property="og:image" content="https://thebackpacklab.com/assets/og-backpacklab.png" />
@@ -97,6 +97,17 @@
   .flip-back > *:nth-child(2){transition-delay:.33s}
   .flip-back > *:nth-child(3){transition-delay:.41s}
   .flip-back > *:nth-child(4){transition-delay:.49s}
+  .flip-back > *:nth-child(5){transition-delay:.57s}
+  /* Fiche ressource (dos de la carte) : contenu, compatibilité, tarif, téléchargement */
+  .pack-facts{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:10px 0 14px;font-size:12.5px;text-align:left}
+  .pack-facts dt{color:var(--muted2)}
+  .pack-facts dd{margin:0;color:var(--text)}
+  /* Catégories : pastilles sous la recherche */
+  .pk-cats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:-10px auto 30px;max-width:760px}
+  .pk-chip{background:transparent;border:1px solid var(--line2);color:var(--muted);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer;transition:all .2s ease}
+  .pk-chip:hover{color:var(--text)}
+  .pk-chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+  .pk-chip .n{opacity:.6;margin-left:4px;font-size:12px}
   .flip-back h3{font-size:16px;font-weight:800;margin-bottom:6px}
   .flip-back p{flex:none;margin-bottom:0;color:var(--muted);font-size:13.5px}
   @media(prefers-reduced-motion:reduce){.flip-inner,.flip-back > *{transition-duration:.01ms!important;transition-delay:0s!important}}
@@ -209,7 +220,8 @@
         <a href="software" data-fr="Software" data-en="Software">Software</a>
         <a href="rushr" data-fr="Rushr" data-en="Rushr">Rushr</a>
         <a href="packs" class="on" data-fr="Packs" data-en="Packs">Packs</a>
-        <a href="/#contact" data-fr="Contact" data-en="Contact">Contact</a>
+        <a href="community" data-fr="Communauté" data-en="Community">Communauté</a>
+        <a href="contact" data-fr="Contact" data-en="Contact">Contact</a>
         <a href="account" data-fr="Mon compte" data-en="My account">Mon compte</a>
       </div>
       <div class="lang">
@@ -223,7 +235,8 @@
     <a href="software" data-fr="Software" data-en="Software">Software</a>
     <a href="rushr" data-fr="Rushr" data-en="Rushr">Rushr</a>
     <a href="packs" class="on" data-fr="Packs" data-en="Packs">Packs</a>
-    <a href="/#contact" data-fr="Contact" data-en="Contact">Contact</a>
+    <a href="community" data-fr="Communauté" data-en="Community">Communauté</a>
+    <a href="contact" data-fr="Contact" data-en="Contact">Contact</a>
     <a href="account" data-fr="Mon compte" data-en="My account">Mon compte</a>
   </div>
 </nav>
@@ -231,8 +244,8 @@
 <header>
   <div class="hero-glow"></div>
   <div class="wrap hero-in">
-    <h1 data-fr="Presets & packs" data-en="Presets & packs">Presets & packs</h1>
-    <p class="sub" data-fr="Des LUTs, presets de montage, overlays, SFX et packs de sons pour accélérer votre flux créatif - bientôt disponibles." data-en="LUTs, editing presets, overlays, SFX and sound packs to speed up your creative flow - coming soon.">LUTs, presets, overlays, SFX et sons - bientôt disponibles.</p>
+    <h1 data-fr="Packs &amp; ressources" data-en="Packs &amp; resources">Packs &amp; ressources</h1>
+    <p class="sub" data-fr="LUTs, presets, plugins, extensions, packs créatifs et ressources audio pour accélérer votre travail. Les premières ressources arrivent bientôt." data-en="LUTs, presets, plugins, extensions, creative packs and audio resources to speed up your work. The first resources are coming soon.">LUTs, presets, plugins, extensions, packs créatifs et ressources audio pour accélérer votre travail. Les premières ressources arrivent bientôt.</p>
   </div>
 </header>
 
@@ -254,6 +267,7 @@
       </div>
       <div class="asb-menu" id="asb-menu" role="listbox"></div>
     </div>
+    <div class="pk-cats" id="pkCats" role="group" aria-label="Catégories"></div>
 
     <div class="packs">
 
@@ -273,16 +287,17 @@
             <h3 data-fr="Starter LUT Pack" data-en="Starter LUT Pack">Starter LUT Pack</h3>
             <p data-fr="5 LUTs cinématiques pour démarrer votre étalonnage. Format .cube universel." data-en="5 cinematic LUTs to kickstart your grade. Universal .cube format.">5 LUTs cinématiques. Format .cube.</p>
             <div class="pack-meta"><span>.cube</span><span data-fr="5 LUTs" data-en="5 LUTs">5 LUTs</span></div>
+            <dl class="pack-facts"><dt data-fr="Compatibilité" data-en="Compatibility">Compatibilité</dt><dd data-fr="Premiere Pro, DaVinci Resolve, Final Cut Pro" data-en="Premiere Pro, DaVinci Resolve, Final Cut Pro">Premiere Pro, DaVinci Resolve, Final Cut Pro</dd><dt data-fr="Tarif" data-en="Price">Tarif</dt><dd data-fr="Annoncé à la sortie" data-en="Announced at launch">Annoncé à la sortie</dd><dt data-fr="Téléchargement" data-en="Download">Téléchargement</dt><dd data-fr="Dans Mon compte, après l'achat" data-en="In My account, after purchase">Dans Mon compte, après l'achat</dd></dl>
             <span class="btn btn-ghost" style="opacity:.6;pointer-events:none" data-fr="Bientôt disponible" data-en="Coming soon">Bientôt disponible</span>
           </div>
         </div>
       </div>
 
       <!-- Editing presets -->
-      <div class="pack" data-cat="edit" tabindex="0" role="button" aria-label="Retourner la carte">
+      <div class="pack" data-cat="presets" tabindex="0" role="button" aria-label="Retourner la carte">
         <div class="flip-inner">
           <div class="flip-face flip-front">
-        <div class="pack-thumb c-edit"><span class="cat" data-fr="Montage" data-en="Editing">Montage</span><span class="price soon" data-fr="Bientôt" data-en="Coming soon">Bientôt</span>
+        <div class="pack-thumb c-edit"><span class="cat" data-fr="Presets" data-en="Presets">Presets</span><span class="price soon" data-fr="Bientôt" data-en="Coming soon">Bientôt</span>
           <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
             <div class="pack-body">
               <h3 data-fr="Editor's Toolkit" data-en="Editor's Toolkit">Editor's Toolkit</h3>
@@ -294,16 +309,17 @@
             <h3 data-fr="Editor's Toolkit" data-en="Editor's Toolkit">Editor's Toolkit</h3>
             <p data-fr="Pack complet : presets, titres, transitions et templates de projet pour gagner du temps." data-en="Full pack: presets, titles, transitions and project templates to save time.">Pack complet presets, titres et templates.</p>
             <div class="pack-meta"><span>Premiere</span><span data-fr="50+ presets" data-en="50+ presets">50+ presets</span></div>
+            <dl class="pack-facts"><dt data-fr="Compatibilité" data-en="Compatibility">Compatibilité</dt><dd data-fr="Premiere Pro" data-en="Premiere Pro">Premiere Pro</dd><dt data-fr="Tarif" data-en="Price">Tarif</dt><dd data-fr="Annoncé à la sortie" data-en="Announced at launch">Annoncé à la sortie</dd><dt data-fr="Téléchargement" data-en="Download">Téléchargement</dt><dd data-fr="Dans Mon compte, après l'achat" data-en="In My account, after purchase">Dans Mon compte, après l'achat</dd></dl>
             <span class="btn btn-ghost" style="opacity:.6;pointer-events:none" data-fr="Bientôt disponible" data-en="Coming soon">Bientôt disponible</span>
           </div>
         </div>
       </div>
 
       <!-- Sound packs -->
-      <div class="pack" data-cat="sound" tabindex="0" role="button" aria-label="Retourner la carte">
+      <div class="pack" data-cat="audio" tabindex="0" role="button" aria-label="Retourner la carte">
         <div class="flip-inner">
           <div class="flip-face flip-front">
-        <div class="pack-thumb c-sound"><span class="cat" data-fr="Sons" data-en="Sound">Sons</span><span class="price soon" data-fr="Bientôt" data-en="Coming soon">Bientôt</span>
+        <div class="pack-thumb c-sound"><span class="cat" data-fr="Ressources audio" data-en="Audio resources">Ressources audio</span><span class="price soon" data-fr="Bientôt" data-en="Coming soon">Bientôt</span>
           <svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4zM15 9a4 4 0 010 6"/></svg></div>
             <div class="pack-body">
               <h3 data-fr="Cinematic Soundscapes" data-en="Cinematic Soundscapes">Cinematic Soundscapes</h3>
@@ -315,6 +331,7 @@
             <h3 data-fr="Cinematic Soundscapes" data-en="Cinematic Soundscapes">Cinematic Soundscapes</h3>
             <p data-fr="Ambiances, drones et nappes cinématiques libres de droits pour habiller vos films." data-en="Royalty-free cinematic ambiences, drones and pads to score your films.">Ambiances & drones cinématiques libres de droits.</p>
             <div class="pack-meta"><span>.wav</span><span data-fr="40 sons" data-en="40 sounds">40 sons</span></div>
+            <dl class="pack-facts"><dt data-fr="Compatibilité" data-en="Compatibility">Compatibilité</dt><dd data-fr="Tous logiciels de montage et de musique" data-en="Any editing or music software">Tous logiciels de montage et de musique</dd><dt data-fr="Tarif" data-en="Price">Tarif</dt><dd data-fr="Annoncé à la sortie" data-en="Announced at launch">Annoncé à la sortie</dd><dt data-fr="Téléchargement" data-en="Download">Téléchargement</dt><dd data-fr="Dans Mon compte, après l'achat" data-en="In My account, after purchase">Dans Mon compte, après l'achat</dd></dl>
             <span class="btn btn-ghost" style="opacity:.6;pointer-events:none" data-fr="Bientôt disponible" data-en="Coming soon">Bientôt disponible</span>
           </div>
         </div>
@@ -345,6 +362,10 @@
     <div class="foot-links">
       <a href="legal" data-fr="Mentions légales" data-en="Legal notice">Mentions légales</a>
       <a href="privacy" data-fr="Confidentialité" data-en="Privacy">Confidentialité</a>
+      <a href="about" data-fr="À propos" data-en="About">À propos</a>
+      <a href="contact" data-fr="Contact" data-en="Contact">Contact</a>
+      <a href="terms" data-fr="CGV" data-en="Terms">CGV</a>
+      <a href="cookies" data-fr="Cookies" data-en="Cookies">Cookies</a>
       <a href="#" onclick="window.BPLConsent&&window.BPLConsent.open();return false" data-fr="Gérer mes cookies" data-en="Manage my cookies">Gérer mes cookies</a>
     </div>
   </div>
@@ -485,7 +506,16 @@
         tag = document.getElementById('asb-tag'), clearBtn = document.getElementById('asb-clear'),
         none = document.getElementById('asb-none');
     var cards = [].slice.call(document.querySelectorAll('.pack'));
-    var cats = [], active = 'all', query = '', kb = -1;
+    // Les six catégories de ressources, affichées même vides (les cartes s'y rangent par data-cat)
+    var cats = [
+      {key:'lut', fr:'LUTs', en:'LUTs', count:0},
+      {key:'presets', fr:'Presets', en:'Presets', count:0},
+      {key:'plugins', fr:'Plugins', en:'Plugins', count:0},
+      {key:'extensions', fr:'Extensions', en:'Extensions', count:0},
+      {key:'packs', fr:'Packs créatifs', en:'Creative packs', count:0},
+      {key:'audio', fr:'Ressources audio', en:'Audio resources', count:0}
+    ], active = 'all', query = '', kb = -1;
+    var chips = document.getElementById('pkCats');
 
     function norm(t){ return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
     function lang(){ return document.documentElement.lang === 'en' ? 'en' : 'fr'; }
@@ -558,9 +588,26 @@
       });
       none.hidden = visible !== 0;
       var cat = cats.filter(function(x){ return x.key === active; })[0];
+      // Catégorie encore vide : message dédié plutôt que « aucun résultat »
+      var emptyCat = cat && !cat.count && !q;
+      none.setAttribute('data-fr', emptyCat ? 'Les ressources de cette catégorie arrivent bientôt.' : 'Aucun pack ne correspond à votre recherche.');
+      none.setAttribute('data-en', emptyCat ? 'Resources in this category are coming soon.' : 'No pack matches your search.');
+      none.textContent = none.getAttribute('data-' + lang());
+      if(chips){ [].forEach.call(chips.children, function(b){ b.classList.toggle('on', b.getAttribute('data-key') === active); }); }
       tag.hidden = !cat;
       if(cat){ tag.innerHTML = ''; tag.appendChild(document.createTextNode(label(cat) + ' ')); var x = document.createElement('i'); x.textContent = '\u00d7'; tag.appendChild(x); }
       clearBtn.hidden = !(cat || query);
+    }
+
+    if(chips){
+      [{key:'all', fr:'Toutes', en:'All', count:cards.length}].concat(cats).forEach(function(cat){
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'pk-chip'; b.setAttribute('data-key', cat.key);
+        var t = document.createElement('span'); t.setAttribute('data-fr', cat.fr); t.setAttribute('data-en', cat.en); t.textContent = cat[lang()];
+        var n = document.createElement('span'); n.className = 'n'; n.textContent = cat.count;
+        b.appendChild(t); b.appendChild(n);
+        b.addEventListener('click', function(){ select(cat.key); });
+        chips.appendChild(b);
+      });
     }
 
     function open(){ buildMenu(); root.classList.add('open'); input.setAttribute('aria-expanded', 'true'); }

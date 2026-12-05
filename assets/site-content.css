@@ -1,0 +1,60 @@
+/* Blocs communs (assets/site-content.js) : témoignages, actualités, catalogue, fiches produits, écosystème. */
+.bpl-quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:36px}
+.bpl-quote{margin:0;background:var(--surface,#121820);border:1px solid var(--line,#1E2631);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.bpl-quote blockquote{margin:0;color:var(--text,#E8ECF1);font-size:15px;line-height:1.6}
+.bpl-quote figcaption{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:13.5px;color:var(--muted,#8A94A3);margin-top:auto}
+.bpl-quote figcaption b{color:var(--text,#E8ECF1)}
+.bpl-qp{color:var(--accent,#00FF9D);font-weight:600}
+.bpl-stars{color:var(--accent,#00FF9D);letter-spacing:2px;font-size:14px}
+.bpl-stars span{color:var(--line2,#2A3441)}
+
+.bpl-newslist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:36px}
+.bpl-news{display:block;text-decoration:none;color:inherit;background:var(--surface,#121820);border:1px solid var(--line,#1E2631);border-radius:16px;padding:20px;transition:border-color .2s ease,transform .2s ease}
+a.bpl-news:hover{border-color:var(--line2,#2A3441);transform:translateY(-2px)}
+.bpl-news-meta{display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--muted,#8A94A3);margin-bottom:10px}
+.bpl-news-kind{color:var(--accent,#00FF9D);font-weight:700;text-transform:uppercase;letter-spacing:.8px;font-size:11px}
+.bpl-news h3{font-size:16.5px;margin:0 0 6px;color:var(--text,#E8ECF1)}
+.bpl-news p{margin:0;color:var(--muted,#8A94A3);font-size:14px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Catalogue (page Software) : recherche et filtres */
+.cat-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:0 0 28px}
+.cat-search{flex:1 1 240px;max-width:360px;position:relative}
+.cat-search input{width:100%;background:var(--surface,#121820);border:1px solid var(--line2,#2A3441);color:var(--text,#E8ECF1);border-radius:10px;padding:11px 14px 11px 38px;font:inherit;font-size:14.5px}
+.cat-search input:focus{outline:none;border-color:var(--accent,#00FF9D)}
+.cat-search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted,#8A94A3)}
+.cat-filters{display:flex;flex-wrap:wrap;gap:8px}
+.cat-chip{background:transparent;border:1px solid var(--line2,#2A3441);color:var(--muted,#8A94A3);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer;transition:all .2s ease}
+.cat-chip:hover{color:var(--text,#E8ECF1)}
+.cat-chip.on{background:var(--accent,#00FF9D);border-color:var(--accent,#00FF9D);color:var(--on-accent,#0B0F14);font-weight:600}
+.cat-sep{width:1px;background:var(--line2,#2A3441);margin:0 4px}
+.cat-empty{text-align:center;color:var(--muted,#8A94A3);padding:40px 0}
+
+/* Fiche produit : blocs communs */
+.pc-section{padding:64px 0}
+.pc-video{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line,#1E2631);background:#000;margin-top:32px}
+.pc-video iframe,.pc-video video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pc-shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:32px}
+.pc-shots figure{margin:0;background:var(--surface,#121820);border:1px solid var(--line,#1E2631);border-radius:14px;overflow:hidden}
+.pc-shots img{display:block;width:100%;height:auto}
+.pc-shots figcaption{padding:12px 14px;font-size:13.5px;color:var(--muted,#8A94A3)}
+.pc-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+@media(max-width:900px){.pc-specs{grid-template-columns:1fr}}
+.pc-spec{background:var(--surface,#121820);border:1px solid var(--line,#1E2631);border-radius:16px;padding:22px}
+.pc-spec h3{font-size:16px;margin:0 0 12px;color:var(--text,#E8ECF1)}
+.pc-spec dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px}
+.pc-spec dt{color:var(--muted,#8A94A3)}
+.pc-spec dd{margin:0;color:var(--text,#E8ECF1)}
+.pc-cta{text-align:center;background:var(--surface,#121820);border:1px solid var(--line,#1E2631);border-radius:20px;padding:44px 24px}
+.pc-cta .cta{margin-top:24px}
+
+/* Accueil : écosystème */
+.eco{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+@media(max-width:1000px){.eco{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.eco{grid-template-columns:1fr}}
+.eco-item{display:block;text-decoration:none;color:inherit;background:var(--surface,#121820);border:1px solid var(--line,#1E2631);border-radius:16px;padding:22px;transition:border-color .2s ease,transform .2s ease}
+.eco-item:hover{border-color:var(--line2,#2A3441);transform:translateY(-2px)}
+.eco-item .ic{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(0,255,157,.1);color:var(--accent,#00FF9D);margin-bottom:14px}
+.eco-item b{display:block;font-size:15.5px;margin-bottom:6px;color:var(--text,#E8ECF1)}
+.eco-item span{color:var(--muted,#8A94A3);font-size:14px;line-height:1.55}
+.final-cta{text-align:center;background:radial-gradient(ellipse 60% 80% at 50% 0%,rgba(0,255,157,.12),transparent),var(--surface,#121820);border:1px solid var(--line,#1E2631);border-radius:22px;padding:52px 24px}
+.final-cta .cta{margin-top:26px}

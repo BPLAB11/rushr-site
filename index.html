@@ -300,6 +300,7 @@
 <script src="assets/consent.js" defer></script>
 <link rel="canonical" href="https://thebackpacklab.com/" />
 <script>(function(){var p=location.pathname;if(/\.html$|\/index$/.test(p)){p=p.replace(/\/index(\.html)?$/,'/').replace(/\.html$/,'');try{history.replaceState(null,'',(p||'/')+location.search+location.hash);}catch(e){}}})();</script>
+<link rel="stylesheet" href="assets/site-content.css?v=20261205" />
 </head>
 <body>
 
@@ -312,7 +313,8 @@
         <a href="software" data-fr="Software" data-en="Software">Software</a>
         <a href="rushr"><span data-fr="Rushr" data-en="Rushr">Rushr</span><span class="new" data-fr="Nouveau" data-en="New">Nouveau</span></a>
         <a href="packs" data-fr="Packs" data-en="Packs">Packs</a>
-        <a href="#contact" data-fr="Contact" data-en="Contact">Contact</a>
+        <a href="community" data-fr="Communauté" data-en="Community">Communauté</a>
+        <a href="contact" data-fr="Contact" data-en="Contact">Contact</a>
         <a href="account" data-fr="Mon compte" data-en="My account">Mon compte</a>
       </div>
       <div class="lang">
@@ -326,7 +328,8 @@
     <a href="software" data-fr="Software" data-en="Software">Software</a>
     <a href="rushr"><span data-fr="Rushr" data-en="Rushr">Rushr</span><span class="new" data-fr="Nouveau" data-en="New">Nouveau</span></a>
     <a href="packs" data-fr="Packs" data-en="Packs">Packs</a>
-    <a href="#contact" data-fr="Contact" data-en="Contact">Contact</a>
+    <a href="community" data-fr="Communauté" data-en="Community">Communauté</a>
+    <a href="contact" data-fr="Contact" data-en="Contact">Contact</a>
     <a href="account" data-fr="Mon compte" data-en="My account">Mon compte</a>
   </div>
 </nav>
@@ -385,7 +388,7 @@
       <a class="lc sbx" href="soundbox">
         <div class="art"><img src="assets/soundbox-banner-sm.webp?v=2" width="960" height="410" loading="lazy" alt="SoundBox : la bibliothèque de sons, avec la liste des effets, leur forme d'onde et le lecteur" /></div>
         <div class="body">
-          <span class="tag" data-fr="Prochainement" data-en="Coming next">Prochainement</span>
+          <span class="tag" data-bpl-status="soundbox" data-fr="Bientôt disponible" data-en="Coming soon">Bientôt disponible</span>
           <h3>SOUNDBOX</h3>
           <p data-fr="Un soundboard pour vidéastes et créateurs : jouez, organisez et exportez vos effets sonores en un clic. Sortie très prochaine." data-en="A soundboard for videographers and creators: play, organize and export your sound effects in one click. Launching very soon.">Un soundboard pour jouer, organiser et exporter vos effets sonores en un clic. Sortie très prochaine.</p>
           <span class="go" data-fr="Découvrir" data-en="Discover">Découvrir</span>
@@ -394,16 +397,16 @@
       <a class="lc sqx" href="soniq">
         <div class="art"><img src="assets/soniq-banner-sm.webp?v=2" width="960" height="410" loading="lazy" alt="SONIQ : l'analyse d'un morceau, avec le BPM, la tonalité, la forme d'onde et la grille de beats" /></div>
         <div class="body">
-          <span class="tag" data-fr="Prochainement" data-en="Coming next">Prochainement</span>
+          <span class="tag" data-bpl-status="soniq" data-fr="Bientôt disponible" data-en="Coming soon">Bientôt disponible</span>
           <h3>SONIQ</h3>
           <p data-fr="L'appli qui analyse vos morceaux : BPM, tonalité et grille de beats." data-en="The app that analyzes your tracks: BPM, key and beat grid.">L'appli qui analyse vos morceaux : BPM, tonalité et grille de beats.</p>
           <span class="go" data-fr="Découvrir" data-en="Discover">Découvrir</span>
         </div>
       </a>
-      <a class="lc" href="software">
+      <a class="lc" href="rename">
         <div class="art"><img src="assets/rename-banner-sm.webp?v=2" width="960" height="410" loading="lazy" alt="RENAME : la liste des fichiers avec leur nouveau nom, et le panneau des actions de renommage" /></div>
         <div class="body">
-          <span class="tag" data-fr="Bientôt" data-en="Coming soon">Bientôt</span>
+          <span class="tag" data-bpl-status="rename" data-fr="Disponible" data-en="Available">Disponible</span>
           <h3>RENAME</h3>
           <p data-fr="Un outil de renommage par lot pour vos fichiers médias : des règles et des patterns personnalisables, appliqués à des centaines de fichiers en une seule opération." data-en="A batch renaming tool for your media files: customizable rules and patterns, applied to hundreds of files in a single operation.">Un outil de renommage par lot pour vos fichiers médias.</p>
           <span class="go" data-fr="Découvrir" data-en="Discover">Découvrir</span>
@@ -426,6 +429,29 @@
       <div class="tr"><b data-fr="Windows &amp; macOS" data-en="Windows &amp; macOS">Windows &amp; macOS</b><span data-fr="Des applications desktop, pensées pour fonctionner sur les deux plateformes." data-en="Desktop apps, built to run on both platforms.">Des applications desktop, pensées pour fonctionner sur les deux plateformes.</span></div>
       <div class="tr"><b data-fr="Pensés pour aller vite" data-en="Built for speed">Pensés pour aller vite</b><span data-fr="Des interfaces épurées, sans détour : moins de clics, plus de temps pour créer." data-en="Clean, no-nonsense interfaces: fewer clicks, more time to create.">Des interfaces épurées, sans détour : moins de clics, plus de temps pour créer.</span></div>
       <div class="tr"><b data-fr="Une communauté à l'écoute" data-en="A community that listens">Une communauté à l'écoute</b><span data-fr="Sur Discord, vos retours façonnent directement les prochains outils." data-en="On Discord, your feedback directly shapes the next tools.">Sur Discord, vos retours façonnent directement les prochains outils.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ÉCOSYSTÈME : un compte, des logiciels, des ressources, une communauté -->
+<section id="ecosystem" class="reveal">
+  <div class="wrap">
+    <div class="eyebrow" data-fr="Écosystème" data-en="Ecosystem">Écosystème</div>
+    <div class="h2" data-fr="Tout BACKPACK LAB, au même endroit" data-en="All of BACKPACK LAB, in one place">Tout BACKPACK LAB, au même endroit</div>
+    <p class="lead" data-fr="Un seul compte pour tous les logiciels, les ressources et le support." data-en="One account for every app, resource and support request.">Un seul compte pour tous les logiciels, les ressources et le support.</p>
+    <div class="eco">
+      <a class="eco-item" href="account"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+        <b data-fr="Un compte BACKPACK LAB" data-en="One BACKPACK LAB account">Un compte BACKPACK LAB</b>
+        <span data-fr="Vos licences, téléchargements et factures, réunis dans votre espace." data-en="Your licenses, downloads and invoices, together in your space.">Vos licences, téléchargements et factures, réunis dans votre espace.</span></a>
+      <a class="eco-item" href="software"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg></div>
+        <b data-fr="Des logiciels complémentaires" data-en="Software that fits together">Des logiciels complémentaires</b>
+        <span data-fr="Trier les rushes, renommer les fichiers, gérer les sons, analyser la musique : chaque outil couvre une étape du travail." data-en="Sort footage, rename files, manage sounds, analyze music: each tool covers one step of the work.">Trier les rushes, renommer les fichiers, gérer les sons, analyser la musique : chaque outil couvre une étape du travail.</span></a>
+      <a class="eco-item" href="packs"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 8 12 3 3 8l9 5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg></div>
+        <b data-fr="Packs &amp; ressources" data-en="Packs &amp; resources">Packs &amp; ressources</b>
+        <span data-fr="LUTs, presets et sons à ajouter à vos projets." data-en="LUTs, presets and sounds to add to your projects.">LUTs, presets et sons à ajouter à vos projets.</span></a>
+      <a class="eco-item" href="community"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <b data-fr="Communauté &amp; support" data-en="Community &amp; support">Communauté &amp; support</b>
+        <span data-fr="Discord, documentation, FAQ et support technique." data-en="Discord, documentation, FAQ and technical support.">Discord, documentation, FAQ et support technique.</span></a>
     </div>
   </div>
 </section>
@@ -469,6 +495,39 @@
   </div>
 </section>
 
+<!-- TÉMOIGNAGES : admin, onglet Témoignages (section cachée tant qu'il n'y en a aucun de publié) -->
+<section id="testimonials" class="reveal" style="display:none">
+  <div class="wrap">
+    <div class="eyebrow" data-fr="Témoignages" data-en="Testimonials">Témoignages</div>
+    <div class="h2" data-fr="Ils utilisent nos logiciels" data-en="They use our software">Ils utilisent nos logiciels</div>
+    <div class="bpl-quotes" data-bpl-testimonials="all" data-hide="#testimonials"></div>
+  </div>
+</section>
+
+<!-- ACTUALITÉS : admin, onglets Actualités et Mises à jour -->
+<section id="news" class="reveal" style="display:none">
+  <div class="wrap">
+    <div class="eyebrow" data-fr="Actualités" data-en="News">Actualités</div>
+    <div class="h2" data-fr="Les dernières nouvelles et mises à jour" data-en="Latest news and updates">Les dernières nouvelles et mises à jour</div>
+    <div class="bpl-newslist" data-bpl-news="3" data-hide="#news"></div>
+    <div class="lineup-more"><a href="community#news" class="btn btn-ghost" data-fr="Toutes les actualités" data-en="All news">Toutes les actualités</a></div>
+  </div>
+</section>
+
+<!-- APPEL À L'ACTION FINAL -->
+<section id="start" class="reveal">
+  <div class="wrap">
+    <div class="final-cta">
+      <div class="h2" data-fr="Prêt à travailler plus vite ?" data-en="Ready to work faster?">Prêt à travailler plus vite ?</div>
+      <p class="lead" data-fr="Rushr est gratuit pendant la bêta. Créez votre compte, installez-le et triez votre prochain tournage." data-en="Rushr is free during the beta. Create your account, install it and sort your next shoot.">Rushr est gratuit pendant la bêta. Créez votre compte, installez-le et triez votre prochain tournage.</p>
+      <div class="cta">
+        <a href="rushr#beta" class="btn btn-primary" data-track="cta_beta" data-track-label="home_final" data-fr="Rejoindre la beta gratuite" data-en="Join the free beta">Rejoindre la beta gratuite</a>
+        <a href="software" class="btn btn-ghost" data-fr="Voir nos logiciels" data-en="See our software">Voir nos logiciels</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CONTACT + SOUTENIR, côte à côte (la carte Soutenir reste cachée tant que le lien n'est pas renseigné dans assets/support-coin.js) -->
 <section id="contact" class="contact reveal">
   <div class="wrap">
@@ -507,6 +566,10 @@
     <div class="foot-links">
       <a href="legal" data-fr="Mentions légales" data-en="Legal notice">Mentions légales</a>
       <a href="privacy" data-fr="Confidentialité" data-en="Privacy">Confidentialité</a>
+      <a href="about" data-fr="À propos" data-en="About">À propos</a>
+      <a href="contact" data-fr="Contact" data-en="Contact">Contact</a>
+      <a href="terms" data-fr="CGV" data-en="Terms">CGV</a>
+      <a href="cookies" data-fr="Cookies" data-en="Cookies">Cookies</a>
       <a href="#" onclick="window.BPLConsent&&window.BPLConsent.open();return false" data-fr="Gérer mes cookies" data-en="Manage my cookies">Gérer mes cookies</a>
     </div>
   </div>
@@ -701,5 +764,6 @@
 <script type="module" src="assets/islands/islands.js"></script>
 <script src="assets/nav-account.js" defer></script>
 <script src="assets/lang-globe.js"></script>
+<script src="assets/site-content.js?v=20261205"></script>
 </body>
 </html>

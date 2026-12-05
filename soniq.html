@@ -312,6 +312,7 @@
 <script src="assets/consent.js" defer></script>
 <link rel="canonical" href="https://thebackpacklab.com/soniq" />
 <script>(function(){var p=location.pathname;if(/\.html$|\/index$/.test(p)){p=p.replace(/\/index(\.html)?$/,'/').replace(/\.html$/,'');try{history.replaceState(null,'',(p||'/')+location.search+location.hash);}catch(e){}}})();</script>
+<link rel="stylesheet" href="assets/site-content.css?v=20261205" />
 </head>
 <body>
 
@@ -421,6 +422,45 @@
   </div>
 </section>
 
+<!-- MODÈLE COMMUN DES FICHES PRODUITS (vidéo, captures, compatibilité, configuration, licence, témoignages). Même structure sur chaque fiche. -->
+<section class="pc-section reveal" id="demo" data-bpl-video="soniq" style="display:none">
+  <div class="wrap">
+    <div class="eyebrow" data-fr="Démonstration" data-en="Demo">Démonstration</div>
+    <div class="h2" data-fr="SONIQ en vidéo" data-en="SONIQ in action">SONIQ en vidéo</div>
+    <div class="pc-video" data-bpl-video-slot></div>
+  </div>
+</section>
+
+<section class="pc-section reveal" id="captures">
+  <div class="wrap">
+    <div class="eyebrow" data-fr="Captures d'écran" data-en="Screenshots">Captures d'écran</div>
+    <div class="h2" data-fr="L'interface de SONIQ" data-en="Inside SONIQ">L'interface de SONIQ</div>
+    <div class="pc-shots">
+      <figure><img src="assets/soniq-banner.webp" loading="lazy" alt="L&#x27;analyse d&#x27;un morceau : BPM, tonalité, forme d&#x27;onde et grille de beats" /><figcaption data-fr="L&#x27;analyse d&#x27;un morceau : BPM, tonalité, forme d&#x27;onde et grille de beats" data-en="Track analysis: BPM, key, waveform and beat grid">L'analyse d'un morceau : BPM, tonalité, forme d'onde et grille de beats</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="pc-section reveal" id="compatibilite">
+  <div class="wrap">
+    <div class="eyebrow" data-fr="Technique" data-en="Tech specs">Technique</div>
+    <div class="h2" data-fr="Compatibilité et configuration" data-en="Compatibility and requirements">Compatibilité et configuration</div>
+    <div class="pc-specs">
+      <div class="pc-spec"><h3 data-fr="Compatibilité" data-en="Compatibility">Compatibilité</h3><dl><dt data-fr="Plateformes" data-en="Platforms">Plateformes</dt><dd data-fr="Annoncées à la sortie" data-en="Announced at launch">Annoncées à la sortie</dd><dt data-fr="DJ" data-en="DJ">DJ</dt><dd data-fr="Export CSV et XML Rekordbox" data-en="CSV and Rekordbox XML export">Export CSV et XML Rekordbox</dd></dl></div>
+      <div class="pc-spec"><h3 data-fr="Configuration minimale" data-en="Minimum requirements">Configuration minimale</h3><dl><dt data-fr="Système" data-en="System">Système</dt><dd data-fr="Annoncée à la sortie" data-en="Announced at launch">Annoncée à la sortie</dd></dl></div>
+      <div class="pc-spec"><h3 data-fr="Licence" data-en="License">Licence</h3><p style="margin:0;color:var(--muted);font-size:14.5px;line-height:1.6" data-fr="Le tarif sera annoncé à la sortie." data-en="Pricing will be announced at launch.">Le tarif sera annoncé à la sortie.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pc-section reveal" id="temoignages" style="display:none">
+  <div class="wrap">
+    <div class="eyebrow" data-fr="Témoignages" data-en="Testimonials">Témoignages</div>
+    <div class="h2" data-fr="Ils utilisent SONIQ" data-en="They use SONIQ">Ils utilisent SONIQ</div>
+    <div class="bpl-quotes" data-bpl-testimonials="soniq" data-hide="#temoignages"></div>
+  </div>
+</section>
+
 <section id="faq" class="reveal">
   <div class="wrap">
     <div class="eyebrow" data-fr="FAQ" data-en="FAQ">FAQ</div>
@@ -456,6 +496,17 @@
   </div>
 </section>
 
+<!-- APPEL À L'ACTION (modèle commun des fiches produits) -->
+<section class="pc-section reveal" id="commencer">
+  <div class="wrap">
+    <div class="pc-cta">
+      <div class="h2" data-fr="SONIQ arrive bientôt" data-en="SONIQ is coming soon">SONIQ arrive bientôt</div>
+      <p class="lead" data-fr="Rejoignez le Discord pour suivre le développement et être prévenu de la sortie." data-en="Join the Discord to follow development and hear about the launch.">Rejoignez le Discord pour suivre le développement et être prévenu de la sortie.</p>
+      <div class="cta"><a href="https://discord.gg/wtb3YUxuNN" class="btn btn-primary" target="_blank" rel="noopener" data-fr="Rejoindre le Discord" data-en="Join the Discord">Rejoindre le Discord</a><a href="software" class="btn btn-ghost" data-fr="Voir nos autres logiciels" data-en="See our other software">Voir nos autres logiciels</a></div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap foot-in">
     <img class="foot-logo-img" src="assets/soniq-logo.webp" width="704" height="195" alt="SONIQ" loading="lazy" />
@@ -465,6 +516,10 @@
       <a href="software" data-fr="Nos logiciels" data-en="Our software">Nos logiciels</a>
       <a href="legal" data-fr="Mentions légales" data-en="Legal notice">Mentions légales</a>
       <a href="privacy" data-fr="Confidentialité" data-en="Privacy">Confidentialité</a>
+      <a href="about" data-fr="À propos" data-en="About">À propos</a>
+      <a href="contact" data-fr="Contact" data-en="Contact">Contact</a>
+      <a href="terms" data-fr="CGV" data-en="Terms">CGV</a>
+      <a href="cookies" data-fr="Cookies" data-en="Cookies">Cookies</a>
       <a href="#" onclick="window.BPLConsent&&window.BPLConsent.open();return false" data-fr="Gérer mes cookies" data-en="Manage my cookies">Gérer mes cookies</a>
     </div>
   </div>
@@ -701,5 +756,6 @@
   })();
 </script>
 <script src="assets/lang-globe.js"></script>
+<script src="assets/site-content.js?v=20261205"></script>
 </body>
 </html>

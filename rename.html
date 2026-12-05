@@ -171,6 +171,7 @@
 <link rel="canonical" href="https://thebackpacklab.com/rename" />
 <script>(function(){var p=location.pathname;if(/\.html$/.test(p)){try{history.replaceState(null,'',p.replace(/\.html$/,'')+location.search+location.hash);}catch(e){}}})();</script>
 <link href="assets/rename-ui/pricing.css?v=1" rel="stylesheet" />
+<link rel="stylesheet" href="assets/site-content.css?v=20261205" />
 </head>
 <body>
 
@@ -339,6 +340,45 @@
   </div>
 </section>
 
+<!-- MODÈLE COMMUN DES FICHES PRODUITS (vidéo, captures, compatibilité, configuration, licence, témoignages). Même structure sur chaque fiche. -->
+<section class="pc-section reveal" id="demo" data-bpl-video="rename" style="display:none">
+  <div class="wrap">
+    <div class="eyebrow" data-fr="Démonstration" data-en="Demo">Démonstration</div>
+    <div class="h2" data-fr="RENAME en vidéo" data-en="RENAME in action">RENAME en vidéo</div>
+    <div class="pc-video" data-bpl-video-slot></div>
+  </div>
+</section>
+
+<section class="pc-section reveal" id="captures">
+  <div class="wrap">
+    <div class="eyebrow" data-fr="Captures d'écran" data-en="Screenshots">Captures d'écran</div>
+    <div class="h2" data-fr="L'interface de RENAME" data-en="Inside RENAME">L'interface de RENAME</div>
+    <div class="pc-shots">
+      <figure><img src="assets/rename-banner.webp" loading="lazy" alt="La liste des fichiers avec leur nouveau nom, et le panneau des actions" /><figcaption data-fr="La liste des fichiers avec leur nouveau nom, et le panneau des actions" data-en="The file list with new names, and the actions panel">La liste des fichiers avec leur nouveau nom, et le panneau des actions</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="pc-section reveal" id="compatibilite">
+  <div class="wrap">
+    <div class="eyebrow" data-fr="Technique" data-en="Tech specs">Technique</div>
+    <div class="h2" data-fr="Compatibilité et configuration" data-en="Compatibility and requirements">Compatibilité et configuration</div>
+    <div class="pc-specs">
+      <div class="pc-spec"><h3 data-fr="Compatibilité" data-en="Compatibility">Compatibilité</h3><dl><dt data-fr="Windows" data-en="Windows">Windows</dt><dd data-fr="Windows 10 et 11" data-en="Windows 10 and 11">Windows 10 et 11</dd><dt data-fr="macOS" data-en="macOS">macOS</dt><dd data-fr="Pas encore disponible" data-en="Not available yet">Pas encore disponible</dd><dt data-fr="Fichiers" data-en="Files">Fichiers</dt><dd data-fr="Tous types de fichiers : vidéos, photos, sons, documents" data-en="Any file type: videos, photos, sounds, documents">Tous types de fichiers : vidéos, photos, sons, documents</dd></dl></div>
+      <div class="pc-spec"><h3 data-fr="Configuration minimale" data-en="Minimum requirements">Configuration minimale</h3><dl><dt data-fr="Système" data-en="System">Système</dt><dd data-fr="Windows 10 ou 11" data-en="Windows 10 or 11">Windows 10 ou 11</dd><dt data-fr="Installation" data-en="Install">Installation</dt><dd data-fr="Installateur d&#x27;environ 50 Mo" data-en="Installer of about 50 MB">Installateur d'environ 50 Mo</dd><dt data-fr="Connexion" data-en="Connection">Connexion</dt><dd data-fr="Compte BACKPACK LAB gratuit, demandé au premier lancement" data-en="Free BACKPACK LAB account, asked at first launch">Compte BACKPACK LAB gratuit, demandé au premier lancement</dd></dl></div>
+      <div class="pc-spec"><h3 data-fr="Licence" data-en="License">Licence</h3><p style="margin:0;color:var(--muted);font-size:14.5px;line-height:1.6" data-fr="Gratuit pour toujours jusqu&#x27;à 5 fichiers par lot. Premium au mois ou à l&#x27;année, sans limite." data-en="Free forever up to 5 files per batch. Premium monthly or yearly, no limit.">Gratuit pour toujours jusqu'à 5 fichiers par lot. Premium au mois ou à l'année, sans limite.</p><p style="margin:16px 0 0"><a href="#tarifs" class="btn btn-ghost" data-fr="Voir les tarifs" data-en="See pricing">Voir les tarifs</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pc-section reveal" id="temoignages" style="display:none">
+  <div class="wrap">
+    <div class="eyebrow" data-fr="Témoignages" data-en="Testimonials">Témoignages</div>
+    <div class="h2" data-fr="Ils utilisent RENAME" data-en="They use RENAME">Ils utilisent RENAME</div>
+    <div class="bpl-quotes" data-bpl-testimonials="rename" data-hide="#temoignages"></div>
+  </div>
+</section>
+
 <section id="faq" class="reveal">
   <div class="wrap">
     <div class="eyebrow">FAQ</div>
@@ -372,6 +412,17 @@
   </div>
 </section>
 
+<!-- APPEL À L'ACTION (modèle commun des fiches produits) -->
+<section class="pc-section reveal" id="commencer">
+  <div class="wrap">
+    <div class="pc-cta">
+      <div class="h2" data-fr="Renomme ton prochain lot de fichiers" data-en="Rename your next batch of files">Renomme ton prochain lot de fichiers</div>
+      <p class="lead" data-fr="Toutes les fonctions sont incluses dans la version gratuite." data-en="Every feature is included in the free version.">Toutes les fonctions sont incluses dans la version gratuite.</p>
+      <div class="cta"><a href="#tarifs" class="btn btn-primary" data-fr="Voir les tarifs" data-en="See pricing">Voir les tarifs</a><a href="software" class="btn btn-ghost" data-fr="Découvrir nos autres logiciels" data-en="See our other software">Découvrir nos autres logiciels</a></div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap foot-in">
     <img src="assets/rename-logo-sm.png" alt="RENAME" width="114" height="16" />
@@ -382,6 +433,9 @@
       <a href="terms" data-fr="CGV" data-en="Terms">CGV</a>
       <a href="legal" data-fr="Mentions légales" data-en="Legal notice">Mentions légales</a>
       <a href="privacy" data-fr="Confidentialité" data-en="Privacy">Confidentialité</a>
+      <a href="about" data-fr="À propos" data-en="About">À propos</a>
+      <a href="contact" data-fr="Contact" data-en="Contact">Contact</a>
+      <a href="cookies" data-fr="Cookies" data-en="Cookies">Cookies</a>
       <a href="#" onclick="window.BPLConsent&&window.BPLConsent.open();return false" data-fr="Gérer mes cookies" data-en="Manage my cookies">Gérer mes cookies</a>
     </div>
   </div>
@@ -521,5 +575,6 @@
 <script src="assets/nav-account.js" defer></script>
 <script src="assets/lang-globe.js"></script>
 <script type="module" src="assets/rename-ui/pricing.js?v=1"></script>
+<script src="assets/site-content.js?v=20261205"></script>
 </body>
 </html>

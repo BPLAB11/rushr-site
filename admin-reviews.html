@@ -248,6 +248,9 @@
       <button id="mtabAnalytics" onclick="switchView('analytics')">Analytics</button>
       <button id="mtabDownloads" onclick="switchView('downloads')">Téléchargements</button>
       <button id="mtabVersions" onclick="switchView('versions')">Mises à jour</button>
+      <button id="mtab-catalog" onclick="switchView('catalog')">Catalogue</button>
+      <button id="mtab-testimonials" onclick="switchView('testimonials')">Témoignages</button>
+      <button id="mtab-news" onclick="switchView('news')">Actualités</button>
     </div>
 
     <div id="view-reviews">
@@ -336,6 +339,66 @@
           <tbody id="vTbody"></tbody>
         </table>
         <div class="empty" id="vEmptyMsg" style="display:none">Aucune version publiée.</div>
+      </div>
+    </div>
+
+    <!-- Contenu du site : assets/admin-content.js -->
+    <div id="view-catalog" style="display:none">
+      <div class="card">
+        <h3>Catalogue des logiciels</h3>
+        <p class="empty-mini" style="margin:0 0 12px">Statut, catégorie et ordre affichés sur la page Software, l'accueil et les fiches produits. « Vidéo » : lien de la démonstration montrée sur la fiche produit (vide : la section n'apparaît pas).</p>
+        <table>
+          <thead><tr><th>Logiciel</th><th>Statut</th><th>Catégorie</th><th>Ordre</th><th>Vidéo de démo</th><th>Visible</th><th></th></tr></thead>
+          <tbody id="catBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="view-testimonials" style="display:none">
+      <div class="card">
+        <h3>Ajouter un témoignage</h3>
+        <p class="empty-mini" style="margin:0 0 12px">Uniquement de vrais retours d'utilisateurs, avec leur accord. Affichés sur l'accueil et sur la fiche du logiciel choisi.</p>
+        <div class="frow">
+          <div class="fg" style="flex:1"><label>Nom</label><input id="tAuthor" class="in" style="width:100%" placeholder="Ex : Léa M."></div>
+          <div class="fg" style="flex:1"><label>Rôle</label><input id="tRole" class="in" style="width:100%" placeholder="Ex : monteuse vidéo"></div>
+          <div class="fg"><label>Logiciel</label><select id="tProduct" class="in"></select></div>
+          <div class="fg"><label>Note (1 à 5)</label><input id="tRating" class="in" type="number" min="1" max="5" style="width:80px"></div>
+        </div>
+        <div class="field" style="margin-top:12px"><label>Témoignage (FR)</label><textarea id="tQuoteFr" class="in" rows="3" style="resize:vertical"></textarea></div>
+        <div class="field"><label>Témoignage (EN, facultatif)</label><textarea id="tQuoteEn" class="in" rows="2" style="resize:vertical"></textarea></div>
+        <div class="toggle-row"><div><div class="t">Publier tout de suite</div><div class="s">Sinon il reste masqué jusqu'à ce que vous l'activiez</div></div>
+          <label class="switch"><input type="checkbox" id="tPublished" checked><span class="tr"></span></label></div>
+        <button class="btn btn-primary" style="margin-top:14px" onclick="bplAddTestimonial()">Ajouter</button>
+      </div>
+      <div class="card" style="padding:0">
+        <table>
+          <thead><tr><th>Auteur</th><th>Logiciel</th><th>Témoignage</th><th>Publié</th><th></th></tr></thead>
+          <tbody id="tBody"></tbody>
+        </table>
+        <div class="empty" id="tEmpty" style="display:none">Aucun témoignage. Tant qu'il n'y en a pas, la section reste cachée sur le site.</div>
+      </div>
+    </div>
+
+    <div id="view-news" style="display:none">
+      <div class="card">
+        <h3>Publier une actualité</h3>
+        <p class="empty-mini" style="margin:0 0 12px">Affichée sur l'accueil et la page Communauté &amp; support, avec les notes des versions publiées dans « Mises à jour ».</p>
+        <div class="frow">
+          <div class="fg" style="flex:1"><label>Titre (FR)</label><input id="nTitleFr" class="in" style="width:100%"></div>
+          <div class="fg" style="flex:1"><label>Titre (EN)</label><input id="nTitleEn" class="in" style="width:100%"></div>
+          <div class="fg"><label>Logiciel</label><select id="nProduct" class="in"></select></div>
+        </div>
+        <div class="field" style="margin-top:12px"><label>Texte (FR)</label><textarea id="nBodyFr" class="in" rows="3" style="resize:vertical"></textarea></div>
+        <div class="field"><label>Texte (EN)</label><textarea id="nBodyEn" class="in" rows="2" style="resize:vertical"></textarea></div>
+        <div class="field"><label>Lien (facultatif)</label><input id="nUrl" class="in" placeholder="https://… ou /rushr"></div>
+        <button class="btn btn-primary" style="margin-top:14px" onclick="bplAddNews()">Publier</button>
+      </div>
+      <div class="card" style="padding:0">
+        <table>
+          <thead><tr><th>Date</th><th>Actualité</th><th>Publiée</th><th></th></tr></thead>
+          <tbody id="nBody"></tbody>
+        </table>
+        <div class="empty" id="nEmpty" style="display:none">Aucune actualité publiée.</div>
       </div>
     </div>
 
@@ -735,5 +798,6 @@
   SB.auth.onAuthStateChange(function(_e,s){ onSession(s); });
   SB.auth.getSession().then(function(r){ onSession(r.data.session); });
 </script>
+<script src="assets/admin-content.js?v=20261205"></script>
 </body>
 </html>
