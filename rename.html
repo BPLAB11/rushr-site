@@ -88,6 +88,28 @@
   .demo tr:last-child td{border-bottom:0}
   .demo-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line);background:#121215;font-size:12.5px;color:var(--muted)}
   .demo-foot .btn{padding:7px 14px;font-size:13px}
+  .demo-opts{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;padding:12px 16px;border-bottom:1px solid var(--line);background:#121215}
+  .demo-opts label{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:600;letter-spacing:.4px;color:var(--muted2);text-transform:uppercase}
+  .demo-opts label.inline{flex-direction:row;align-items:center;gap:7px;text-transform:none;letter-spacing:0;font-size:12.5px;color:var(--muted);padding-bottom:7px}
+  .demo-opts input[type=text],.demo-opts input[type=number],.demo-opts select{background:#0B0B0E;border:1px solid var(--line2);color:var(--text);border-radius:8px;padding:7px 10px;font:inherit;font-size:13px;min-width:0}
+  .demo-opts input[type=text]{width:170px}
+  .demo-opts input[type=number]{width:72px}
+  .demo-opts input:focus,.demo-opts select:focus,.demo-files textarea:focus{outline:none;border-color:var(--accent2)}
+  .demo-opts input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px}
+  .demo-tokens{display:flex;gap:6px;padding-bottom:4px}
+  .demo-tokens button{font:inherit;font-size:12px;font-family:ui-monospace,Consolas,monospace;background:transparent;border:1px dashed var(--line2);color:var(--accent2);border-radius:6px;padding:4px 8px;cursor:pointer}
+  .demo td.new.dup{color:#ffb4b0}
+  .demo tr.done td{animation:demoFlash .6s ease}
+  @keyframes demoFlash{from{background:rgba(255,90,85,.14)}to{background:transparent}}
+  .demo-files{padding:12px 16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:7px;font-size:12.5px;color:var(--muted)}
+  .demo-files[hidden]{display:none}
+  .demo-files textarea{background:#0B0B0E;border:1px solid var(--line2);color:var(--text);border-radius:8px;padding:9px 11px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;resize:vertical}
+  .demo-actions{display:flex;align-items:center;gap:14px;flex-shrink:0}
+  .demo-link{background:none;border:0;color:var(--muted);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:0}
+  .demo-link:hover{color:var(--text)}
+  .demo-foot .btn[disabled]{opacity:.45;cursor:not-allowed}
+  .demo-foot .btn.btn-ghost{background:transparent}
+  #demoHint.warn{color:#ffb4b0}
 
   /* SECTIONS */
   section{padding:72px 0}
@@ -165,6 +187,10 @@
     .cta .btn{width:100%}
     .demo td.old{display:none}
     .demo th:first-child{display:none}
+    .demo-opts input[type=text]{width:100%}
+    .demo-opts label{flex:1 1 140px}
+    .demo-foot{flex-direction:column;align-items:stretch}
+    .demo-actions{justify-content:space-between}
   }
 </style>
 <script src="assets/consent.js" defer></script>
@@ -215,19 +241,32 @@
     </div>
     <p class="hero-note" id="dlNote" data-fr="Toutes les fonctions sont incluses dans la version gratuite." data-en="Every feature is included in the free version.">Toutes les fonctions sont incluses dans la version gratuite.</p>
 
-    <div class="demo" aria-label="Exemple de renommage">
-      <div class="demo-bar"><i></i><i></i><i></i><span data-fr="Aperçu avant de renommer" data-en="Preview before renaming">Aperçu avant de renommer</span></div>
+    <div class="demo" id="demo" aria-label="Démo interactive de RENAME">
+      <div class="demo-bar"><i></i><i></i><i></i><span data-fr="Essaie RENAME ici : change les réglages, le résultat suit en direct" data-en="Try RENAME here: change the settings, the result updates live">Essaie RENAME ici : change les réglages, le résultat suit en direct</span></div>
       <div class="demo-rule" role="tablist">
         <button class="chip on" data-demo="replace" data-fr="Remplacer" data-en="Replace">Remplacer</button>
+        <button class="chip" data-demo="remove" data-fr="Enlever" data-en="Remove">Enlever</button>
+        <button class="chip" data-demo="add" data-fr="Ajouter" data-en="Add">Ajouter</button>
         <button class="chip" data-demo="number" data-fr="Numéroter" data-en="Number">Numéroter</button>
-        <button class="chip" data-demo="template" data-fr="Nouveau nom" data-en="New name">Nouveau nom</button>
         <button class="chip" data-demo="case" data-fr="Majuscules" data-en="Case">Majuscules</button>
+        <button class="chip" data-demo="template" data-fr="Nouveau nom" data-en="New name">Nouveau nom</button>
       </div>
+      <div class="demo-opts" id="demoOpts"></div>
       <table>
         <thead><tr><th data-fr="NOM ACTUEL" data-en="CURRENT NAME">NOM ACTUEL</th><th data-fr="NOUVEAU NOM" data-en="NEW NAME">NOUVEAU NOM</th></tr></thead>
         <tbody id="demoRows"></tbody>
       </table>
-      <div class="demo-foot"><span id="demoHint"></span><span class="btn btn-primary" aria-hidden="true" data-fr="Renommer 5 éléments" data-en="Rename 5 items">Renommer 5 éléments</span></div>
+      <div class="demo-files" id="demoFiles" hidden>
+        <label for="demoFilesIn" data-fr="Tes noms de fichiers, un par ligne (5 maximum, comme dans la version gratuite)" data-en="Your file names, one per line (5 max, like the free version)">Tes noms de fichiers, un par ligne (5 maximum, comme dans la version gratuite)</label>
+        <textarea id="demoFilesIn" rows="5" spellcheck="false"></textarea>
+      </div>
+      <div class="demo-foot">
+        <span id="demoHint"></span>
+        <span class="demo-actions">
+          <button type="button" class="demo-link" id="demoEdit" data-fr="Essayer avec mes noms" data-en="Try with my names">Essayer avec mes noms</button>
+          <button type="button" class="btn btn-primary" id="demoGo"></button>
+        </span>
+      </div>
     </div>
   </div>
 </header>
@@ -475,34 +514,146 @@
   })();
 
 
-  // Démo avant / après
+  // Démo interactive : mêmes actions que dans RENAME, appliquées à des noms d'exemple (rien ne touche l'ordinateur du visiteur).
   (function(){
-    var files=['IMG_4821.jpg','IMG_4822.jpg','IMG_4823 (1).jpg','IMG_4824.jpg','IMG_4830.jpg'];
-    var demos={
-      replace:{hint:{fr:'Remplacer « IMG_ » par « Marseille_ »',en:'Replace “IMG_” with “Marseille_”'},
-        map:function(f){ return f.replace('IMG_','<b>Marseille_</b>'); }},
-      number:{hint:{fr:'Numéroter à la fin, à partir de 01',en:'Number at the end, starting at 01'},
-        map:function(f,i){ var d=f.lastIndexOf('.'); return f.slice(0,d)+'<b>_'+String(i+1).padStart(2,'0')+'</b>'+f.slice(d); }},
-      template:{hint:{fr:'Nouveau nom : Vacances {date} {n}',en:'New name: Holidays {date} {n}'},
-        map:function(f,i){ return '<b>'+(lang()==='en'?'Holidays':'Vacances')+' 2026-08-1'+(i<3?4:5)+' '+String(i+1).padStart(2,'0')+'</b>.jpg'; }},
-      'case':{hint:{fr:'Tout en minuscules, sans espaces en trop',en:'All lowercase, extra spaces removed'},
-        map:function(f){ return '<b>'+f.toLowerCase().replace(' (1)','')+'</b>'; }}
+    var SAMPLE=['IMG_4821.jpg','IMG_4822.jpg','IMG_4823 (1).jpg','IMG_4824.jpg','IMG_4830.jpg'];
+    var DATES=['2026-08-14','2026-08-14','2026-08-14','2026-08-15','2026-08-15'];
+    var st={files:SAMPLE.slice(),mode:'replace',done:null,
+      replace:{find:'IMG_',with:'Marseille_',cs:false},
+      remove:{text:' (1)'},
+      add:{text:'Marseille_',pos:'start'},
+      number:{pos:'end',start:1,digits:2,sep:'_'},
+      'case':{kind:'lower',clean:true},
+      template:{tpl:'Vacances {date} {n}'}};
+    var T={
+      find:['Rechercher','Find'], with:['Remplacer par','Replace with'], cs:['Respecter la casse','Match case'],
+      rtext:['Texte à enlever','Text to remove'], atext:['Texte à ajouter','Text to add'], pos:['Position','Position'],
+      start:['Au début','At the start'], end:['À la fin','At the end'], from:['Départ','Start'], digits:['Chiffres','Digits'], sep:['Séparateur','Separator'],
+      kind:['Casse','Case'], lower:['minuscules','lowercase'], upper:['MAJUSCULES','UPPERCASE'], title:['Majuscule À Chaque Mot','Capitalize Each Word'],
+      clean:['Nettoyer espaces et tirets bas','Clean spaces and underscores'], tpl:['Modèle','Template'], ins:['Insérer','Insert'],
+      go:['Renommer {k} éléments','Rename {k} items'], go1:['Renommer 1 élément','Rename 1 item'], none:['Aucun nom ne change','No name changes'],
+      undo:['Annuler','Undo'], changed:['{k} sur {t} noms changent','{k} of {t} names change'],
+      dup:['Deux fichiers auraient le même nom : RENAME te le signale avant de renommer','Two files would get the same name: RENAME warns you before renaming'],
+      doneMsg:['C\'est fait. Une erreur ? Annuler remet les anciens noms. (Démo : rien n\'est modifié sur ton ordinateur.)','Done. A mistake? Undo restores the old names. (Demo: nothing changes on your computer.)'],
+      mine:['Essayer avec mes noms','Try with my names'], sample:['Revenir à l\'exemple','Back to the example']
     };
-    var cur='replace';
-    function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
-    function render(){
-      var d=demos[cur];
-      document.getElementById('demoRows').innerHTML=files.map(function(f,i){
-        return '<tr><td class="old">'+esc(f)+'</td><td class="new">'+d.map(esc(f),i)+'</td></tr>';
-      }).join('');
-      document.getElementById('demoHint').textContent=d.hint[lang()];
+    function L(k){ return T[k][lang()==='en'?1:0]; }
+    function esc(x){ return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+    function split(f){ var d=f.lastIndexOf('.'); return d>0?[f.slice(0,d),f.slice(d)]:[f,'']; }
+    function reEsc(x){ return x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+
+    function apply(f,i){
+      var p=split(f), base=p[0], ext=p[1], o=st[st.mode];
+      switch(st.mode){
+        case 'replace': if(!o.find) return f; return base.replace(new RegExp(reEsc(o.find),o.cs?'g':'gi'),o.with)+ext;
+        case 'remove': if(!o.text) return f; return base.split(o.text).join('')+ext;
+        case 'add': return (o.pos==='start'?o.text+base:base+o.text)+ext;
+        case 'number':
+          var n=String((parseInt(o.start,10)||0)+i).padStart(Math.min(Math.max(parseInt(o.digits,10)||1,1),6),'0');
+          return (o.pos==='start'?n+o.sep+base:base+o.sep+n)+ext;
+        case 'case':
+          var b=base;
+          if(o.clean) b=b.replace(/_+/g,' ').replace(/\s+/g,' ').trim();
+          if(o.kind==='lower') b=b.toLowerCase(); else if(o.kind==='upper') b=b.toUpperCase();
+          else b=b.toLowerCase().replace(/(^|[\s\-_(])(\S)/g,function(m,a,c){return a+c.toUpperCase();});
+          return b+ext;
+        case 'template':
+          var n2=String(i+1).padStart(2,'0');
+          var out=o.tpl.replace(/\{n\}/gi,n2).replace(/\{(nom|name)\}/gi,base).replace(/\{date\}/gi,DATES[i%DATES.length]);
+          return (out.trim()||base)+ext;
+      }
+      return f;
     }
-    document.querySelectorAll('[data-demo]').forEach(function(b){
+    // Met en valeur la partie qui change
+    function mark(a,b){
+      if(a===b) return esc(b);
+      var i=0; while(i<a.length&&i<b.length&&a[i]===b[i]) i++;
+      var j=0; while(j<a.length-i&&j<b.length-i&&a[a.length-1-j]===b[b.length-1-j]) j++;
+      var mid=b.slice(i,b.length-j);
+      return esc(b.slice(0,i))+(mid?'<b>'+esc(mid)+'</b>':'')+esc(b.slice(b.length-j));
+    }
+
+    function field(key,label,html){ return '<label>'+esc(L(label))+html+'</label>'; }
+    function txt(key,val){ return '<input type="text" data-k="'+key+'" value="'+esc(val)+'" spellcheck="false">'; }
+    function num(key,val,min,max){ return '<input type="number" data-k="'+key+'" value="'+esc(val)+'" min="'+min+'" max="'+max+'">'; }
+    function sel(key,val,opts){ return '<select data-k="'+key+'">'+opts.map(function(o){ return '<option value="'+o+'"'+(o===val?' selected':'')+'>'+esc(L(o))+'</option>'; }).join('')+'</select>'; }
+    function chk(key,val,label){ return '<label class="inline"><input type="checkbox" data-k="'+key+'"'+(val?' checked':'')+'>'+esc(L(label))+'</label>'; }
+
+    function renderOpts(){
+      var o=st[st.mode], h='';
+      switch(st.mode){
+        case 'replace': h=field('find','find',txt('find',o.find))+field('with','with',txt('with',o.with))+chk('cs',o.cs,'cs'); break;
+        case 'remove': h=field('text','rtext',txt('text',o.text)); break;
+        case 'add': h=field('text','atext',txt('text',o.text))+field('pos','pos',sel('pos',o.pos,['start','end'])); break;
+        case 'number': h=field('pos','pos',sel('pos',o.pos,['start','end']))+field('start','from',num('start',o.start,0,9999))+field('digits','digits',num('digits',o.digits,1,6))+field('sep','sep',txt('sep',o.sep).replace('type="text"','type="text" style="width:60px"')); break;
+        case 'case': h=field('kind','kind',sel('kind',o.kind,['lower','upper','title']))+chk('clean',o.clean,'clean'); break;
+        case 'template': h=field('tpl','tpl',txt('tpl',o.tpl).replace('type="text"','type="text" style="width:240px"'))+
+          '<label>'+esc(L('ins'))+'<span class="demo-tokens"><button type="button" data-tok="{n}">{n}</button><button type="button" data-tok="'+(lang()==='en'?'{name}':'{nom}')+'">'+(lang()==='en'?'{name}':'{nom}')+'</button><button type="button" data-tok="{date}">{date}</button></span></label>'; break;
+      }
+      document.getElementById('demoOpts').innerHTML=h;
+    }
+
+    function renderRows(){
+      var src=st.done||st.files;
+      var out=src.map(function(f,i){ return st.done?f:apply(f,i); });
+      var seen={}, dup=false, k=0;
+      out.forEach(function(n){ var key=n.toLowerCase(); if(seen[key]) dup=true; seen[key]=1; });
+      document.getElementById('demoRows').innerHTML=src.map(function(f,i){
+        var n=out[i]; if(n!==f) k++;
+        var isDup=!st.done&&out.filter(function(x){return x.toLowerCase()===n.toLowerCase();}).length>1;
+        return '<tr'+(st.done?' class="done"':'')+'><td class="old" title="'+esc(f)+'">'+esc(st.done?st.files[i]:f)+'</td><td class="new'+(isDup?' dup':'')+'" title="'+esc(n)+'">'+(st.done?esc(n):mark(f,n))+'</td></tr>';
+      }).join('');
+      var hint=document.getElementById('demoHint'), go=document.getElementById('demoGo');
+      hint.classList.toggle('warn',dup&&!st.done);
+      if(st.done){ hint.textContent=L('doneMsg'); go.textContent=L('undo'); go.className='btn btn-ghost'; go.disabled=false; }
+      else{
+        hint.textContent=dup?L('dup'):L('changed').replace('{k}',k).replace('{t}',src.length);
+        go.className='btn btn-primary';
+        go.textContent=k?(k===1?L('go1'):L('go').replace('{k}',k)):L('none');
+        go.disabled=!k||dup;
+      }
+      document.getElementById('demoEdit').textContent=document.getElementById('demoFiles').hidden?L('mine'):L('sample');
+    }
+    function render(){ renderOpts(); renderRows(); }
+
+    var box=document.getElementById('demo');
+    box.querySelectorAll('[data-demo]').forEach(function(b){
       b.addEventListener('click',function(){
-        cur=b.getAttribute('data-demo');
-        document.querySelectorAll('[data-demo]').forEach(function(x){ x.classList.toggle('on',x===b); });
+        st.mode=b.getAttribute('data-demo'); st.done=null;
+        box.querySelectorAll('[data-demo]').forEach(function(x){ x.classList.toggle('on',x===b); });
         render();
       });
+    });
+    var opts=document.getElementById('demoOpts');
+    function onInput(e){
+      var k=e.target.getAttribute('data-k'); if(!k) return;
+      st[st.mode][k]=e.target.type==='checkbox'?e.target.checked:e.target.value;
+      st.done=null; renderRows();
+    }
+    opts.addEventListener('input',onInput); opts.addEventListener('change',onInput);
+    opts.addEventListener('click',function(e){
+      var t=e.target.closest('[data-tok]'); if(!t) return;
+      var inp=opts.querySelector('[data-k="tpl"]'), tok=t.getAttribute('data-tok');
+      var a=inp.selectionStart==null?inp.value.length:inp.selectionStart, z=inp.selectionEnd==null?a:inp.selectionEnd;
+      var sp=(a>0&&inp.value[a-1]!==' ')?' ':'';
+      inp.value=inp.value.slice(0,a)+sp+tok+inp.value.slice(z);
+      st.template.tpl=inp.value; st.done=null; renderRows(); inp.focus();
+    });
+    document.getElementById('demoGo').addEventListener('click',function(){
+      if(st.done){ st.done=null; }
+      else{ st.done=st.files.map(apply); }
+      renderRows();
+    });
+    var filesBox=document.getElementById('demoFiles'), filesIn=document.getElementById('demoFilesIn');
+    document.getElementById('demoEdit').addEventListener('click',function(){
+      filesBox.hidden=!filesBox.hidden;
+      if(filesBox.hidden){ st.files=SAMPLE.slice(); }
+      else{ filesIn.value=st.files.join('\n'); filesIn.focus(); }
+      st.done=null; renderRows();
+    });
+    filesIn.addEventListener('input',function(){
+      var list=filesIn.value.split(/\n/).map(function(x){return x.trim();}).filter(Boolean).slice(0,5);
+      st.files=list.length?list:SAMPLE.slice(); st.done=null; renderRows();
     });
     window.renderDemo=render;
     render();
