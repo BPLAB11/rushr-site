@@ -88,6 +88,17 @@
   .demo tr:last-child td{border-bottom:0}
   .demo-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line);background:#121215;font-size:12.5px;color:var(--muted)}
   .demo-foot .btn{padding:7px 14px;font-size:13px}
+  .try-head{max-width:860px;margin:64px auto 0;text-align:center}
+  .try-badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent2);border:1px solid rgba(255,90,85,.35);background:rgba(209,2,2,.1);border-radius:999px;padding:6px 13px}
+  .try-badge .d{width:7px;height:7px;border-radius:50%;background:var(--accent2);box-shadow:0 0 0 0 rgba(255,90,85,.6);animation:tryPulse 1.8s infinite}
+  @keyframes tryPulse{0%{box-shadow:0 0 0 0 rgba(255,90,85,.6)}70%{box-shadow:0 0 0 9px rgba(255,90,85,0)}100%{box-shadow:0 0 0 0 rgba(255,90,85,0)}}
+  .try-title{font-size:clamp(22px,3vw,30px);margin:16px 0 8px;letter-spacing:-.5px}
+  .try-sub{color:var(--muted);font-size:15px;line-height:1.6;max-width:600px;margin:0 auto}
+  .try-head+.demo{margin-top:26px;border-color:rgba(255,90,85,.35);box-shadow:0 0 0 1px rgba(255,90,85,.12),0 30px 80px rgba(0,0,0,.45),0 0 60px rgba(209,2,2,.12)}
+  .btn-try{border:1px solid rgba(255,90,85,.45);color:var(--accent2);background:rgba(209,2,2,.08)}
+  .btn-try:hover{background:rgba(209,2,2,.16);color:#fff}
+  .demo.idle .demo-opts input[type=text]:first-of-type{animation:tryField 2.2s ease-in-out infinite}
+  @keyframes tryField{0%,100%{border-color:var(--line2)}50%{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(255,90,85,.15)}}
   .demo-opts{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;padding:12px 16px;border-bottom:1px solid var(--line);background:#121215}
   .demo-opts label{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:600;letter-spacing:.4px;color:var(--muted2);text-transform:uppercase}
   .demo-opts label.inline{flex-direction:row;align-items:center;gap:7px;text-transform:none;letter-spacing:0;font-size:12.5px;color:var(--muted);padding-bottom:7px}
@@ -105,8 +116,8 @@
   .demo-files[hidden]{display:none}
   .demo-files textarea{background:#0B0B0E;border:1px solid var(--line2);color:var(--text);border-radius:8px;padding:9px 11px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;resize:vertical}
   .demo-actions{display:flex;align-items:center;gap:14px;flex-shrink:0}
-  .demo-link{background:none;border:0;color:var(--muted);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:0}
-  .demo-link:hover{color:var(--text)}
+  .demo-link{background:transparent;border:1px solid var(--line2);color:var(--text);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;padding:7px 12px;border-radius:8px}
+  .demo-link:hover{border-color:var(--accent2);color:var(--accent2)}
   .demo-foot .btn[disabled]{opacity:.45;cursor:not-allowed}
   .demo-foot .btn.btn-ghost{background:transparent}
   #demoHint.warn{color:#ffb4b0}
@@ -238,11 +249,17 @@
     <div class="cta">
       <a class="btn btn-primary" id="dlHero" href="#tarifs" data-track="download" data-track-label="rename_hero" data-fr="Télécharger RENAME" data-en="Download RENAME">Télécharger RENAME</a>
       <a class="btn btn-ghost" id="ctaPricing" href="#tarifs" data-fr="Voir les tarifs" data-en="See pricing">Voir les tarifs</a>
+      <a class="btn btn-try" href="#essayer" data-track="try_demo" data-fr="Essayer en ligne" data-en="Try it online">Essayer en ligne</a>
     </div>
     <p class="hero-note" id="dlNote" data-fr="Toutes les fonctions sont incluses dans la version gratuite." data-en="Every feature is included in the free version.">Toutes les fonctions sont incluses dans la version gratuite.</p>
 
+    <div class="try-head" id="essayer">
+      <span class="try-badge"><span class="d"></span><span data-fr="Démo interactive" data-en="Interactive demo">Démo interactive</span></span>
+      <h2 class="try-title" data-fr="Essaie RENAME ici, sans rien installer" data-en="Try RENAME here, nothing to install">Essaie RENAME ici, sans rien installer</h2>
+      <p class="try-sub" data-fr="Choisis une action, modifie les champs et regarde les noms changer en direct. Tu peux même coller tes propres noms de fichiers." data-en="Pick an action, edit the fields and watch the names change live. You can even paste your own file names.">Choisis une action, modifie les champs et regarde les noms changer en direct. Tu peux même coller tes propres noms de fichiers.</p>
+    </div>
     <div class="demo" id="demo" aria-label="Démo interactive de RENAME">
-      <div class="demo-bar"><i></i><i></i><i></i><span data-fr="Essaie RENAME ici : change les réglages, le résultat suit en direct" data-en="Try RENAME here: change the settings, the result updates live">Essaie RENAME ici : change les réglages, le résultat suit en direct</span></div>
+      <div class="demo-bar"><i></i><i></i><i></i><span data-fr="RENAME · Démo" data-en="RENAME · Demo">RENAME · Démo</span></div>
       <div class="demo-rule" role="tablist">
         <button class="chip on" data-demo="replace" data-fr="Remplacer" data-en="Replace">Remplacer</button>
         <button class="chip" data-demo="remove" data-fr="Enlever" data-en="Remove">Enlever</button>
@@ -617,6 +634,8 @@
     function render(){ renderOpts(); renderRows(); }
 
     var box=document.getElementById('demo');
+    box.classList.add('idle');
+    ['input','click','focusin'].forEach(function(ev){ box.addEventListener(ev,function(){ box.classList.remove('idle'); },{once:true}); });
     box.querySelectorAll('[data-demo]').forEach(function(b){
       b.addEventListener('click',function(){
         st.mode=b.getAttribute('data-demo'); st.done=null;
