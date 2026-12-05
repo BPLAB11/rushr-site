@@ -180,8 +180,13 @@
   .dc-desc{font-size:1.3cqw;line-height:1.5;color:#C9CCD6;margin:0}
   .dc-panel .btn-discord{align-self:center;font-size:1.4cqw;padding:1.15cqw 2.2cqw;gap:.9cqw;margin-top:.5cqw}
   .dc-panel .btn-discord svg{width:1.8cqw;height:1.8cqw}
+  /* Phones only: white Discord logo in the video's empty grey panel (the info moves below the video).
+     Margin and padding percentages follow the card's width: 13.03% and 74.68% of the video height x 1750/4096. */
+  .dc-mark{display:none;position:absolute;left:35.01%;top:0;width:40.55%;height:0;margin-top:5.567%;padding-bottom:31.907%;pointer-events:none}
+  .dc-mark svg{position:absolute;left:50%;top:50%;width:34%;height:auto;transform:translate(-50%,-50%)}
   /* Phones: the panel gets too small, so the video sits on top and the info goes below it. */
   @media(max-width:700px){
+    .dc-mark{display:block}
     .dc-card{aspect-ratio:auto;background:#23262F;container-type:normal}
     .dc-card video{position:relative;aspect-ratio:4096/1750;height:auto}
     .dc-panel{position:static;width:auto;height:auto;padding:22px 20px 24px;gap:12px}
@@ -430,6 +435,7 @@
     <div class="dc-card">
       <video id="dcVideo" muted loop playsinline preload="none" poster="assets/discord/discord-poster.webp" aria-hidden="true" tabindex="-1"
              data-webm="assets/discord/discord-loop.webm" data-mp4="assets/discord/discord-loop.mp4" data-mp4-sm="assets/discord/discord-loop-sm.mp4"></video>
+      <div class="dc-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.27 18.27 0 0 0-5.49 0 12.64 12.64 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.89 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.23-1.99a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01c.12.1.24.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.22 1.99a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42Z"/></svg></div>
       <div class="dc-panel">
         <div class="dc-head">
           <div class="dc-logo"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.27 18.27 0 0 0-5.49 0 12.64 12.64 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.89 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.23-1.99a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01c.12.1.24.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.22 1.99a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42Z"/></svg></div>
