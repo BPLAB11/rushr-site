@@ -21,7 +21,7 @@
 <meta name="description" data-fr="Rushr, le logiciel de dérushage de Backpack Lab : triez, prévisualisez et taguez vos rushes avant le montage. Bêta gratuite sur Windows et macOS." data-en="Rushr, Backpack Lab's footage culling app: sort, preview and tag your takes before you edit. Free beta on Windows and macOS." content="Rushr, le logiciel de dérushage de Backpack Lab : triez, prévisualisez et taguez vos rushes avant le montage. Bêta gratuite sur Windows et macOS." />
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://thebackpacklab.com/#org", "name": "BACKPACK LAB", "url": "https://thebackpacklab.com/", "logo": "https://thebackpacklab.com/assets/bp-favicon-512.png", "email": "contact@thebackpacklab.com"}, {"@type": "WebSite", "@id": "https://thebackpacklab.com/#site", "url": "https://thebackpacklab.com/", "name": "BACKPACK LAB", "inLanguage": ["fr", "en"], "publisher": {"@id": "https://thebackpacklab.com/#org"}}]}</script>
 <link href="assets/fonts/inter.css?v=2" rel="stylesheet" />
-<link rel="preload" as="image" href="assets/hero/hero-poster.jpg" fetchpriority="high" />
+<link rel="preload" as="image" type="image/webp" href="assets/hero/hero-lab.webp?v=20261205" imagesrcset="assets/hero/hero-lab-1280.webp?v=20261205 1280w, assets/hero/hero-lab.webp?v=20261205 2304w" imagesizes="100vw" fetchpriority="high" />
 <link href="assets/islands/islands.css" rel="stylesheet" />
 <link href="assets/support-coin.css" rel="stylesheet" />
 <style>
@@ -67,9 +67,10 @@
   header>.wrap{width:100%}
   /* Fond LetterGlitch (îlot React, islands/) : voile sombre au centre pour garder le texte lisible, fondu vers la page en bas */
   /* Vidéo du hero : muette, en boucle (assets/hero/). Le voile ci-dessous garde le titre lisible. */
-  .hero-video{position:absolute;inset:0;width:100%;height:100%;z-index:0;object-fit:cover;object-position:50% 56%;background:#0B0F14}
+  /* Image du hero (assets/hero/hero-lab.*) : le castor est à droite, les textes à gauche sur la partie sombre */
+  .hero-img{position:absolute;inset:0;width:100%;height:100%;z-index:0;object-fit:cover;object-position:72% 40%;background:#0B0F14}
   .glitch-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.95}
-  .glitch-veil{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 70% 62% at 50% 50%,rgba(11,15,20,.9) 0%,rgba(11,15,20,.55) 55%,rgba(11,15,20,0) 100%),linear-gradient(to bottom,rgba(11,15,20,0) 70%,var(--bg) 100%)}
+  .glitch-veil{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(rgba(11,15,20,.4),rgba(11,15,20,.4)),radial-gradient(ellipse 70% 62% at 50% 50%,rgba(11,15,20,.9) 0%,rgba(11,15,20,.55) 55%,rgba(11,15,20,0) 100%),linear-gradient(to bottom,rgba(11,15,20,0) 70%,var(--bg) 100%)}
   .hero{position:relative;z-index:1;text-align:center;align-items:center;pointer-events:none}
   .hero a,.hero button{pointer-events:auto}
   .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:12.5px;color:var(--muted);margin-bottom:22px}
@@ -85,10 +86,13 @@
   header .hero .rot-h1{display:block;white-space:normal;font-size:clamp(28px,9vw,44px);text-align:center}
   header .hero .rot-h1 .rot-prefix{white-space:pre-line}
   header .hero .rot-h1 .text-rotate{display:inline-flex;vertical-align:baseline;white-space:nowrap;margin-left:.28em}
-  /* Grand écran : les textes du hero passent à droite, sur la partie sombre de la vidéo (le décor lumineux reste à gauche) */
+  /* Grand écran : les textes du hero à gauche, le castor à droite */
   @media(min-width:900px){
-    header .glitch-veil{background:linear-gradient(90deg,rgba(11,15,20,0) 0%,rgba(11,15,20,0) 38%,rgba(11,15,20,.72) 62%,rgba(11,15,20,.88) 100%),linear-gradient(to bottom,rgba(11,15,20,0) 70%,var(--bg) 100%)}
-    header .wrap.hero{display:flex;flex-direction:column;align-items:flex-end}
+    header .glitch-veil{background:linear-gradient(90deg,rgba(11,15,20,.9) 0%,rgba(11,15,20,.72) 34%,rgba(11,15,20,0) 58%,rgba(11,15,20,0) 100%),linear-gradient(to bottom,rgba(11,15,20,0) 70%,var(--bg) 100%)}
+    header{min-height:min(56.25vw,calc(100vh - 56px));min-height:min(56.25vw,calc(100svh - 56px))}
+    header .hero-img{object-position:50% 30%}
+    header .hero .hero-note{text-align:left}
+    header .wrap.hero{display:flex;flex-direction:column;align-items:flex-start}
     header .hero>*{width:min(600px,50%)}
     header .hero .rot-h1{font-size:clamp(32px,4vw,56px);text-align:left}
     header .hero .sub{margin:20px 0 0;max-width:none;text-align:left}
@@ -328,17 +332,19 @@
 </nav>
 
 <header>
-  <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" poster="assets/hero/hero-poster.jpg" aria-hidden="true" tabindex="-1"
-         data-webm="assets/hero/hero.webm?v=20261113" data-mp4="assets/hero/hero.mp4?v=20261113" data-mp4-sm="assets/hero/hero-720.mp4?v=20261113"></video>
+  <picture>
+    <source type="image/webp" srcset="assets/hero/hero-lab-1280.webp?v=20261205 1280w, assets/hero/hero-lab.webp?v=20261205 2304w" sizes="100vw">
+    <img class="hero-img" src="assets/hero/hero-lab.jpg?v=20261205" srcset="assets/hero/hero-lab-1280.jpg?v=20261205 1280w, assets/hero/hero-lab.jpg?v=20261205 2304w" sizes="100vw" alt="" width="2304" height="1296" fetchpriority="high" decoding="async">
+  </picture>
   <div class="glitch-veil"></div>
   <div class="wrap hero">
-    <h1 class="rot-h1" data-fr="Triez vos rushes.&lt;br&gt;&lt;span class=&quot;hl&quot;&gt;Montez plus vite.&lt;/span&gt;" data-en="Sort your footage.&lt;br&gt;&lt;span class=&quot;hl&quot;&gt;Edit faster.&lt;/span&gt;">Triez vos rushes.<br><span class="hl">Montez plus vite.</span></h1>
-    <p class="sub" data-fr="&lt;b&gt;Rushr&lt;/b&gt;, le logiciel de dérushage de Backpack Lab : structurez, prévisualisez et taguez vos prises avant d'ouvrir votre logiciel de montage. Vos rushes restent sur votre disque, rien n'est envoyé en ligne." data-en="&lt;b&gt;Rushr&lt;/b&gt;, Backpack Lab's footage culling app: structure, preview and tag your takes before you open your editor. Your footage stays on your drive, nothing is uploaded."><b>Rushr</b>, le logiciel de dérushage de Backpack Lab : structurez, prévisualisez et taguez vos prises avant d'ouvrir votre logiciel de montage. Vos rushes restent sur votre disque, rien n'est envoyé en ligne.</p>
+    <h1 class="rot-h1" data-fr="Une suite de logiciels&lt;br&gt;&lt;span class=&quot;hl&quot;&gt;pensée pour les créateurs.&lt;/span&gt;" data-en="A software suite&lt;br&gt;&lt;span class=&quot;hl&quot;&gt;built for creators.&lt;/span&gt;">Une suite de logiciels<br><span class="hl">pensée pour les créateurs.</span></h1>
+    <p class="sub" data-fr="Backpack Lab conçoit des logiciels professionnels pour la vidéo, le son et la post-production, pensés pour fonctionner ensemble. Le premier, &lt;b&gt;Rushr&lt;/b&gt;, trie vos rushes avant le montage. Les suivants sont déjà en chantier." data-en="Backpack Lab builds professional software for video, audio and post-production, designed to work together. The first, &lt;b&gt;Rushr&lt;/b&gt;, sorts your footage before the edit. The next ones are already in the works.">Backpack Lab conçoit des logiciels professionnels pour la vidéo, le son et la post-production, pensés pour fonctionner ensemble. Le premier, <b>Rushr</b>, trie vos rushes avant le montage. Les suivants sont déjà en chantier.</p>
     <div class="cta">
       <a href="rushr#beta" class="btn btn-primary" data-track="cta_beta" data-track-label="home_hero" data-fr="Rejoindre la beta gratuite" data-en="Join the free beta">Rejoindre la beta gratuite</a>
-      <a href="rushr" class="btn btn-ghost" data-fr="Découvrir Rushr" data-en="Discover Rushr">Découvrir Rushr</a>
+      <a href="software" class="btn btn-ghost" data-fr="Voir nos logiciels" data-en="See our software">Voir nos logiciels</a>
     </div>
-    <p class="hero-note" data-fr="Windows et macOS · Gratuit pendant la bêta" data-en="Windows &amp; macOS · Free during the beta">Windows et macOS · Gratuit pendant la bêta</p>
+    <p class="hero-note" data-fr="Rushr · Windows et macOS · Gratuit pendant la bêta" data-en="Rushr · Windows &amp; macOS · Free during the beta">Rushr · Windows et macOS · Gratuit pendant la bêta</p>
   </div>
 </header>
 

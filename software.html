@@ -63,16 +63,25 @@
 
   /* HERO */
   header{padding:80px 0 24px;position:relative;text-align:center}
-  /* Hero vidéo : la salle des serveurs en boucle, au format 2000 x 714, texte par-dessus */
-  header.hero-video{display:flex;align-items:center;justify-content:center;height:clamp(380px,35.7vw,78vh);padding:40px 0;overflow:hidden}
-  .hero-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
-  .hero-shade{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 55% 60% at 50% 50%,rgba(11,15,20,.72),rgba(11,15,20,.25) 70%,transparent),linear-gradient(to bottom,rgba(11,15,20,.35) 0%,transparent 25%,transparent 65%,var(--bg) 100%)}
+  /* Hero image (assets/hero/software-hero-lab.*) : le castor et ses logiciels à droite, le texte à gauche */
+  header.hero-video{display:flex;align-items:center;justify-content:center;min-height:clamp(380px,60vh,620px);padding:40px 0;overflow:hidden}
+  .hero-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;z-index:0;pointer-events:none;background:#0B0F14}
+  .hero-shade{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(rgba(11,15,20,.45),rgba(11,15,20,.45)),radial-gradient(ellipse 55% 60% at 50% 50%,rgba(11,15,20,.72),rgba(11,15,20,.25) 70%,transparent),linear-gradient(to bottom,rgba(11,15,20,.35) 0%,transparent 25%,transparent 65%,var(--bg) 100%)}
   header.hero-video .sub{color:#d6d6d6}
   header.hero-video .hero-in{width:100%}
   header.hero-video h1{background:none;color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.45)}
   .hero-glow{position:absolute;top:-120px;left:0;right:0;margin:0 auto;width:760px;max-width:100%;height:420px;background:radial-gradient(closest-side,rgba(0,255,157,.16),transparent);filter:blur(20px);z-index:0;pointer-events:none;opacity:.45}
   @keyframes glowBreathing{0%,100%{opacity:.8;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
   .hero-in{position:relative;z-index:1}
+  /* Grand écran : bloc à la hauteur de l'image (16:9) sans dépasser l'écran, texte à gauche sur la partie sombre */
+  @media(min-width:900px){
+    header.hero-video{min-height:min(56.25vw,calc(100vh - 56px));min-height:min(56.25vw,calc(100svh - 56px))}
+    header.hero-video .hero-media{object-position:50% 50%}
+    header.hero-video .hero-shade{background:linear-gradient(90deg,rgba(11,15,20,.6) 0%,rgba(11,15,20,.3) 34%,rgba(11,15,20,0) 55%),linear-gradient(to bottom,transparent 75%,var(--bg) 100%)}
+    header.hero-video .hero-in{text-align:left}
+    header.hero-video .hero-in>*{max-width:min(560px,42%)}
+    header.hero-video .sub{margin-left:0}
+  }
   h1{font-size:clamp(34px,6vw,56px);line-height:1.05;font-weight:800;letter-spacing:-1.2px;background:linear-gradient(135deg,#fff 0%,var(--accent2) 50%,var(--accent) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
   .sub{color:var(--muted);font-size:clamp(15px,2.2vw,19px);max-width:640px;margin:20px auto 0}
 
@@ -268,10 +277,10 @@
 </nav>
 
 <header class="hero-video">
-  <video class="hero-media" autoplay muted loop playsinline preload="auto" poster="assets/software-hero-poster.webp" aria-hidden="true">
-    <source src="assets/software-hero.webm" type="video/webm" />
-    <source src="assets/software-hero.mp4" type="video/mp4" />
-  </video>
+  <picture>
+    <source type="image/webp" srcset="assets/hero/software-hero-lab-1280.webp?v=20261205b 1280w, assets/hero/software-hero-lab.webp?v=20261205b 2304w" sizes="100vw">
+    <img class="hero-media" src="assets/hero/software-hero-lab.jpg?v=20261205b" srcset="assets/hero/software-hero-lab-1280.jpg?v=20261205b 1280w, assets/hero/software-hero-lab.jpg?v=20261205b 2304w" sizes="100vw" alt="" width="2304" height="1296" fetchpriority="high" decoding="async">
+  </picture>
   <div class="hero-shade"></div>
   <div class="wrap hero-in">
     <h1 data-fr="Nos logiciels" data-en="Our software">Nos logiciels</h1>
