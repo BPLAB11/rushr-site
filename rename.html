@@ -631,7 +631,11 @@
       }
       document.getElementById('demoEdit').textContent=document.getElementById('demoFiles').hidden?L('mine'):L('sample');
     }
-    function render(){ renderOpts(); renderRows(); }
+    function render(){
+      // Le modèle d'exemple suit la langue tant que le visiteur ne l'a pas modifié
+      if(!st.template.touched) st.template.tpl=lang()==='en'?'Holidays {date} {n}':'Vacances {date} {n}';
+      renderOpts(); renderRows();
+    }
 
     var box=document.getElementById('demo');
     box.classList.add('idle');
@@ -647,6 +651,7 @@
     function onInput(e){
       var k=e.target.getAttribute('data-k'); if(!k) return;
       st[st.mode][k]=e.target.type==='checkbox'?e.target.checked:e.target.value;
+      if(k==='tpl') st.template.touched=true;
       st.done=null; renderRows();
     }
     opts.addEventListener('input',onInput); opts.addEventListener('change',onInput);
@@ -656,7 +661,7 @@
       var a=inp.selectionStart==null?inp.value.length:inp.selectionStart, z=inp.selectionEnd==null?a:inp.selectionEnd;
       var sp=(a>0&&inp.value[a-1]!==' ')?' ':'';
       inp.value=inp.value.slice(0,a)+sp+tok+inp.value.slice(z);
-      st.template.tpl=inp.value; st.done=null; renderRows(); inp.focus();
+      st.template.tpl=inp.value; st.template.touched=true; st.done=null; renderRows(); inp.focus();
     });
     document.getElementById('demoGo').addEventListener('click',function(){
       if(st.done){ st.done=null; }
