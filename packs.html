@@ -71,6 +71,24 @@
   section{padding:40px 0 64px}
 
   /* PACK GRID */
+  /* Pack en vedette (boîte 3D) */
+  .feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;margin:0 0 34px;padding:26px;border:1px solid rgba(169,43,255,.35);border-radius:22px;background:radial-gradient(120% 90% at 0% 50%,rgba(169,43,255,.16),transparent 60%),rgba(255,255,255,.02)}
+  .feat-3d{position:relative;aspect-ratio:4/5;max-height:520px;width:100%}
+  .feat-3d::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(169,43,255,.35),transparent);filter:blur(10px);pointer-events:none}
+  .feat-3d model-viewer{position:relative;width:100%;height:100%;background:transparent;--progress-bar-color:#a92bff;--poster-color:transparent}
+  .feat-3d .feat-hint{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font-size:12px;color:var(--muted,#9aa);white-space:nowrap;pointer-events:none}
+  .feat-tag{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#c98bff;margin-bottom:10px}
+  .feat-tag .price{position:static}
+  .feat h2{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 6px;letter-spacing:-.5px}
+  .feat h2 span{color:#a92bff}
+  .feat .feat-sub{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#c98bff;margin:0 0 14px}
+  .feat p.feat-desc{color:var(--muted,#b8bcc6);margin:0 0 16px;line-height:1.55}
+  .feat-list{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:6px}
+  .feat-list li{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.04);font-size:14px}
+  .feat-list li b{font-weight:700}
+  .feat-list li span{color:var(--muted,#9aa);font-size:13px;text-align:right}
+  .feat .pack-facts{margin:0 0 18px}
+  @media (max-width:820px){.feat{grid-template-columns:1fr;padding:18px}.feat-3d{max-height:420px;max-width:360px;margin:0 auto}}
   .packs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   .pack{position:relative;perspective:1400px;outline:none;cursor:pointer;transition:transform .3s ease}
   .pack:hover{transform:translateY(-6px)}
@@ -256,6 +274,36 @@
       <h3 data-fr="Section en construction" data-en="Section under construction">Section en construction</h3>
       <p data-fr="Les packs et presets Backpack Lab seront disponibles très prochainement." data-en="Backpack Lab packs and presets will be available very soon.">Les packs et presets Backpack Lab seront disponibles très prochainement.</p>
     </div>
+
+    <!-- Pack en vedette : SB SHUTTER (boîte 3D) -->
+    <article class="feat" id="sb-shutter" aria-labelledby="sb-shutter-title">
+      <div class="feat-3d">
+        <model-viewer src="assets/packs/sb-shutter.glb"
+          alt="Boîte 3D du pack de bruitages SB SHUTTER V1"
+          loading="lazy" camera-controls disable-zoom disable-pan touch-action="pan-y"
+          auto-rotate auto-rotate-delay="2000" rotation-per-second="20deg"
+          camera-orbit="-30deg 80deg 105%" environment-image="neutral" exposure="1"
+          shadow-intensity="1" shadow-softness="1" interaction-prompt="none"></model-viewer>
+        <span class="feat-hint" data-fr="Faites tourner la boîte" data-en="Drag to spin the box">Faites tourner la boîte</span>
+      </div>
+      <div>
+        <div class="feat-tag"><span data-fr="Soundbox · Bruitages" data-en="Soundbox · Sound effects">Soundbox · Bruitages</span><span class="price soon" data-fr="Bientôt" data-en="Coming soon">Bientôt</span></div>
+        <h2 id="sb-shutter-title"><span>SB</span> SHUTTER <small style="font-size:.45em;opacity:.6">V1</small></h2>
+        <p class="feat-sub" data-fr="Bruitages d'obturateur photo" data-en="Camera shutter sound effects">Bruitages d'obturateur photo</p>
+        <p class="feat-desc" data-fr="19 déclenchements d'appareil photo pour vos montages, transitions et moments photo. Chaque son existe en version sèche, avec réverbération et avec délai." data-en="19 camera shutter sounds for edits, transitions and photo moments. Dry, reverb and delay versions.">19 déclenchements d'appareil photo pour vos montages, transitions et moments photo. Chaque son existe en version sèche, avec réverbération et avec délai.</p>
+        <ul class="feat-list">
+          <li><b>Shot</b><span data-fr="7 sons · Dry, Verb, VerbDelay, G / D" data-en="7 sounds · Dry, Verb, VerbDelay, L / R">7 sons · Dry, Verb, VerbDelay, G / D</span></li>
+          <li><b>Rabel</b><span data-fr="7 sons · Dry, Verb, VerbDelay, G / D" data-en="7 sounds · Dry, Verb, VerbDelay, L / R">7 sons · Dry, Verb, VerbDelay, G / D</span></li>
+          <li><b>Click</b><span data-fr="5 sons · Dry, Verb, VerbDelay, Delay G / D" data-en="5 sounds · Dry, Verb, VerbDelay, Delay L / R">5 sons · Dry, Verb, VerbDelay, Delay G / D</span></li>
+        </ul>
+        <dl class="pack-facts"><dt data-fr="Format" data-en="Format">Format</dt><dd>WAV · 48 kHz · 24-bit · Stereo</dd><dt data-fr="Licence" data-en="License">Licence</dt><dd data-fr="Libre de droits" data-en="Royalty free">Libre de droits</dd><dt data-fr="Compatibilité" data-en="Compatibility">Compatibilité</dt><dd data-fr="Premiere Pro, After Effects, DaVinci Resolve, Final Cut et tout logiciel audio" data-en="Premiere Pro, After Effects, DaVinci Resolve, Final Cut and any DAW">Premiere Pro, After Effects, DaVinci Resolve, Final Cut et tout logiciel audio</dd><dt data-fr="Tarif" data-en="Price">Tarif</dt><dd data-fr="Annoncé à la sortie" data-en="Announced at launch">Annoncé à la sortie</dd></dl>
+        <span class="btn btn-ghost" style="opacity:.6;pointer-events:none" data-fr="Bientôt disponible" data-en="Coming soon">Bientôt disponible</span>
+      </div>
+    </article>
+    <script>
+    (function(){var el=document.getElementById('sb-shutter');if(!el)return;var done=false;function load(){if(done)return;done=true;var s=document.createElement('script');s.type='module';s.src='assets/vendor/model-viewer-4.0.0.min.js';document.head.appendChild(s);}
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){load();io.disconnect();}},{rootMargin:'300px'});io.observe(el);}else load();})();
+    </script>
 
     <div class="asb" id="asb">
       <div class="asb-field">
