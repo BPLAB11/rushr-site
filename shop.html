@@ -345,7 +345,7 @@
 
 <section id="hoodies" class="os" hidden>
   <div class="wrap">
-    <a class="back" href="#home" data-fr="&larr; Retour à la boutique" data-en="&larr; Back to the shop">&larr; Retour à la boutique</a>
+    <a class="back" href="#home" data-fr="Retour à la boutique" data-en="Back to the shop">Retour à la boutique</a>
     <div class="os-banner">
       <picture>
         <source media="(max-width:700px)" srcset="assets/hoodies/banner-sm.webp?v=20261105" />
@@ -364,7 +364,7 @@
 
 <section id="mugs" class="os os-green" hidden>
   <div class="wrap">
-    <a class="back" href="#home" data-fr="&larr; Retour à la boutique" data-en="&larr; Back to the shop">&larr; Retour à la boutique</a>
+    <a class="back" href="#home" data-fr="Retour à la boutique" data-en="Back to the shop">Retour à la boutique</a>
     <div class="mug-banner">
       <picture>
         <source media="(max-width:700px)" srcset="assets/mugs/banner-sm.webp?v=20261105" />
@@ -715,7 +715,7 @@
     var v = state.view, btn = document.getElementById('checkoutBtn'), back = document.getElementById('dBack');
     document.getElementById('dTitle').textContent = v === 'cart' ? L('Votre panier', 'Your cart') : v === 'address' ? L('Livraison', 'Delivery') : L('Récapitulatif', 'Order summary');
     back.hidden = v === 'cart';
-    back.textContent = '← ' + (v === 'address' ? L('Retour au panier', 'Back to cart') : L('Modifier l\'adresse', 'Edit address'));
+    back.textContent = (v === 'address' ? L('Retour au panier', 'Back to cart') : L('Modifier l\'adresse', 'Edit address'));
     btn.textContent = v === 'cart' ? L('Passer la commande', 'Checkout')
       : v === 'address' ? L('Calculer la livraison', 'Calculate shipping')
       : L('Payer ', 'Pay ') + money(state.quote.total_cents / 100);
