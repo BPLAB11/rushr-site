@@ -171,10 +171,10 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .auth-foot{font-size:12.5px;color:#71717a;text-align:center}
 .auth-foot a{text-decoration:underline;text-underline-offset:3px}
 .auth-side{position:relative;overflow:hidden;border-left:1px solid var(--border);background:#0a0c0b;display:flex;flex-direction:column;justify-content:flex-end;padding:44px}
-.auth-art{flex:1 1 auto;min-height:0;margin:-44px -44px 28px;background:url(auth-side-guichet.webp) center bottom/contain no-repeat;-webkit-mask-image:linear-gradient(to bottom,#000 94%,transparent);mask-image:linear-gradient(to bottom,#000 94%,transparent)}
+.auth-art{flex:1 1 auto;min-height:0;margin:-44px -44px 26px;background:url(auth-side-guichet.webp) center bottom/cover no-repeat;-webkit-mask-image:linear-gradient(to bottom,#000 94%,transparent);mask-image:linear-gradient(to bottom,#000 94%,transparent)}
 .auth-side::before{content:none;position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 40% 30%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 40% 30%,#000 10%,transparent 70%)}
 .auth-side>*{position:relative}
-.auth-points{display:flex;flex-direction:column;gap:18px;margin-bottom:34px}
+.auth-points{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin-bottom:28px}
 .auth-point{display:flex;gap:14px;align-items:flex-start}
 .auth-point .ico{width:36px;height:36px;border-radius:10px;border:1px solid rgba(0,255,157,.3);background:rgba(0,255,157,.08);display:flex;align-items:center;justify-content:center;color:var(--primary);flex:none}
 .auth-point b{display:block;font-size:14px}
