@@ -53,7 +53,7 @@
   .btn-ghost:hover{border-color:var(--accent);color:var(--accent2)}
   .menu-btn{display:none;background:none;border:0;cursor:pointer;padding:6px}
   .menu-btn span{display:block;width:22px;height:2px;background:var(--text);margin:5px 0}
-  .mobile-menu{display:none;flex-direction:column;border-top:1px solid var(--line);background:var(--bg)}
+  .mobile-menu{display:none;position:absolute;top:100%;left:0;right:0;max-height:calc(100vh - 64px);max-height:calc(100svh - 64px);overflow-y:auto;box-shadow:0 18px 40px rgba(0,0,0,.55);flex-direction:column;border-top:1px solid var(--line);background:var(--bg)}
   .mobile-menu.open{display:flex}
   .mobile-menu a{padding:14px 24px;color:var(--muted);border-bottom:1px solid var(--line)}
   @media(max-width:860px){.nav-links{display:none}.menu-btn{display:block}}
