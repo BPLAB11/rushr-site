@@ -3,27 +3,27 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Support — RUSHR</title>
+<title>Support — BACKPACK LAB</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/bp-favicon-32.png?v=2" />
 <link rel="icon" type="image/x-icon" href="assets/bp-favicon.ico?v=2" />
 <link rel="apple-touch-icon" href="assets/bp-apple-touch-icon.png?v=2" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="BACKPACK LAB" />
-<meta property="og:title" content="Support — RUSHR" />
-<meta property="og:description" content="Support Rushr : centre d&#x27;aide, premiers pas, FAQ, licence, mises à jour et contact." />
+<meta property="og:title" content="Support — BACKPACK LAB" />
+<meta property="og:description" content="Support BACKPACK LAB : choisissez votre logiciel (Rushr, RENAME, SoundBox, SONIQ) pour l&#x27;aide, la licence et les mises à jour, ou contactez-nous." />
 <meta property="og:url" content="https://thebackpacklab.com/support" />
-<meta property="og:image" content="https://thebackpacklab.com/assets/og-rushr.png" />
+<meta property="og:image" content="https://thebackpacklab.com/assets/og-backpacklab.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://thebackpacklab.com/assets/og-rushr.png" />
-<meta name="description" data-fr="Support Rushr : centre d'aide, premiers pas, FAQ, licence, mises à jour et contact." data-en="Rushr support: help center, getting started, FAQ, licensing, updates and contact." content="Support Rushr : centre d'aide, premiers pas, FAQ, licence, mises à jour et contact." />
+<meta name="twitter:image" content="https://thebackpacklab.com/assets/og-backpacklab.png" />
+<meta name="description" data-fr="Support BACKPACK LAB : choisissez votre logiciel (Rushr, RENAME, SoundBox, SONIQ) pour l&#x27;aide, la licence et les mises à jour, ou contactez-nous." data-en="BACKPACK LAB support: pick your software (Rushr, RENAME, SoundBox, SONIQ) for help, licensing and updates, or contact us." content="Support BACKPACK LAB : choisissez votre logiciel (Rushr, RENAME, SoundBox, SONIQ) pour l&#x27;aide, la licence et les mises à jour, ou contactez-nous." />
 <link href="assets/fonts/inter.css?v=2" rel="stylesheet" />
 <style>
   :root{
     --bg:#0B0F14; --surface:#141A24; --surface2:#1A2230; --line:rgba(255,255,255,.07);
-    --line2:rgba(255,255,255,.12); --accent:#FF6A00; --accent2:#FF8A3D;
-    --text:#F5F7FA; --muted:#89939F; --muted2:#5F6873;
+    --line2:rgba(255,255,255,.12); --accent:#00FF9D; --accent2:#00C2A8;
+    --text:#F5F7FA; --muted:#89939F; --muted2:#5F6873; --on-accent:#04150C;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;overflow-x:hidden;scroll-padding-top:80px}
@@ -35,60 +35,182 @@
   img{max-width:100%}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+  .accent{color:var(--accent)}
 
   /* NAV */
   nav{position:sticky;top:0;z-index:50;background:rgba(11,15,20,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
   .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.5px;font-size:15px}
-  .brand-logo{height:44px;width:auto;display:block}
-  .foot-logo{height:22px;width:auto;display:block}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.5px;font-size:20px}
+  .brand .mark{width:42px;height:42px;display:block}
+  @media(max-width:600px){.brand{font-size:17px;gap:10px}.brand .mark{width:36px;height:36px}}
+  @media(max-width:380px){.brand{font-size:15px;gap:8px}.brand .mark{width:32px;height:32px}}
+  @media(max-width:340px){.brand{font-size:14px;gap:6px}.brand .mark{width:30px;height:30px}}
   .nav-right{display:flex;align-items:center;gap:18px}
   .nav-links{display:flex;gap:22px;font-size:14px;color:var(--muted)}
-  .nav-links a:hover,.nav-links a.on{color:var(--text)}
+  .nav-links a:hover{color:var(--text)}
+  .nav-links a.on{color:var(--text)}
   .lang{display:flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
   .lang button{background:transparent;border:0;color:var(--muted);font-size:12px;font-weight:600;padding:5px 9px;cursor:pointer;font-family:inherit}
-  .lang button.on{background:var(--accent);color:#150A03}
+  .lang button.on{background:var(--accent);color:var(--on-accent)}
   .btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;font-weight:600;font-size:14px;padding:10px 18px;cursor:pointer;border:1px solid transparent;font-family:inherit;transition:.15s}
-  .btn-primary{background:var(--accent);color:#150A03;position:relative;overflow:hidden}
+  .btn-primary{background:var(--accent);color:var(--on-accent);position:relative;overflow:hidden}
   .btn-primary::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transition:left .5s ease}
   .btn-primary:hover::before{left:100%}
   .btn-primary:hover{background:var(--accent2)}
+  .btn-ghost{background:transparent;border-color:var(--line2);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent2)}
   .nav-right .btn{padding:5px 16px;font-size:13px}
 
-  /* PAGE HEADER */
-  header{padding:64px 0 8px;position:relative}
-  .hero-glow{position:absolute;top:-140px;left:0;right:0;margin:0 auto;width:760px;max-width:100%;height:380px;background:radial-gradient(closest-side,rgba(255,106,0,.14),transparent);filter:blur(20px);z-index:0;pointer-events:none}
-  .page-head{position:relative;z-index:1}
-  h1{font-size:clamp(32px,5vw,46px);line-height:1.1;font-weight:800;letter-spacing:-1px;background:linear-gradient(135deg,#fff 0%,var(--accent2) 60%,var(--accent) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;width:fit-content}
-  .page-sub{color:var(--muted);font-size:16px;max-width:620px;margin-top:10px}
+  /* HERO */
+  header{padding:80px 0 24px;position:relative;text-align:center}
+  /* Hero image (assets/hero/software-hero-lab.*) : le castor et ses logiciels à droite, le texte à gauche */
+  header.hero-video{display:flex;align-items:center;justify-content:center;min-height:clamp(380px,60vh,620px);padding:40px 0;overflow:hidden}
+  .hero-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;z-index:0;pointer-events:none;background:#0B0F14}
+  .hero-shade{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(rgba(11,15,20,.45),rgba(11,15,20,.45)),radial-gradient(ellipse 55% 60% at 50% 50%,rgba(11,15,20,.72),rgba(11,15,20,.25) 70%,transparent),linear-gradient(to bottom,rgba(11,15,20,.35) 0%,transparent 25%,transparent 65%,var(--bg) 100%)}
+  header.hero-video .sub{color:#d6d6d6}
+  header.hero-video .hero-in{width:100%}
+  header.hero-video h1{background:none;color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+  .hero-glow{position:absolute;top:-120px;left:0;right:0;margin:0 auto;width:760px;max-width:100%;height:420px;background:radial-gradient(closest-side,rgba(0,255,157,.16),transparent);filter:blur(20px);z-index:0;pointer-events:none;opacity:.45}
+  @keyframes glowBreathing{0%,100%{opacity:.8;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+  .hero-in{position:relative;z-index:1}
+  /* Grand écran : bloc à la hauteur de l'image (16:9) sans dépasser l'écran, texte à gauche sur la partie sombre */
+  @media(min-width:900px){
+    header.hero-video{min-height:min(56.25vw,calc(100vh - 56px));min-height:min(56.25vw,calc(100svh - 56px))}
+    header.hero-video .hero-media{object-position:50% 50%}
+    header.hero-video .hero-shade{background:linear-gradient(90deg,rgba(11,15,20,.6) 0%,rgba(11,15,20,.3) 34%,rgba(11,15,20,0) 55%),linear-gradient(to bottom,transparent 75%,var(--bg) 100%)}
+    header.hero-video .hero-in{text-align:left}
+    header.hero-video .hero-in>*{max-width:min(560px,42%)}
+    header.hero-video .sub{margin-left:0}
+  }
+  h1{font-size:clamp(34px,6vw,56px);line-height:1.05;font-weight:800;letter-spacing:-1.2px;background:linear-gradient(135deg,#fff 0%,var(--accent2) 50%,var(--accent) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .sub{color:var(--muted);font-size:clamp(15px,2.2vw,19px);max-width:640px;margin:20px auto 0}
 
-  /* SUPPORT GRID */
-  .support{padding:36px 0 72px}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px 24px;display:flex;flex-direction:column;gap:12px;transition:border-color .3s ease}
-  .card:hover{border-color:rgba(255,106,0,.3)}
-  .card h2{font-size:20px;font-weight:700;letter-spacing:-.2px}
-  .card p,.card li{color:var(--muted);font-size:14.5px;line-height:1.6}
-  .card p a{color:var(--accent2);text-decoration:underline;text-underline-offset:2px}
-  .card p a:hover{color:var(--accent)}
-  .card strong{color:var(--text);font-weight:600}
-  .card a.inline{color:var(--text);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
-  .card a.inline:hover{color:var(--accent2);text-decoration-color:var(--accent2)}
-  .card ol{padding-left:20px;display:flex;flex-direction:column;gap:4px}
-  .card code{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px;color:var(--text);background:var(--surface2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;white-space:nowrap}
-  .card-actions{display:flex;flex-direction:column;gap:8px;margin-top:auto;padding-top:4px}
-  .card-btn{display:block;text-align:center;border-radius:8px;padding:9px 12px;font-size:14px;font-weight:500;transition:background .15s ease,color .15s ease}
-  .card-btn.primary{background:rgba(255,106,0,.14);color:var(--accent2)}
-  .card-btn.primary:hover{background:rgba(255,106,0,.24)}
-  .card-btn.secondary{background:var(--surface2);color:var(--muted)}
-  .card-btn.secondary:hover{color:var(--text)}
-  button.card-btn{width:100%;border:0;font-family:inherit;cursor:pointer}
-  .card-btn.copied,.card-btn.copied:hover{color:var(--accent2)}
-  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  section{padding:48px 0 72px}
+
+  /* FEATURED SOFTWARE (Rushr) */
+  .featured{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;background:linear-gradient(135deg,#16100A,#111721);border:1px solid rgba(0,255,157,.25);border-radius:20px;padding:42px;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;transform-style:preserve-3d;perspective:1000px}
+  .featured:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,255,157,.12);border-color:rgba(0,255,157,.4)}
+  .featured.tilt-3d{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(20px);overflow:visible}
+  .featured.tilt-3d:hover{box-shadow:0 30px 60px rgba(0,255,157,.2)}
+  .featured .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--accent2);background:rgba(0,255,157,.14);border:1px solid rgba(0,255,157,.4);border-radius:6px;padding:4px 10px;margin-bottom:16px;transform:translateZ(10px)}
+  .featured h2{font-size:30px;font-weight:800;letter-spacing:-.5px}
+  .featured p{color:var(--muted);margin-top:12px;font-size:15px}
+  .featured ul{list-style:none;margin:18px 0 24px;display:flex;flex-direction:column;gap:10px}
+  .featured li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#D6D6D8}
+  .featured li .c{color:var(--accent2);font-weight:800}
+  .featured .os{display:inline-flex;gap:8px;margin-left:6px}
+  .featured .os span{font-size:11px;color:var(--muted);border:1px solid var(--line2);border-radius:6px;padding:2px 8px}
+
+  /* Rushr keeps its own orange identity on this green page */
+  .featured.rushr{--bc:39%;border-color:rgba(255,106,0,.3)}
+  .featured.rushr:hover,.featured.rushr.tilt-3d:hover{border-color:rgba(255,106,0,.55);box-shadow:0 30px 60px rgba(255,106,0,.22)}
+  .featured.rushr .tag{color:#FF8A3D;background:rgba(255,106,0,.14);border-color:rgba(255,106,0,.4)}
+  .featured.rushr li .c{color:#FF8A3D}
+  .featured.rushr .btn-primary{background:#FF6A00;color:#150A03}
+  .featured.rushr .btn-primary:hover{background:#FF8A3D}
+  /* Rushr card: the banner is the background, text and buttons sit on the empty left half, aligned
+     on the logo drawn in the image (logo left edge = 7.3% of width, bottom = 29% of height).
+     Sizes use container units so everything scales with the banner. */
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .featured.rb,.featured.rb.tilt-3d{display:block;position:relative;padding:0;overflow:hidden;container-type:inline-size;aspect-ratio:1920/819;background:#0b0805}
+  .featured.rb .rb-bg,.featured.rb .rb-bg img{display:block;width:100%;height:100%}
+  .featured.rb .rb-bg{position:absolute;inset:0}
+  .featured.rb .rb-bg img{object-fit:cover}
+  .featured.rb .rb-hit{position:absolute;inset:0;z-index:1}
+  .featured.rb .tag{position:absolute;z-index:2;left:var(--bl,7.3%);top:var(--bt,7.5%);margin:0;font-size:max(10px,.95cqw);padding:.35cqw .9cqw;border-radius:.5cqw}
+  .featured.rb .rb-copy{position:absolute;z-index:2;left:var(--bl,7.3%);top:var(--bc,31%);width:var(--bw,35%)}
+  .featured.rb p{margin:0;font-size:max(12px,1.2cqw);line-height:1.5}
+  .featured.rb ul{margin:1.1cqw 0 1.4cqw;gap:.6cqw}
+  .featured.rb li{font-size:max(12px,1.2cqw);gap:.8cqw;line-height:1.35}
+  .featured.rb .rb-cta{display:flex;gap:.9cqw;flex-wrap:wrap;align-items:center}
+  .featured.rb .rb-cta .btn{font-size:max(12px,1.2cqw);padding:.75cqw 1.5cqw;border-radius:.9cqw}
+  @media(max-width:1000px){
+    .featured.rb,.featured.rb.tilt-3d{aspect-ratio:auto;padding:0 0 24px}
+    .featured.rb .rb-bg{position:relative;aspect-ratio:1920/819;height:auto}
+    .featured.rb .rb-hit{bottom:auto;aspect-ratio:1920/819}
+    .featured.rb .tag{position:relative;left:auto;top:auto;display:table;margin:20px 22px 0;font-size:11px;padding:4px 10px;border-radius:6px}
+    .featured.rb .rb-copy{position:relative;left:auto;top:auto;width:auto;padding:14px 22px 0}
+    .featured.rb p{font-size:15px}
+    .featured.rb ul{margin:16px 0 22px;gap:10px}
+    .featured.rb li{font-size:14px;gap:10px}
+    .featured.rb .rb-cta{gap:10px}
+    .featured.rb .rb-cta .btn{font-size:14px;padding:10px 18px;border-radius:10px}
+  }
+  /* SoundBox: same card, violet identity, text column squeezed between the logo and the wave */
+  .featured.sbx{--bl:7.3%;--bt:5%;--bc:37%;--bw:31%;border-color:rgba(176,43,255,.35)}
+  .featured.sbx:hover{border-color:rgba(176,43,255,.55);box-shadow:0 30px 60px rgba(176,43,255,.22)}
+  .featured.sbx .tag{text-transform:uppercase;letter-spacing:1px;color:#CC8CFF;background:rgba(176,43,255,.16);border-color:rgba(176,43,255,.5)}
+  .featured.sbx p{font-size:max(12px,1.3cqw);line-height:1.55;color:#C9C3D3}
+  @media(max-width:1000px){.featured.sbx p{font-size:15px}}
+  /* SONIQ: blue identity; text column under the logo, left of the lamp and the plant */
+  .featured.sqx{--bl:6.5%;--bt:5%;--bc:39%;--bw:27%;border-color:rgba(47,140,255,.4)}
+  .featured.sqx:hover,.featured.sqx.tilt-3d:hover{border-color:rgba(47,140,255,.6);box-shadow:0 30px 60px rgba(47,140,255,.24)}
+  .featured.sqx .tag{text-transform:uppercase;letter-spacing:1px;color:#7DBAFF;background:rgba(47,140,255,.16);border-color:rgba(47,140,255,.5)}
+  .featured.sqx li .c{color:#4DA3FF}
+  .featured.sqx p{color:#C3CBD8}
+  .featured.sqx ul{margin-bottom:0}
+  .featured.sbx .rb-cta .btn-primary{background:#B02BFF;color:#fff}
+  .featured.sqx .rb-cta .btn-primary{background:#2F8CFF;color:#fff}
+  .featured.sqx ul + .rb-cta{margin-top:1.2cqw}
+  .soft.wide{margin-top:18px}
+  /* RENAME: same banner card, red identity; text column under the logo, left of the app window */
+  .featured.rnm{--bl:6.8%;--bt:5%;--bc:39%;--bw:33%;margin-top:18px;border-color:rgba(209,2,2,.35)}
+  .featured.rnm:hover,.featured.rnm.tilt-3d:hover{border-color:rgba(209,2,2,.6);box-shadow:0 30px 60px rgba(209,2,2,.22)}
+  .featured.rnm .tag{text-transform:uppercase;letter-spacing:1px;color:#FF5A5A;background:rgba(209,2,2,.16);border-color:rgba(209,2,2,.5)}
+  .featured.rnm li .c{color:#FF4D4D}
+  .featured.rnm p{color:#D3C6C6}
+  .featured.rnm .rb-cta .btn-primary{background:#D10202;color:#fff}
+  .featured.rnm .rb-cta .btn-primary:hover{background:#E82020}
+  .featured.rushr .m-logo .d{background:#FF6A00}
+  .featured.rushr .m-nav.on{background:#FF6A00;color:#150A03}
+  .featured.rushr .m-card.sel{border-color:#FF6A00}
+
+  /* App mock (reused from Rushr) */
+  .mock{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0E131A;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .mock-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#111721;border-bottom:1px solid var(--line)}
+  .mock-bar i{width:11px;height:11px;border-radius:50%;background:#2a2a2e;display:block}
+  .mock-body{display:flex;min-height:280px}
+  .m-side{width:130px;background:#0B0B0D;border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:6px}
+  .m-logo{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:12px;font-weight:700}
+  .m-logo .d{width:9px;height:9px;border-radius:2px;background:var(--accent)}
+  .m-nav{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted);padding:8px 9px;border-radius:8px}
+  .m-nav.on{background:var(--accent);color:var(--on-accent);font-weight:600}
+  .m-main{flex:1;padding:18px}
+  .m-h{font-size:15px;font-weight:700}
+  .m-hs{font-size:11px;color:var(--muted);margin-top:2px;margin-bottom:14px}
+  .m-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+  .m-card{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:6px}
+  .m-card.sel{border-color:var(--accent)}
+  .m-thumb{height:42px;border-radius:6px;background:linear-gradient(135deg,#23232a,#15151a)}
+  .m-tag{display:inline-block;margin-top:6px;font-size:8px;font-weight:700;color:#06351F;background:#43B581;border-radius:4px;padding:2px 6px}
+  .m-tag.b{background:#6FB4FF;color:#06294E}
+
+  /* OTHER SOFTWARE */
+  .soon-head{margin-top:64px}
+  /* Catalogue : les cartes sont rangées par le script (statut et ordre de l'admin) */
+  #catMain>.featured+.featured,#catSoon>.featured+.featured{margin-top:18px}
+  #catSoon{margin-top:40px}
+  .featured.rnm{margin-top:0}
+  .featured.rushr .tag{text-transform:uppercase}
+  .eyebrow{color:var(--accent);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;text-align:center}
+  .h2c{font-size:clamp(24px,4vw,34px);font-weight:800;letter-spacing:-.5px;text-align:center;margin-top:10px}
+  .lead{color:var(--muted);text-align:center;max-width:600px;margin:14px auto 0;font-size:16px}
+  .soft-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:40px}
+  .soft{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;transform-style:preserve-3d;perspective:1000px}
+  .soft:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,255,157,.12);border-color:rgba(0,255,157,.35)}
+  .soft.tilt-3d{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(20px);overflow:visible}
+  .soft.tilt-3d:hover{box-shadow:0 30px 60px rgba(0,255,157,.2)}
+  .soft .tag{align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;border-radius:6px;padding:4px 9px;margin-bottom:16px;color:var(--muted);background:var(--surface2);border:1px solid var(--line2);transform:translateZ(10px)}
+  .soft h3{font-size:19px;font-weight:800;margin-bottom:7px}
+  .soft p{color:var(--muted);font-size:14px}
+  .soft .shot{border-radius:10px;overflow:hidden;border:1px solid var(--line2);aspect-ratio:16/10;margin-bottom:16px}
+  .soft .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 
   /* FOOTER */
   footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:13px}
   .foot-in{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .foot-brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.5px}
+  .foot-brand .mark{width:18px;height:18px;display:block}
 
   /* MOBILE MENU */
   .menu-btn{display:none;flex-direction:column;justify-content:center;gap:5px;width:30px;height:30px;background:transparent;border:0;cursor:pointer;padding:0;flex-shrink:0}
@@ -102,21 +224,22 @@
   .mobile-menu .btn{margin:14px 24px 18px}
 
   @media(max-width:860px){
-    .grid{grid-template-columns:1fr 1fr}
+    .featured{grid-template-columns:1fr;padding:32px}
     .nav-links{display:none}
     .menu-btn{display:flex}
     .mobile-menu.show{display:flex}
-    header{padding:48px 0 4px}
+    header{padding:60px 0 16px}
   }
   @media(max-width:600px){
     .wrap{padding:0 18px}
-    .grid{grid-template-columns:1fr}
+    .soft-grid{grid-template-columns:1fr}
+    .featured{padding:24px}
+    .m-side{display:none}
     .nav-right .btn-primary{display:none}
-    .card{padding:22px 20px}
   }
-  @media(max-width:380px){
-    .brand-logo{height:32px}
-  }
+  /* Sections: fade in on every page load (no scroll trigger) */
+  .reveal{animation:revealIn .6s ease both}
+  @keyframes revealIn{from{opacity:0}to{opacity:1}}
   /* menu : libellés sur une ligne, bouton d'action masqué quand la place manque */
   .nav-links a,.nav-right .btn{white-space:nowrap}
   @media(max-width:1020px){.nav-right .btn-primary{display:none}.nav-links{gap:16px}}
@@ -128,110 +251,146 @@
 <script src="assets/consent.js" defer></script>
 <link rel="canonical" href="https://thebackpacklab.com/support" />
 <script>(function(){var p=location.pathname;if(/\.html$|\/index$/.test(p)){p=p.replace(/\/index(\.html)?$/,'/').replace(/\.html$/,'');try{history.replaceState(null,'',(p||'/')+location.search+location.hash);}catch(e){}}})();</script>
+<style>
+  /* Pages Communauté, À propos, Contact */
+  header.page{padding:72px 0 8px;text-align:center}
+  header.page h1{background:none;-webkit-text-fill-color:#fff;color:#fff}
+  .h2{font-size:clamp(24px,4vw,34px);font-weight:800;letter-spacing:-.5px;text-align:center;margin-top:10px}
+  .sp-card{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;background:var(--surface,#121820);border:1px solid var(--line,#1E2631);border-radius:16px;padding:24px 22px;transition:border-color .2s ease,transform .2s ease;position:relative;overflow:hidden}
+  .sp-card::before{content:'';position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
+  .sp-card:hover{border-color:var(--c);transform:translateY(-2px)}
+  .sp-logo{height:30px;display:flex;align-items:center}
+  .sp-logo img{max-height:100%;width:auto;max-width:160px;display:block}
+  .sp-card .st{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--c)}
+  .sp-card span.d{color:var(--muted,#8A94A3);font-size:14px;line-height:1.55}
+  .sp-card b.go{margin-top:auto;font-size:14px;color:var(--text,#E8ECF1)}
+  .sp-title{font-size:20px;font-weight:700;margin:56px 0 0;letter-spacing:-.2px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+  @media(max-width:1000px){.grid4{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.grid4{grid-template-columns:1fr}}
+  .faqx{max-width:780px;margin:32px auto 0;display:flex;flex-direction:column;gap:10px}
+  .faqx details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 20px}
+  .faqx summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:700;font-size:15px;display:flex;justify-content:space-between;gap:16px}
+  .faqx summary::-webkit-details-marker{display:none}
+  .faqx summary::after{content:"+";color:var(--accent);font-weight:400;font-size:20px;line-height:1}
+  .faqx details[open] summary::after{content:"−"}
+  .faqx details p{color:var(--muted);font-size:14.5px;line-height:1.65;padding:0 0 16px;margin:0}
+  .faqx a{color:var(--accent2)}
+  .cform{max-width:680px;margin:32px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;display:grid;gap:14px}
+  .cform .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:620px){.cform .row2{grid-template-columns:1fr}}
+  .cform label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);font-weight:600}
+  .cform input,.cform select,.cform textarea{background:var(--bg);border:1px solid var(--line2);border-radius:10px;color:var(--text);font:inherit;font-size:14.5px;padding:11px 13px;font-weight:400}
+  .cform input:focus,.cform select:focus,.cform textarea:focus{outline:none;border-color:var(--accent)}
+  .cform textarea{min-height:150px;resize:vertical}
+  .cform .note{font-size:12.5px;color:var(--muted2);margin:0}
+  .cform .btn{justify-self:start}
+  .changelog{max-width:820px;margin:32px auto 0;display:flex;flex-direction:column;gap:10px}
+  .changelog details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 20px}
+  .changelog summary{cursor:pointer;list-style:none;padding:15px 0;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+  .changelog summary::-webkit-details-marker{display:none}
+  .changelog summary b{font-size:15px}
+  .changelog summary span{color:var(--muted);font-size:13px}
+  .changelog pre{white-space:pre-wrap;font:inherit;color:var(--muted);font-size:14px;line-height:1.65;margin:0;padding:0 0 18px}
+  .prose{max-width:760px;margin:0 auto}
+  .prose p{color:#C9CFD8;font-size:16px;line-height:1.75;margin:0 0 16px}
+  .facts2{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+  @media(max-width:800px){.facts2{grid-template-columns:1fr}}
+  .facts2 div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .facts2 b{display:block;font-size:15.5px;margin-bottom:6px}
+  .facts2 span{color:var(--muted);font-size:14px;line-height:1.6}
+</style>
+<link rel="stylesheet" href="assets/site-content.css?v=20261205" />
 </head>
 <body>
 
 <nav>
   <div class="wrap nav-in">
-    <a class="brand" href="/"><img class="brand-logo" src="assets/logo.png" alt="RUSHR" /></a>
+    <a class="brand" href="/"><img class="mark" src="assets/bp-mark.png" alt="" />BACKPACK&nbsp;LAB</a>
     <div class="nav-right">
       <div class="nav-links">
-        <a href="/" data-fr="← Backpack Lab" data-en="← Backpack Lab">← Backpack Lab</a>
-        <a href="rushr#features" data-fr="Fonctionnalités" data-en="Features">Fonctionnalités</a>
-        <a href="rushr#faq" data-fr="FAQ" data-en="FAQ">FAQ</a>
-        <a href="support" class="on" aria-current="page" data-fr="Support" data-en="Support">Support</a>
+        <a href="software" data-fr="Software" data-en="Software">Software</a>
+        <a href="rushr" data-fr="Rushr" data-en="Rushr">Rushr</a>
+        <a href="packs" data-fr="Packs" data-en="Packs">Packs</a>
+        <a href="community" data-fr="Communauté" data-en="Community">Communauté</a>
+        <a href="contact" data-fr="Contact" data-en="Contact">Contact</a>
         <a href="account" data-fr="Mon compte" data-en="My account">Mon compte</a>
       </div>
       <div class="lang">
-        <button id="lfr" class="on" onclick="setLang('fr')">FR</button>
+        <button id="lfr" onclick="setLang('fr')">FR</button>
         <button id="len" onclick="setLang('en')">EN</button>
       </div>
       <button class="menu-btn" id="menuBtn" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="/" data-fr="← Backpack Lab" data-en="← Backpack Lab">← Backpack Lab</a>
-    <a href="rushr#features" data-fr="Fonctionnalités" data-en="Features">Fonctionnalités</a>
-    <a href="rushr#faq" data-fr="FAQ" data-en="FAQ">FAQ</a>
-    <a href="support" class="on" aria-current="page" data-fr="Support" data-en="Support">Support</a>
+    <a href="software" data-fr="Software" data-en="Software">Software</a>
+    <a href="rushr" data-fr="Rushr" data-en="Rushr">Rushr</a>
+    <a href="packs" data-fr="Packs" data-en="Packs">Packs</a>
+    <a href="community" data-fr="Communauté" data-en="Community">Communauté</a>
+    <a href="contact" data-fr="Contact" data-en="Contact">Contact</a>
     <a href="account" data-fr="Mon compte" data-en="My account">Mon compte</a>
   </div>
 </nav>
 
-<header>
-  <div class="hero-glow"></div>
-  <div class="wrap page-head">
-    <h1>Support</h1>
-    <p class="page-sub" data-fr="Tout pour bien utiliser Rushr, régler un souci de licence ou nous signaler un bug." data-en="Everything to get the most out of Rushr, sort out a license issue or report a bug.">Tout pour bien utiliser Rushr, régler un souci de licence ou nous signaler un bug.</p>
+<header class="page">
+  <div class="wrap hero-in">
+    <h1 data-fr="Support" data-en="Support">Support</h1>
+    <p class="sub" data-fr="Choisissez votre logiciel : chacun a sa page d&#x27;aide, avec ses premiers pas, sa FAQ, sa licence et ses mises à jour." data-en="Pick your software: each one has its own help page, with getting started, FAQ, licensing and updates.">Choisissez votre logiciel : chacun a sa page d'aide, avec ses premiers pas, sa FAQ, sa licence et ses mises à jour.</p>
   </div>
 </header>
 
-<section class="support">
-  <div class="wrap grid">
+<section class="reveal" style="padding-top:24px">
+  <div class="wrap">
+    <div class="grid4">
+      <a class="sp-card" href="support-rushr" style="--c:#FF6A00">
+        <div class="sp-logo"><img src="assets/logo.png" alt="RUSHR" style="height:30px"></div>
+        <span class="st" data-fr="Bêta" data-en="Beta" data-bpl-status="rushr">Bêta</span>
+        <span class="d" data-fr="Dérushage vidéo : structure, tri, préparation du montage." data-en="Video logging: structure, sorting, edit preparation.">Dérushage vidéo : structure, tri, préparation du montage.</span>
+        <b class="go" data-fr="Support Rushr" data-en="Rushr support">Support Rushr</b>
+      </a>
+      <a class="sp-card" href="support-rename" style="--c:#FF5A55">
+        <div class="sp-logo"><img src="assets/rename-logo-sm.png" alt="RENAME" width="160" height="22" style="height:20px"></div>
+        <span class="st" data-fr="Bientôt disponible" data-en="Coming soon" data-bpl-status="rename">Bientôt disponible</span>
+        <span class="d" data-fr="Renommage de fichiers en lot, avec aperçu et annulation." data-en="Batch file renaming, with preview and undo.">Renommage de fichiers en lot, avec aperçu et annulation.</span>
+        <b class="go" data-fr="Support RENAME" data-en="RENAME support">Support RENAME</b>
+      </a>
+      <a class="sp-card" href="support-soundbox" style="--c:#B02BFF">
+        <div class="sp-logo"><img src="assets/soundbox-logo.webp" alt="SOUNDBOX" width="602" height="54" style="height:16px"></div>
+        <span class="st" data-fr="Bientôt disponible" data-en="Coming soon" data-bpl-status="soundbox">Bientôt disponible</span>
+        <span class="d" data-fr="Bientôt : comment suivre sa sortie et nous écrire." data-en="Coming soon: how to follow its release and write to us.">Bientôt : comment suivre sa sortie et nous écrire.</span>
+        <b class="go" data-fr="Support SoundBox" data-en="SoundBox support">Support SoundBox</b>
+      </a>
+      <a class="sp-card" href="support-soniq" style="--c:#2F8CFF">
+        <div class="sp-logo"><img src="assets/soniq-logo.webp" alt="SONIQ" width="704" height="195" style="height:28px"></div>
+        <span class="st" data-fr="Bientôt disponible" data-en="Coming soon" data-bpl-status="soniq">Bientôt disponible</span>
+        <span class="d" data-fr="Bientôt : comment suivre sa sortie et nous écrire." data-en="Coming soon: how to follow its release and write to us.">Bientôt : comment suivre sa sortie et nous écrire.</span>
+        <b class="go" data-fr="Support SONIQ" data-en="SONIQ support">Support SONIQ</b>
+      </a>
+    </div>
 
-    <article class="card">
-      <h2 data-fr="Centre d'aide" data-en="Help Center">Centre d'aide</h2>
-      <p data-fr="Rushr intègre son propre centre d'aide : le déroulé complet, tous les raccourcis clavier et une FAQ. Ouvre-le avec le bouton <strong>Aide</strong>, juste à côté des <strong>Paramètres</strong>." data-en="Rushr has its own built-in Help Center: the full workflow, every keyboard shortcut and an FAQ. Open it from the <strong>Help</strong> button, right next to <strong>Settings</strong>.">Rushr intègre son propre centre d'aide : le déroulé complet, tous les raccourcis clavier et une FAQ. Ouvre-le avec le bouton <strong>Aide</strong>, juste à côté des <strong>Paramètres</strong>.</p>
-      <p data-fr="Pour revoir la visite guidée : <strong>Paramètres › Général › Revoir le tutoriel</strong>." data-en="To replay the guided tour: <strong>Settings › General › Replay the tutorial</strong>.">Pour revoir la visite guidée : <strong>Paramètres › Général › Revoir le tutoriel</strong>.</p>
-    </article>
-
-    <article class="card">
-      <h2 data-fr="Premiers pas" data-en="Getting started">Premiers pas</h2>
-      <p data-fr="Le flux Rushr, du tournage au montage :" data-en="The Rushr workflow, from shoot to edit:">Le flux Rushr, du tournage au montage :</p>
-      <ol>
-        <li data-fr="<strong>Crée la structure</strong> du projet, depuis un preset ou l'outil de création." data-en="<strong>Create the structure</strong> of your project, from a preset or the Structure Builder."><strong>Crée la structure</strong> du projet, depuis un preset ou l'outil de création.</li>
-        <li data-fr="<strong>Importe tes rushes</strong> : chaque sous-dossier garde sa propre section." data-en="<strong>Import your rushes</strong>: each sub-folder keeps its own section."><strong>Importe tes rushes</strong> : chaque sous-dossier garde sa propre section.</li>
-        <li data-fr="<strong>Trie et tague</strong> au clavier : touches 1 à 9, Suppr pour rejeter." data-en="<strong>Sort and tag</strong> from the keyboard: keys 1 to 9, Del to reject."><strong>Trie et tague</strong> au clavier : touches 1 à 9, Suppr pour rejeter.</li>
-        <li data-fr="<strong>Préparer</strong> range chaque clip tagué dans le bon dossier." data-en="<strong>Prepare</strong> files every tagged clip into the right folder."><strong>Préparer</strong> range chaque clip tagué dans le bon dossier.</li>
-        <li data-fr="<strong>Enregistre</strong> : le fichier <code>.rshr</code> garde ta structure, tes tags et tes rushes." data-en="<strong>Save</strong>: the <code>.rshr</code> file keeps your structure, tags and rushes."><strong>Enregistre</strong> : le fichier <code>.rshr</code> garde ta structure, tes tags et tes rushes.</li>
-      </ol>
-      <div class="card-actions">
-        <a class="card-btn primary" href="guide" data-fr="Lire le guide de démarrage" data-en="Read the getting-started guide (FR)">Lire le guide de démarrage</a>
-      </div>
-    </article>
-
-    <article class="card">
-      <h2 data-fr="FAQ" data-en="FAQ">FAQ</h2>
-      <p data-fr="Les questions qu'on nous pose le plus : fonctionnement hors ligne, fichiers originaux, mode Copie ou Déplacement, bouton Préparer, mises à jour et tarif." data-en="The questions we get most: offline use, original files, Copy or Move mode, the Prepare button, updates and pricing.">Les questions qu'on nous pose le plus : fonctionnement hors ligne, fichiers originaux, mode Copie ou Déplacement, bouton Préparer, mises à jour et tarif.</p>
-      <div class="card-actions">
-        <a class="card-btn primary" href="rushr#faq" data-fr="Lire la FAQ" data-en="Read the FAQ">Lire la FAQ</a>
-      </div>
-    </article>
-
-    <article class="card">
-      <h2 data-fr="Licence et activation" data-en="License &amp; activation">Licence et activation</h2>
-      <p data-fr="Ouvre Rushr et connecte-toi avec ton compte Backpack Lab : e-mail et mot de passe, Google ou Microsoft. Ta licence s'active toute seule, aucune clé à saisir. Si la double authentification est activée sur ton compte, saisis le code reçu par e-mail. Ensuite, Rushr fonctionne aussi hors ligne : reconnecte-toi simplement à internet de temps en temps." data-en="Open Rushr and sign in with your Backpack Lab account: email and password, Google or Microsoft. Your license activates by itself, no key to enter. If two-factor authentication is on for your account, enter the code sent by email. After that, Rushr also works offline: just go back online from time to time.">Ouvre Rushr et connecte-toi avec ton compte Backpack Lab : e-mail et mot de passe, Google ou Microsoft. Ta licence s'active toute seule, aucune clé à saisir. Si la double authentification est activée sur ton compte, saisis le code reçu par e-mail. Ensuite, Rushr fonctionne aussi hors ligne : reconnecte-toi simplement à internet de temps en temps.</p>
-      <p data-fr="Tous tes appareils autorisés sont déjà utilisés ? Libères-en un depuis <a href=&quot;account&quot;>ton espace compte</a>, rubrique Appareils : il redevient disponible à la fin de sa période en cours." data-en="All your allowed devices already in use? Free one up from <a href=&quot;account&quot;>your account</a>, under Devices: it becomes available again when its current period ends.">Tous tes appareils autorisés sont déjà utilisés ? Libères-en un depuis <a href="account">ton espace compte</a>, rubrique Appareils : il redevient disponible à la fin de sa période en cours.</p>
-      <div class="card-actions">
-        <a class="card-btn primary" href="rushr#beta" data-fr="Réclamer ma licence" data-en="Claim my license">Réclamer ma licence</a>
-      </div>
-    </article>
-
-    <article class="card">
-      <h2 data-fr="Mises à jour" data-en="Updates">Mises à jour</h2>
-      <p data-fr="Rushr cherche les nouvelles versions au démarrage et te prévient dès qu'une mise à jour est disponible. Tu peux aussi vérifier à la main dans <strong>Paramètres › Mises à jour</strong>." data-en="Rushr looks for new versions at startup and lets you know as soon as an update is available. You can also check manually in <strong>Settings › Updates</strong>.">Rushr cherche les nouvelles versions au démarrage et te prévient dès qu'une mise à jour est disponible. Tu peux aussi vérifier à la main dans <strong>Paramètres › Mises à jour</strong>.</p>
-      <p data-fr="Ta version est affichée dans <strong>Aide › À propos</strong>." data-en="Your version is shown in <strong>Help › About</strong>.">Ta version est affichée dans <strong>Aide › À propos</strong>.</p>
-      <p data-fr="Sur macOS, pour la première ouverture : <strong>clic droit sur l'app › Ouvrir</strong>." data-en="On macOS, the first time you open it: <strong>right-click the app › Open</strong>.">Sur macOS, pour la première ouverture : <strong>clic droit sur l'app › Ouvrir</strong>.</p>
-    </article>
-
-    <article class="card">
-      <h2 data-fr="Signaler un bug" data-en="Report a bug">Signaler un bug</h2>
-      <p data-fr="Un souci ? Écris-nous <strong>depuis l'adresse liée à ta licence</strong> : on retrouve ton compte tout de suite." data-en="Something wrong? Write to us <strong>from the address linked to your license</strong>: we find your account right away.">Un souci ? Écris-nous <strong>depuis l'adresse liée à ta licence</strong> : on retrouve ton compte tout de suite.</p>
-      <p data-fr="Indique ta version de Rushr, ton système (Windows ou macOS), ce que tu faisais et le message d'erreur exact. Chaque message est suivi par l'équipe, et on te répond par email." data-en="Include your Rushr version, your system (Windows or macOS), what you were doing and the exact error message. Every message is followed up by the team, and we reply by email.">Indique ta version de Rushr, ton système (Windows ou macOS), ce que tu faisais et le message d'erreur exact. Chaque message est suivi par l'équipe, et on te répond par email.</p>
-      <div class="card-actions">
-        <a class="card-btn primary" href="mailto:support@thebackpacklab.com" data-fr="Écrire au support" data-en="Email support">Écrire au support</a>
-        <button type="button" class="card-btn secondary copy-email" data-email="support@thebackpacklab.com" data-copied-fr="Adresse copiée ✓" data-copied-en="Address copied ✓">support@thebackpacklab.com</button>
-        <span class="sr-only" id="copyStatus" aria-live="polite"></span>
-      </div>
-    </article>
-
+    <h2 class="sp-title" data-fr="Pour tous les logiciels" data-en="For all our software">Pour tous les logiciels</h2>
+    <div class="grid4">
+      <a class="eco-item" href="account"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+        <b data-fr="Compte et factures" data-en="Account and invoices">Compte et factures</b>
+        <span data-fr="Licences, appareils, abonnements et factures, au même endroit." data-en="Licenses, devices, subscriptions and invoices, in one place.">Licences, appareils, abonnements et factures, au même endroit.</span></a>
+      <a class="eco-item" href="community#faq"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4"/><path d="M12 17h.01"/></svg></div>
+        <b data-fr="FAQ générale" data-en="General FAQ">FAQ générale</b>
+        <span data-fr="Compte, systèmes, confidentialité, tarifs, résiliation." data-en="Account, systems, privacy, pricing, cancellation.">Compte, systèmes, confidentialité, tarifs, résiliation.</span></a>
+      <a class="eco-item" href="community#changelog"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <b data-fr="Notes de version" data-en="Release notes">Notes de version</b>
+        <span data-fr="Toutes les versions publiées et ce qui a changé." data-en="Every published version and what changed.">Toutes les versions publiées et ce qui a changé.</span></a>
+      <a class="eco-item" href="mailto:support@thebackpacklab.com"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+        <b data-fr="Écrire au support" data-en="Email support">Écrire au support</b>
+        <span data-fr="support@thebackpacklab.com · réponse par e-mail." data-en="support@thebackpacklab.com · we reply by email.">support@thebackpacklab.com · réponse par e-mail.</span></a>
+    </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap foot-in">
-    <img class="foot-logo" src="assets/logo.png" alt="RUSHR" />
-    <div data-fr="© 2026 BACKPACK LAB · RUSHR — Outil de dérushage. Tous droits réservés." data-en="© 2026 BACKPACK LAB · RUSHR — Dérushage tool. All rights reserved.">© 2026 BACKPACK LAB · RUSHR</div>
+    <div class="foot-brand"><img class="mark" src="assets/bp-mark.png" alt="" />BACKPACK&nbsp;LAB</div>
+    <div data-fr="© 2026 BACKPACK LAB · Éditeur de logiciels. Tous droits réservés." data-en="© 2026 BACKPACK LAB · Software publisher. All rights reserved.">© 2026 BACKPACK LAB</div>
     <a href="mailto:contact@thebackpacklab.com">contact@thebackpacklab.com</a>
     <div class="foot-links">
       <a href="legal" data-fr="Mentions légales" data-en="Legal notice">Mentions légales</a>
@@ -250,8 +409,6 @@
   var SUPABASE_URL="https://vztqykihtnkscwcodkyf.supabase.co";
   var SUPABASE_KEY="sb_publishable_z37RvcwDHOhoyS7GQIxn8Q_ZOifPQ4l";
   var SB=window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-  // Page-view analytics, identical to rushr.html so the support page is counted the same way.
   (function(){
     var sid = sessionStorage.getItem('bpl_sid');
     if(!sid){
@@ -326,7 +483,8 @@
     var hbInterval = setInterval(heartbeat, 20000);
     window.addEventListener('pagehide', function(){ clearInterval(hbInterval); });
   })();
-
+</script>
+<script>
   function toggleMenu(){
     document.getElementById('menuBtn').classList.toggle('open');
     document.getElementById('mobileMenu').classList.toggle('show');
@@ -343,13 +501,16 @@
       var v = el.getAttribute('data-'+lang);
       if(v!==null) el.innerHTML = v;
     });
+    document.querySelectorAll('[data-fr-ph]').forEach(function(el){
+      var v = el.getAttribute('data-'+lang+'-ph');
+      if(v!==null) el.setAttribute('placeholder', v);
+    });
     var meta = document.querySelector('meta[name="description"]');
     if(meta){ var m = meta.getAttribute('data-'+lang); if(m) meta.setAttribute('content', m); }
     document.getElementById('lfr').classList.toggle('on', lang==='fr');
     document.getElementById('len').classList.toggle('on', lang==='en');
     try{ localStorage.setItem('bpl_lang', lang); }catch(e){}
   }
-
   (function init(){
     var saved = null;
     try{ saved = localStorage.getItem('bpl_lang'); }catch(e){}
@@ -357,62 +518,43 @@
     setLang(lang);
   })();
 
-  // Clicking the support address copies it to the clipboard ("Écrire au support" above still
-  // opens the mail client). The label flips to a confirmation for 2s, and the same message is
-  // announced to screen readers through the #copyStatus live region.
+  // Scroll reveal observer
   (function(){
-    // The textarea + execCommand route: works in older browsers and in contexts that deny the
-    // async Clipboard API (e.g. a page embedded without the clipboard-write permission).
-    function legacyCopy(text){
-      return new Promise(function(resolve, reject){
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try{ document.execCommand('copy') ? resolve() : reject(); }
-        catch(e){ reject(e); }
-        finally{ document.body.removeChild(ta); }
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          obs.unobserve(entry.target);
+        }
       });
-    }
+    },{threshold:.15,rootMargin:'0px 0px -50px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+  })();
 
-    // Async Clipboard API first; if it's missing or refuses ("Write permission denied"),
-    // try the legacy route before giving up.
-    function copyText(text){
-      if(navigator.clipboard && window.isSecureContext){
-        return navigator.clipboard.writeText(text).catch(function(){ return legacyCopy(text); });
-      }
-      return legacyCopy(text);
-    }
-
-    var status = document.getElementById('copyStatus');
-    document.querySelectorAll('.copy-email').forEach(function(btn){
-      var email = btn.getAttribute('data-email');
-      var timer = null;
-      btn.addEventListener('click', function(){
-        var lang = document.documentElement.lang === 'en' ? 'en' : 'fr';
-        copyText(email).then(function(){
-          var msg = btn.getAttribute('data-copied-' + lang);
-          btn.textContent = msg;
-          btn.classList.add('copied');
-          if(status) status.textContent = msg;
-          clearTimeout(timer);
-          timer = setTimeout(function(){
-            btn.textContent = email;
-            btn.classList.remove('copied');
-            if(status) status.textContent = '';
-          }, 2000);
-        }).catch(function(){
-          // Copy refused (permissions, very old browser): fall back to opening the mail client.
-          window.location.href = 'mailto:' + email;
-        });
+  // 3D Tilt effect on cards
+  (function(){
+    var cards = document.querySelectorAll('.tilt-3d');
+    cards.forEach(function(card){
+      card.addEventListener('mousemove', function(e){
+        var rect = card.getBoundingClientRect();
+        var x = e.clientX - rect.left;
+        var y = e.clientY - rect.top;
+        var centerX = rect.width / 2;
+        var centerY = rect.height / 2;
+        var rotateX = ((y - centerY) / centerY) * -5;
+        var rotateY = ((x - centerX) / centerX) * 5;
+        card.style.setProperty('--rx', rotateX + 'deg');
+        card.style.setProperty('--ry', rotateY + 'deg');
+      });
+      card.addEventListener('mouseleave', function(){
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
       });
     });
   })();
 </script>
 <script src="assets/nav-account.js" defer></script>
 <script src="assets/lang-globe.js"></script>
+<script src="assets/site-content.js?v=20261205"></script>
 </body>
-</html>
+</html>
