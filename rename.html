@@ -201,6 +201,16 @@
     .demo-foot{flex-direction:column;align-items:stretch}
     .demo-actions{justify-content:space-between}
   }
+  /* Illustration en bandeau, logo au centre ; le texte commence sous le bandeau */
+  :root{--band:min(42.9vw,680px)}
+  @media(max-width:700px){:root{--band:max(42.9vw,250px)}}
+  header.has-banner{padding-top:0}
+  .hero-banner{position:absolute;top:0;left:0;right:0;height:var(--band);z-index:0;pointer-events:none;overflow:hidden}
+  .hero-banner img{width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block}
+  .hero-banner::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 26% 45% at 50% 50%,rgba(0,0,0,.35),transparent 70%),linear-gradient(to bottom,rgba(0,0,0,0) 62%,#0B0B0D 100%)}
+  header.has-banner .hero{position:relative;z-index:1}
+  .hero-band{height:var(--band);display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+  .hero-band>*{margin:0 auto!important}
 </style>
 <script src="assets/consent.js" defer></script>
 <link rel="canonical" href="https://thebackpacklab.com/rename" />
@@ -239,10 +249,11 @@
   </div>
 </nav>
 
-<header>
+<header class="has-banner">
+  <div class="hero-banner" aria-hidden="true"><img src="assets/hero/rename-hero-bg-1280.webp" srcset="assets/hero/rename-hero-bg-1280.webp 1280w, assets/hero/rename-hero-bg.webp 2400w" sizes="100vw" width="2400" height="1029" alt="" fetchpriority="high" decoding="async" /></div>
   <div class="hero-glow"></div>
   <div class="wrap hero">
-    <img class="hero-logo" src="assets/rename-logo.webp" width="900" height="126" alt="RENAME" />
+    <div class="hero-band"><img class="hero-logo" src="assets/rename-logo.webp" width="900" height="126" alt="RENAME" /></div>
     <span class="pill"><span class="d"></span><span data-fr="Windows · Gratuit jusqu'à 5 fichiers par lot" data-en="Windows · Free up to 5 files per batch">Windows · Gratuit jusqu'à 5 fichiers par lot</span></span>
     <h1 data-fr="Renomme des centaines de fichiers <em>en un clic</em>." data-en="Rename hundreds of files <em>in one click</em>.">Renomme des centaines de fichiers <em>en un clic</em>.</h1>
     <p class="sub" data-fr="Glisse tes fichiers, choisis une action, regarde le résultat, puis clique sur Renommer. Rien ne change tant que tu n'as pas validé, et tu peux annuler." data-en="Drop your files, pick an action, check the result, then click Rename. Nothing changes until you confirm, and you can undo.">Glisse tes fichiers, choisis une action, regarde le résultat, puis clique sur Renommer. Rien ne change tant que tu n'as pas validé, et tu peux annuler.</p>
