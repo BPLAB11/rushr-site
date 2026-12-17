@@ -71,7 +71,7 @@
   section{padding:40px 0 64px}
 
   /* PACK GRID */
-  /* Pack en vedette (boîte 3D) */
+  /* Pack en vedette (disquette 3D dans son socle) */
   .feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;margin:0 0 34px;padding:26px;border:1px solid rgba(169,43,255,.35);border-radius:22px;background:radial-gradient(120% 90% at 0% 50%,rgba(169,43,255,.16),transparent 60%),rgba(255,255,255,.02)}
   .feat-3d{position:relative;aspect-ratio:4/5;max-height:520px;width:100%}
   .feat-3d::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(169,43,255,.35),transparent);filter:blur(10px);pointer-events:none}
@@ -302,16 +302,16 @@
       <button type="button" class="flt-btn flt-clear" id="fltClear" hidden><span data-fr="Effacer" data-en="Clear">Effacer</span></button>
       <span class="flt-count" id="fltCount" aria-live="polite"></span>
     </div>
-    <!-- Pack en vedette : SB SHUTTER (boîte 3D) -->
+    <!-- Pack en vedette : SB SHUTTER (disquette 3D dans son socle) -->
     <article class="feat" id="sb-shutter" data-cat="audio" data-soft="premiere ae resolve fcp daw" data-fmt="wav" aria-labelledby="sb-shutter-title">
       <div class="feat-3d">
-        <model-viewer src="assets/packs/sb-shutter.glb"
-          alt="Boîte 3D du pack de bruitages SB SHUTTER V1"
+        <model-viewer src="assets/packs/sb-shutter.glb?v=2"
+          alt="Disquette 3D du pack de bruitages SB SHUTTER V1, enfichée dans son socle"
           loading="lazy" camera-controls disable-zoom disable-pan touch-action="pan-y"
           auto-rotate auto-rotate-delay="2000" rotation-per-second="20deg"
           camera-orbit="-30deg 80deg 105%" environment-image="neutral" exposure="1"
           shadow-intensity="1" shadow-softness="1" interaction-prompt="none"></model-viewer>
-        <span class="feat-hint" data-fr="Faites tourner la boîte" data-en="Drag to spin the box">Faites tourner la boîte</span>
+        <span class="feat-hint" data-fr="Faites tourner la disquette" data-en="Drag to spin the floppy">Faites tourner la disquette</span>
       </div>
       <div>
         <div class="feat-tag"><span data-fr="Soundbox · Bruitages" data-en="Soundbox · Sound effects">Soundbox · Bruitages</span><span class="price soon" data-fr="Bientôt" data-en="Coming soon">Bientôt</span></div>
@@ -327,16 +327,16 @@
         <span class="btn btn-ghost" style="opacity:.6;pointer-events:none" data-fr="Bientôt disponible" data-en="Coming soon">Bientôt disponible</span>
       </div>
     </article>
-    <!-- Pack en vedette : SB WHOOSH (boîte 3D) -->
+    <!-- Pack en vedette : SB WHOOSH (disquette 3D dans son socle) -->
     <article class="feat feat-rev" id="sb-whoosh" data-cat="audio" data-soft="premiere ae resolve fcp daw" data-fmt="wav" aria-labelledby="sb-whoosh-title">
       <div class="feat-3d">
-        <model-viewer src="assets/packs/sb-whoosh.glb"
-          alt="Boîte 3D du pack de bruitages SB WHOOSH V1"
+        <model-viewer src="assets/packs/sb-whoosh.glb?v=2"
+          alt="Disquette 3D du pack de bruitages SB WHOOSH V1, enfichée dans son socle"
           loading="lazy" camera-controls disable-zoom disable-pan touch-action="pan-y"
           auto-rotate auto-rotate-delay="2000" rotation-per-second="20deg"
           camera-orbit="30deg 80deg 105%" environment-image="neutral" exposure="1"
           shadow-intensity="1" shadow-softness="1" interaction-prompt="none"></model-viewer>
-        <span class="feat-hint" data-fr="Faites tourner la boîte" data-en="Drag to spin the box">Faites tourner la boîte</span>
+        <span class="feat-hint" data-fr="Faites tourner la disquette" data-en="Drag to spin the floppy">Faites tourner la disquette</span>
       </div>
       <div>
         <div class="feat-tag"><span data-fr="Soundbox · Bruitages" data-en="Soundbox · Sound effects">Soundbox · Bruitages</span><span class="price soon" data-fr="Bientôt" data-en="Coming soon">Bientôt</span></div>
