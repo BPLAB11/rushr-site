@@ -188,6 +188,23 @@
   .flt-pop .p-apply{background:var(--accent);color:var(--on-accent);font-weight:700}
   .flt-pop .p-apply:hover{background:var(--accent2)}
   .flt-count{margin-left:auto;font-size:12.5px;color:var(--muted2)}
+  /* Packs SOUNDBOX : grille de disquettes 3D */
+  .sbpacks-head{margin:0 0 22px}
+  .sbpacks-head h2{font-size:clamp(26px,3.6vw,36px);line-height:1.1;letter-spacing:-.5px;margin:0 0 6px}
+  .sbpacks-head p{color:var(--muted);max-width:60ch;margin:0}
+  .sbpacks{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin:0 0 40px}
+  .sbpack{--c:#a92bff;background:var(--surface,#15151b);border:1px solid var(--line,#25232e);border-radius:18px;padding:14px 14px 22px;display:flex;flex-direction:column;text-align:center;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+  .sbpack:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:0 14px 40px -18px var(--c)}
+  .sbpack-3d{display:block;width:100%;height:auto;aspect-ratio:1/1;cursor:grab;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 30%,transparent),transparent);--poster-color:transparent;--progress-bar-color:var(--c)}
+  .sbpack-3d:active{cursor:grabbing}
+  .sbpack-serie{margin:6px 0 2px;font-size:12px;letter-spacing:.14em;color:var(--c);font-weight:600}
+  .sbpack h3{margin:0;font-size:20px;letter-spacing:.02em}
+  .sbpack-accroche{margin:6px 0 14px;font-size:14px;color:var(--muted);min-height:2.8em}
+  .sbpack-infos{margin:0 0 18px;font-size:13px;color:#d8d5e0}
+  .sbpack-infos span+span::before{content:"·";margin:0 8px;color:#6b6775}
+  .sbpack-btn{margin-top:auto;align-self:center;padding:10px 24px;border-radius:999px;border:1px solid var(--c);color:var(--c);font-weight:700;font-size:14px;opacity:.75}
+  .sbpack.is-hidden{display:none}
+  @media (prefers-reduced-motion:reduce){.sbpack{transition:none}}
   .feat.is-hidden{display:none}
   @media(max-width:600px){.flt-count{width:100%;margin:2px 0 0}}
   .pack.is-hidden{display:none}
@@ -302,57 +319,106 @@
       <button type="button" class="flt-btn flt-clear" id="fltClear" hidden><span data-fr="Effacer" data-en="Clear">Effacer</span></button>
       <span class="flt-count" id="fltCount" aria-live="polite"></span>
     </div>
-    <!-- Pack en vedette : SB SHUTTER (disquette 3D) -->
-    <article class="feat" id="sb-shutter" data-cat="audio" data-soft="premiere ae resolve fcp daw" data-fmt="wav" aria-labelledby="sb-shutter-title">
-      <div class="feat-3d">
-        <model-viewer src="assets/packs/sb-shutter.glb?v=4"
-          alt="Disquette 3D du pack de bruitages SB SHUTTER V1"
-          loading="lazy" camera-controls disable-zoom disable-pan touch-action="pan-y"
-          auto-rotate auto-rotate-delay="2000" rotation-per-second="20deg"
-          camera-orbit="-30deg 80deg 105%" environment-image="neutral" exposure="1"
+    <!-- Packs SOUNDBOX : une disquette 3D par pack -->
+    <div class="sbpacks-head">
+      <h2 data-fr="Packs SOUNDBOX" data-en="SOUNDBOX packs">Packs SOUNDBOX</h2>
+      <p data-fr="Des packs de bruitages prêts à glisser dans votre montage. Faites tourner une disquette pour la découvrir." data-en="Sound effect packs ready to drop into your edit. Spin a floppy to take a look.">Des packs de bruitages prêts à glisser dans votre montage. Faites tourner une disquette pour la découvrir.</p>
+    </div>
+    <div class="sbpacks" id="sbpacks">
+      <article class="sbpack" id="sb-acid" style="--c:#2BE07A" data-cat="audio" data-soft="premiere ae resolve fcp daw" data-fmt="wav">
+        <model-viewer class="sbpack-3d" src="assets/packs/SB-ACID/SB-ACID.glb" poster="assets/packs/SB-ACID/poster.webp"
+          alt="Disquette 3D du pack de bruitages ACID & SLIME" loading="lazy" reveal="auto"
+          camera-controls disable-zoom disable-pan touch-action="pan-y"
+          auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg"
+          camera-orbit="-30deg 80deg 105%" environment-image="neutral"
           shadow-intensity="1" shadow-softness="1" interaction-prompt="none"></model-viewer>
-        <span class="feat-hint" data-fr="Faites tourner la disquette" data-en="Drag to spin the floppy">Faites tourner la disquette</span>
-      </div>
-      <div>
-        <div class="feat-tag"><span data-fr="Soundbox · Bruitages" data-en="Soundbox · Sound effects">Soundbox · Bruitages</span><span class="price soon" data-fr="Bientôt" data-en="Coming soon">Bientôt</span></div>
-        <h2 id="sb-shutter-title"><span>SB</span> SHUTTER <small style="font-size:.45em;opacity:.6">V1</small></h2>
-        <p class="feat-sub" data-fr="Bruitages d'obturateur photo" data-en="Camera shutter sound effects">Bruitages d'obturateur photo</p>
-        <p class="feat-desc" data-fr="19 déclenchements d'appareil photo pour vos montages, transitions et moments photo. Chaque son existe en version sèche, avec réverbération et avec délai." data-en="19 camera shutter sounds for edits, transitions and photo moments. Dry, reverb and delay versions.">19 déclenchements d'appareil photo pour vos montages, transitions et moments photo. Chaque son existe en version sèche, avec réverbération et avec délai.</p>
-        <ul class="feat-list">
-          <li><b>Shot</b><span data-fr="7 sons · Dry, Verb, VerbDelay, G / D" data-en="7 sounds · Dry, Verb, VerbDelay, L / R">7 sons · Dry, Verb, VerbDelay, G / D</span></li>
-          <li><b>Rabel</b><span data-fr="7 sons · Dry, Verb, VerbDelay, G / D" data-en="7 sounds · Dry, Verb, VerbDelay, L / R">7 sons · Dry, Verb, VerbDelay, G / D</span></li>
-          <li><b>Click</b><span data-fr="5 sons · Dry, Verb, VerbDelay, Delay G / D" data-en="5 sounds · Dry, Verb, VerbDelay, Delay L / R">5 sons · Dry, Verb, VerbDelay, Delay G / D</span></li>
-        </ul>
-        <dl class="pack-facts"><dt data-fr="Format" data-en="Format">Format</dt><dd>WAV · 48 kHz · 24-bit · Stereo</dd><dt data-fr="Licence" data-en="License">Licence</dt><dd data-fr="Libre de droits" data-en="Royalty free">Libre de droits</dd><dt data-fr="Compatibilité" data-en="Compatibility">Compatibilité</dt><dd data-fr="Premiere Pro, After Effects, DaVinci Resolve, Final Cut et tout logiciel audio" data-en="Premiere Pro, After Effects, DaVinci Resolve, Final Cut and any DAW">Premiere Pro, After Effects, DaVinci Resolve, Final Cut et tout logiciel audio</dd><dt data-fr="Tarif" data-en="Price">Tarif</dt><dd data-fr="Annoncé à la sortie" data-en="Announced at launch">Annoncé à la sortie</dd></dl>
-        <span class="btn btn-ghost" style="opacity:.6;pointer-events:none" data-fr="Bientôt disponible" data-en="Coming soon">Bientôt disponible</span>
-      </div>
-    </article>
-    <!-- Pack en vedette : SB WHOOSH (disquette 3D) -->
-    <article class="feat feat-rev" id="sb-whoosh" data-cat="audio" data-soft="premiere ae resolve fcp daw" data-fmt="wav" aria-labelledby="sb-whoosh-title">
-      <div class="feat-3d">
-        <model-viewer src="assets/packs/sb-whoosh.glb?v=4"
-          alt="Disquette 3D du pack de bruitages SB WHOOSH V1"
-          loading="lazy" camera-controls disable-zoom disable-pan touch-action="pan-y"
-          auto-rotate auto-rotate-delay="2000" rotation-per-second="20deg"
-          camera-orbit="30deg 80deg 105%" environment-image="neutral" exposure="1"
+        <div class="sbpack-serie">TOXIC</div>
+        <h3>ACID &amp; SLIME</h3>
+        <p class="sbpack-accroche" data-fr="Bulles, éclaboussures et gouttes d'acide corrosives." data-en="Corrosive acid bubbles, splashes and drips.">Bulles, éclaboussures et gouttes d'acide corrosives.</p>
+        <p class="sbpack-infos"><span data-fr="10 sons" data-en="10 sounds">10 sons</span><span>WAV 24-bit</span><span data-fr="Libre de droits" data-en="Royalty free">Libre de droits</span></p>
+        <span class="sbpack-btn" data-fr="Bientôt disponible" data-en="Coming soon">Bientôt disponible</span>
+      </article>
+      <article class="sbpack" id="sb-geiger" style="--c:#6C7BFF" data-cat="audio" data-soft="premiere ae resolve fcp daw" data-fmt="wav">
+        <model-viewer class="sbpack-3d" src="assets/packs/SB-GEIGER/SB-GEIGER.glb" poster="assets/packs/SB-GEIGER/poster.webp"
+          alt="Disquette 3D du pack de bruitages GEIGER & RADIATION" loading="lazy" reveal="auto"
+          camera-controls disable-zoom disable-pan touch-action="pan-y"
+          auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg"
+          camera-orbit="-30deg 80deg 105%" environment-image="neutral"
           shadow-intensity="1" shadow-softness="1" interaction-prompt="none"></model-viewer>
-        <span class="feat-hint" data-fr="Faites tourner la disquette" data-en="Drag to spin the floppy">Faites tourner la disquette</span>
-      </div>
-      <div>
-        <div class="feat-tag"><span data-fr="Soundbox · Bruitages" data-en="Soundbox · Sound effects">Soundbox · Bruitages</span><span class="price soon" data-fr="Bientôt" data-en="Coming soon">Bientôt</span></div>
-        <h2 id="sb-whoosh-title"><span>SB</span> WHOOSH <small style="font-size:.45em;opacity:.6">V1</small></h2>
-        <p class="feat-sub" data-fr="Bruitages whoosh cinématiques" data-en="Cinematic whoosh sound effects">Bruitages whoosh cinématiques</p>
-        <p class="feat-desc" data-fr="10 whooshs pour vos transitions, titres et animations. Chaque son existe en version sèche et avec réverbération." data-en="10 whoosh sounds for transitions, titles and motion design. Dry and reverb versions.">10 whooshs pour vos transitions, titres et animations. Chaque son existe en version sèche et avec réverbération.</p>
-        <ul class="feat-list">
-          <li><b>Dry</b><span data-fr="5 sons · Whoosh 01 à 05, sans effet" data-en="5 sounds · Whoosh 01 to 05, clean">5 sons · Whoosh 01 à 05, sans effet</span></li>
-          <li><b>Verb</b><span data-fr="5 sons · Whoosh 01 à 05, avec réverbération" data-en="5 sounds · Whoosh 01 to 05, with reverb">5 sons · Whoosh 01 à 05, avec réverbération</span></li>
-        </ul>
-        <dl class="pack-facts"><dt data-fr="Format" data-en="Format">Format</dt><dd>WAV · 48 kHz · 24-bit · Stereo</dd><dt data-fr="Licence" data-en="License">Licence</dt><dd data-fr="Libre de droits" data-en="Royalty free">Libre de droits</dd><dt data-fr="Compatibilité" data-en="Compatibility">Compatibilité</dt><dd data-fr="Premiere Pro, After Effects, DaVinci Resolve, Final Cut et tout logiciel audio" data-en="Premiere Pro, After Effects, DaVinci Resolve, Final Cut and any DAW">Premiere Pro, After Effects, DaVinci Resolve, Final Cut et tout logiciel audio</dd><dt data-fr="Tarif" data-en="Price">Tarif</dt><dd data-fr="Annoncé à la sortie" data-en="Announced at launch">Annoncé à la sortie</dd></dl>
-        <span class="btn btn-ghost" style="opacity:.6;pointer-events:none" data-fr="Bientôt disponible" data-en="Coming soon">Bientôt disponible</span>
-      </div>
-    </article>
+        <div class="sbpack-serie">TOXIC</div>
+        <h3>GEIGER &amp; RADIATION</h3>
+        <p class="sbpack-accroche" data-fr="Compteurs Geiger, détecteurs et pulsations radioactives." data-en="Geiger counters, detectors and radioactive pulses.">Compteurs Geiger, détecteurs et pulsations radioactives.</p>
+        <p class="sbpack-infos"><span data-fr="10 sons" data-en="10 sounds">10 sons</span><span>WAV 24-bit</span><span data-fr="Libre de droits" data-en="Royalty free">Libre de droits</span></p>
+        <span class="sbpack-btn" data-fr="Bientôt disponible" data-en="Coming soon">Bientôt disponible</span>
+      </article>
+      <article class="sbpack" id="sb-alarms" style="--c:#22E4E4" data-cat="audio" data-soft="premiere ae resolve fcp daw" data-fmt="wav">
+        <model-viewer class="sbpack-3d" src="assets/packs/SB-ALARMS/SB-ALARMS.glb" poster="assets/packs/SB-ALARMS/poster.webp"
+          alt="Disquette 3D du pack de bruitages ALARMS & SIRENS" loading="lazy" reveal="auto"
+          camera-controls disable-zoom disable-pan touch-action="pan-y"
+          auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg"
+          camera-orbit="-30deg 80deg 105%" environment-image="neutral"
+          shadow-intensity="1" shadow-softness="1" interaction-prompt="none"></model-viewer>
+        <div class="sbpack-serie">TOXIC</div>
+        <h3>ALARMS &amp; SIRENS</h3>
+        <p class="sbpack-accroche" data-fr="Sirènes d'évacuation, klaxons et alertes de confinement." data-en="Evacuation sirens, horns and lockdown alerts.">Sirènes d'évacuation, klaxons et alertes de confinement.</p>
+        <p class="sbpack-infos"><span data-fr="10 sons" data-en="10 sounds">10 sons</span><span>WAV 24-bit</span><span data-fr="Libre de droits" data-en="Royalty free">Libre de droits</span></p>
+        <span class="sbpack-btn" data-fr="Bientôt disponible" data-en="Coming soon">Bientôt disponible</span>
+      </article>
+      <article class="sbpack" id="sb-gas" style="--c:#FFD21F" data-cat="audio" data-soft="premiere ae resolve fcp daw" data-fmt="wav">
+        <model-viewer class="sbpack-3d" src="assets/packs/SB-GAS/SB-GAS.glb" poster="assets/packs/SB-GAS/poster.webp"
+          alt="Disquette 3D du pack de bruitages GAS & SMOKE" loading="lazy" reveal="auto"
+          camera-controls disable-zoom disable-pan touch-action="pan-y"
+          auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg"
+          camera-orbit="-30deg 80deg 105%" environment-image="neutral"
+          shadow-intensity="1" shadow-softness="1" interaction-prompt="none"></model-viewer>
+        <div class="sbpack-serie">TOXIC</div>
+        <h3>GAS &amp; SMOKE</h3>
+        <p class="sbpack-accroche" data-fr="Fuites, valves sous pression et nuages de gaz." data-en="Leaks, pressure valves and gas clouds.">Fuites, valves sous pression et nuages de gaz.</p>
+        <p class="sbpack-infos"><span data-fr="10 sons" data-en="10 sounds">10 sons</span><span>WAV 24-bit</span><span data-fr="Libre de droits" data-en="Royalty free">Libre de droits</span></p>
+        <span class="sbpack-btn" data-fr="Bientôt disponible" data-en="Coming soon">Bientôt disponible</span>
+      </article>
+      <article class="sbpack" id="sb-mutants" style="--c:#FF5A1F" data-cat="audio" data-soft="premiere ae resolve fcp daw" data-fmt="wav">
+        <model-viewer class="sbpack-3d" src="assets/packs/SB-MUTANTS/SB-MUTANTS.glb" poster="assets/packs/SB-MUTANTS/poster.webp"
+          alt="Disquette 3D du pack de bruitages MUTANTS & CREATURES" loading="lazy" reveal="auto"
+          camera-controls disable-zoom disable-pan touch-action="pan-y"
+          auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg"
+          camera-orbit="-30deg 80deg 105%" environment-image="neutral"
+          shadow-intensity="1" shadow-softness="1" interaction-prompt="none"></model-viewer>
+        <div class="sbpack-serie">TOXIC</div>
+        <h3>MUTANTS &amp; CREATURES</h3>
+        <p class="sbpack-accroche" data-fr="Grondements, respirations et textures vocales déformées." data-en="Growls, breaths and twisted vocal textures.">Grondements, respirations et textures vocales déformées.</p>
+        <p class="sbpack-infos"><span data-fr="10 sons" data-en="10 sounds">10 sons</span><span>WAV 24-bit</span><span data-fr="Libre de droits" data-en="Royalty free">Libre de droits</span></p>
+        <span class="sbpack-btn" data-fr="Bientôt disponible" data-en="Coming soon">Bientôt disponible</span>
+      </article>
+      <article class="sbpack" id="sb-shutter" style="--c:#A92BFF" data-cat="audio" data-soft="premiere ae resolve fcp daw" data-fmt="wav">
+        <model-viewer class="sbpack-3d" src="assets/packs/SB-SHUTTER/SB-SHUTTER.glb" poster="assets/packs/SB-SHUTTER/poster.webp"
+          alt="Disquette 3D du pack de bruitages SHUTTER" loading="lazy" reveal="auto"
+          camera-controls disable-zoom disable-pan touch-action="pan-y"
+          auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg"
+          camera-orbit="-30deg 80deg 105%" environment-image="neutral"
+          shadow-intensity="1" shadow-softness="1" interaction-prompt="none"></model-viewer>
+        <div class="sbpack-serie">CAMERA</div>
+        <h3>SHUTTER</h3>
+        <p class="sbpack-accroche" data-fr="Déclencheurs d'appareil photo : secs, reverb et delay." data-en="Camera shutter clicks: dry, reverb and delay.">Déclencheurs d'appareil photo : secs, reverb et delay.</p>
+        <p class="sbpack-infos"><span data-fr="19 sons" data-en="19 sounds">19 sons</span><span>WAV 24-bit</span><span data-fr="Libre de droits" data-en="Royalty free">Libre de droits</span></p>
+        <span class="sbpack-btn" data-fr="Bientôt disponible" data-en="Coming soon">Bientôt disponible</span>
+      </article>
+      <article class="sbpack" id="sb-whoosh" style="--c:#A92BFF" data-cat="audio" data-soft="premiere ae resolve fcp daw" data-fmt="wav">
+        <model-viewer class="sbpack-3d" src="assets/packs/SB-WHOOSH/SB-WHOOSH.glb" poster="assets/packs/SB-WHOOSH/poster.webp"
+          alt="Disquette 3D du pack de bruitages WHOOSH" loading="lazy" reveal="auto"
+          camera-controls disable-zoom disable-pan touch-action="pan-y"
+          auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg"
+          camera-orbit="-30deg 80deg 105%" environment-image="neutral"
+          shadow-intensity="1" shadow-softness="1" interaction-prompt="none"></model-viewer>
+        <div class="sbpack-serie">CINEMATIC</div>
+        <h3>WHOOSH</h3>
+        <p class="sbpack-accroche" data-fr="Whooshs cinématiques pour transitions et titres." data-en="Cinematic whooshes for transitions and titles.">Whooshs cinématiques pour transitions et titres.</p>
+        <p class="sbpack-infos"><span data-fr="10 sons" data-en="10 sounds">10 sons</span><span>WAV 24-bit</span><span data-fr="Libre de droits" data-en="Royalty free">Libre de droits</span></p>
+        <span class="sbpack-btn" data-fr="Bientôt disponible" data-en="Coming soon">Bientôt disponible</span>
+      </article>
+    </div>
     <script>
-    (function(){var els=document.querySelectorAll('.feat');if(!els.length)return;var done=false;function load(){if(done)return;done=true;var s=document.createElement('script');s.type='module';s.src='assets/vendor/model-viewer-4.0.0.min.js';document.head.appendChild(s);}
+    (function(){var els=document.querySelectorAll('.sbpack');if(!els.length)return;var done=false;function load(){if(done)return;done=true;var s=document.createElement('script');s.type='module';s.src='assets/vendor/model-viewer-4.0.0.min.js';document.head.appendChild(s);}
     if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){load();io.disconnect();}},{rootMargin:'300px'});[].forEach.call(els,function(el){io.observe(el)});}else load();})();
     </script>
 
@@ -570,7 +636,7 @@
     var chipsEl = document.getElementById('fltChips'), addBtn = document.getElementById('fltAdd'),
         clearBtn = document.getElementById('fltClear'), countEl = document.getElementById('fltCount'),
         none = document.getElementById('flt-none');
-    var items = [].slice.call(document.querySelectorAll('.pack, .feat'));
+    var items = [].slice.call(document.querySelectorAll('.pack, .feat, .sbpack'));
     function lang(){ return document.documentElement.lang === 'en' ? 'en' : 'fr'; }
     function L(fr, en){ return lang() === 'en' ? en : fr; }
     function norm(t){ return (t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
