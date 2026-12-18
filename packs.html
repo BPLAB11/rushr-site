@@ -71,7 +71,7 @@
   section{padding:40px 0 64px}
 
   /* PACK GRID */
-  /* Pack en vedette (disquette 3D dans son socle) */
+  /* Pack en vedette (disquette 3D) */
   .feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;margin:0 0 34px;padding:26px;border:1px solid rgba(169,43,255,.35);border-radius:22px;background:radial-gradient(120% 90% at 0% 50%,rgba(169,43,255,.16),transparent 60%),rgba(255,255,255,.02)}
   .feat-3d{position:relative;aspect-ratio:4/5;max-height:520px;width:100%}
   .feat-3d::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(169,43,255,.35),transparent);filter:blur(10px);pointer-events:none}
@@ -302,11 +302,11 @@
       <button type="button" class="flt-btn flt-clear" id="fltClear" hidden><span data-fr="Effacer" data-en="Clear">Effacer</span></button>
       <span class="flt-count" id="fltCount" aria-live="polite"></span>
     </div>
-    <!-- Pack en vedette : SB SHUTTER (disquette 3D dans son socle) -->
+    <!-- Pack en vedette : SB SHUTTER (disquette 3D) -->
     <article class="feat" id="sb-shutter" data-cat="audio" data-soft="premiere ae resolve fcp daw" data-fmt="wav" aria-labelledby="sb-shutter-title">
       <div class="feat-3d">
-        <model-viewer src="assets/packs/sb-shutter.glb?v=2"
-          alt="Disquette 3D du pack de bruitages SB SHUTTER V1, enfichée dans son socle"
+        <model-viewer src="assets/packs/sb-shutter.glb?v=3"
+          alt="Disquette 3D du pack de bruitages SB SHUTTER V1"
           loading="lazy" camera-controls disable-zoom disable-pan touch-action="pan-y"
           auto-rotate auto-rotate-delay="2000" rotation-per-second="20deg"
           camera-orbit="-30deg 80deg 105%" environment-image="neutral" exposure="1"
@@ -327,11 +327,11 @@
         <span class="btn btn-ghost" style="opacity:.6;pointer-events:none" data-fr="Bientôt disponible" data-en="Coming soon">Bientôt disponible</span>
       </div>
     </article>
-    <!-- Pack en vedette : SB WHOOSH (disquette 3D dans son socle) -->
+    <!-- Pack en vedette : SB WHOOSH (disquette 3D) -->
     <article class="feat feat-rev" id="sb-whoosh" data-cat="audio" data-soft="premiere ae resolve fcp daw" data-fmt="wav" aria-labelledby="sb-whoosh-title">
       <div class="feat-3d">
-        <model-viewer src="assets/packs/sb-whoosh.glb?v=2"
-          alt="Disquette 3D du pack de bruitages SB WHOOSH V1, enfichée dans son socle"
+        <model-viewer src="assets/packs/sb-whoosh.glb?v=3"
+          alt="Disquette 3D du pack de bruitages SB WHOOSH V1"
           loading="lazy" camera-controls disable-zoom disable-pan touch-action="pan-y"
           auto-rotate auto-rotate-delay="2000" rotation-per-second="20deg"
           camera-orbit="30deg 80deg 105%" environment-image="neutral" exposure="1"
