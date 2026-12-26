@@ -2,7 +2,7 @@
 sound-soundbox2.py ev.json sortie.wav [musique.mp3 début] ; avec WAVE=1, écrit aussi soundbox2-wave.js (formes d'onde affichées à l'écran)."""
 import sys, os, json, wave, subprocess
 import numpy as np
-ev = json.load(open(sys.argv[1])); SR = 48000; D = 25; n = SR*D; B = ev['b']
+ev = json.load(open(sys.argv[1])); SR = 48000; D = 27; n = SR*D; B = ev['b']
 rng = np.random.default_rng(5); fx = np.zeros((n, 2))
 def put(t, x, g=1, pan=0):
     i = int(t*SR); x = x if x.ndim == 2 else np.stack([x*min(1, 1-pan), x*min(1, 1+pan)], 1); m = min(len(x), n-i); fx[i:i+m] += x[:m]*g
@@ -69,8 +69,11 @@ for i, (x, g) in enumerate(zip((thun, fw, gun, crowd, comp, eng_s, kn, mm, shut,
 # installation
 put(ev['s3']+.1, whoosh(ev['p']-ev['s3']-.1, ev['p']-ev['s3']-.12, 200, 5000, 2.2, .02), .6); put(ev['p'], clac2, 1.6); put(ev['p'], boom(), 1); put(ev['p']+2*B, beep(988, .25), .6); put(ev['p']+2*B+.08, beep(1480, .4), .6)
 for i in range(6): put(ev['p']+3*B+i*B/2, tick(), .8, i/6-.4)
+# dossiers importés
+put(ev['p']+4*B, boom(), .6); put(ev['p']+4.2*B, whoosh(ev['imp']-ev['p']-4.2*B, .6, 250, 4000, 1.6, .12), .45); put(ev['imp'], boom(), .8); put(ev['imp'], key(), 1)
+for i in range(3): put(ev['imp']+(1+i)*B/2, clac2, .9, (i-1)*.4)
 # édition
-put(ev['s4'], boom(), .7); put(ev['p']+7.5*B, key(), 1.2); put(ev['p']+7.5*B, cine[int(.2*SR):int(.7*SR)], .4); put(ev['p']+8.3*B, tick(), 1.2); put(ev['p']+9*B, shut, 1); put(ev['p']+10*B, key(), .9)
+put(ev['s4'], boom(), .7); put(ev['p']+11.5*B, key(), 1.2); put(ev['p']+11.5*B, cine[int(.2*SR):int(.7*SR)], .4); put(ev['p']+12.3*B, tick(), 1.2); put(ev['p']+13*B, shut, 1); put(ev['p']+14*B, key(), .9)
 dry = {'thun': thun, 'eng': eng, 'cine': verb(cine, 1.2, .8), 'imp': verb(imp, 1.4, .8)}
 for k, x in ev['clips']: put(x, dry[k], {'eng': .75, 'thun': .9, 'cine': 1, 'imp': 1.1}[k])
 put(ev['play'], tick(), 1)
