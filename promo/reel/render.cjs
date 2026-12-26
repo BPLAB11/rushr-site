@@ -1,9 +1,9 @@
 // Rendu du réel : node promo/reel/render.cjs [musique.mp3] [début de l'extrait en s]
 // Sort deux fichiers dans promo/clips : avec musique, et bruitages seuls (musique à ajouter dans Instagram).
-// Story d'annonce : même commande, avec PAGE=story devant et un début à 24.78.
+// Story d'annonce : même commande, avec PAGE=story ou PAGE=story2 devant et un début à 24.78.
 // 30 i/s, 4 sous-images moyennées = flou de mouvement. Requis : playwright, ffmpeg, python3 + numpy.
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),os=require('os'),{execFileSync:x,spawn}=require('child_process');
-const FPS=30,SUB=4,PAGE=process.env.PAGE||'reel',DUR=PAGE=='story'?12:25,W=4,dir=path.join(__dirname,'../clips'),[mus,deb='18']=process.argv.slice(2);
+const FPS=30,SUB=4,PAGE=process.env.PAGE||'reel',DUR=PAGE.startsWith('story')?12:25,W=4,dir=path.join(__dirname,'../clips'),[mus,deb='18']=process.argv.slice(2);
 (async()=>{const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'reel-')),n=FPS*DUR,b=await chromium.launch({args:['--allow-file-access-from-files']});
 fs.mkdirSync(dir,{recursive:true});let ev,next=0;const C=10;
 await Promise.all([...Array(W).keys()].map(async w=>{const p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+path.join(__dirname,PAGE+'.html'));
@@ -17,7 +17,7 @@ await Promise.all([...Array(W).keys()].map(async w=>{const p=await b.newPage({vi
   ff.stdin.end();await done}}));
 await b.close();fs.writeFileSync(tmp+'/ev.json',JSON.stringify(ev));fs.writeFileSync(tmp+'/l.txt',[...Array(C).keys()].map(i=>`file '${i}.mp4'`).join('\n'));
 x('ffmpeg',['-y','-v','error','-f','concat','-i',tmp+'/l.txt','-c:v','libx264','-crf','17','-preset','medium','-profile:v','high','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',tmp+'/v.mp4'],{stdio:'inherit'});
-const mux=(out,args,af)=>{x('python3',[path.join(__dirname,PAGE=='story'?'sound-story.py':'sound.py'),tmp+'/ev.json',tmp+'/a.wav',...args],{stdio:'inherit'});
+const mux=(out,args,af)=>{x('python3',[path.join(__dirname,PAGE=='reel'?'sound.py':`sound-${PAGE}.py`),tmp+'/ev.json',tmp+'/a.wav',...args],{stdio:'inherit'});
  x('ffmpeg',['-y','-v','error','-i',tmp+'/v.mp4','-i',tmp+'/a.wav','-map','0:v','-map','1:a','-c:v','copy','-af',af,'-ar','48000','-c:a','aac','-b:a','256k','-movflags','+faststart',path.join(dir,out)],{stdio:'inherit'});console.log(path.join(dir,out))};
 if(mus)mux(`rushr-05-${PAGE}-musique.mp4`,[path.resolve(mus),deb],'alimiter=limit=0.8:level=false');
 mux(`rushr-05-${PAGE}-bruitages-seuls.mp4`,[],'alimiter=limit=0.8:level=false')})();

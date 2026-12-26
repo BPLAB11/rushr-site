@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Rushr — Story d'annonce, version « Export à 99 % »</title>
+<!-- Story 1080x1920, 12 s. Ne montre rien du réel. window.seek(t) dessine l'image à t secondes. -->
+<style>
+@font-face{font-family:Inter;font-weight:100 900;src:url(../../assets/fonts/inter-latin.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#F1F1EF;font-family:Inter,sans-serif;color:#0a0a0a}
+.a{position:absolute}.s{position:absolute;inset:0;overflow:hidden}.h{font-weight:800;letter-spacing:-.045em;line-height:.98;white-space:nowrap;word-spacing:.06em}.o{color:#FF6A00}
+.r{position:absolute;left:0;white-space:nowrap;font-weight:800;font-size:362px;line-height:384px;letter-spacing:-.05em}
+</style></head><body>
+<div class="s" id="s1"><div class="a" id="fill" style="left:0;bottom:0;width:1080px;background:#FF6A00"></div>
+<div class="a h" style="left:64px;top:270px;font-size:104px">Export en cours</div>
+<div class="a h" id="num" style="left:46px;top:560px;font-size:620px;font-variant-numeric:tabular-nums"></div>
+<div class="a" style="left:70px;top:1210px;font-size:60px;font-weight:600;letter-spacing:-.02em">Temps restant</div>
+<div class="a h" id="left" style="left:68px;top:1290px;font-size:104px"></div></div>
+<div class="s" id="s2" style="background:#FF6A00"></div>
+<div class="s" id="s3" style="background:#070707;color:#F5F5F5"><div class="a h" id="n1" style="left:58px;top:560px;font-size:222px">Nouveau</div><div class="a h o" id="n2" style="left:50px;top:770px;font-size:440px">réel.</div></div>
+<div class="s" id="s4"><div class="a h" id="p1" style="left:64px;top:600px;font-size:250px">Et sans</div><div class="a h o" id="p2" style="left:64px;top:850px;font-size:250px">planter.</div></div>
+<div class="s" id="s5" style="background:#FF6A00"><svg id="ar" class="a" style="left:76px;top:240px" width="190" height="300" viewBox="0 0 150 236" fill="none" stroke="#0a0a0a" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><path d="M75 220V20M18 78L75 18l57 60"/></svg>
+<div class="a h" id="f1" style="left:62px;top:620px;font-size:300px">Fonce</div><div class="a h" id="f2" style="left:62px;top:900px;font-size:300px">le voir.</div>
+<div class="a" id="f3" style="left:70px;top:1250px;font-size:56px;font-weight:700;letter-spacing:-.02em;line-height:1.25">Il est sur le profil.<br>Touche le nom du compte, en haut.</div><div class="a h" id="f4" style="left:68px;top:1470px;font-size:92px">RUSHR</div></div>
+<script>
+const $=q=>document.querySelector(q),cl=x=>Math.max(0,Math.min(1,x)),mix=(a,b,p)=>a+(b-a)*p,out=x=>1-Math.pow(1-cl(x),4);
+const word=(q,t,a,d=.25,dy=120)=>{const p=out((t-a)/d),e=$(q).style;e.opacity=t>=a?1:0;e.transform=`translateY(${(1-p)*dy}px)`};
+/* extrait pris à 24,78 s : drop à 4,5 s, puis caisses claires à 5,40 / 7,21 / 9,01 */
+const B=60/133.16,DROP=4.5,C1=DROP+2*B,C2=DROP+6*B,C3=DROP+10*B;
+/* progression par à-coups, comme un vrai export */
+const PR=[[0,4],[.3,17],[.55,19],[.8,38],[1.15,41],[1.4,41],[1.65,66],[1.95,70],[2.2,88],[2.5,92],[2.75,98],[3,99]];
+const prog=t=>{for(let i=PR.length-1;i>=0;i--)if(t>=PR[i][0]){const n=PR[i+1];return n?mix(PR[i][1],n[1],out((t-PR[i][0])/(n[0]-PR[i][0]))):99}};
+const TL=[[0,'2 minutes'],[.8,'5 minutes'],[1.4,'3 heures'],[1.95,'12 secondes'],[3,'1 seconde'],[3.75,'1 seconde…']];
+$('#s2').innerHTML=[0,1,2,3,4].map(i=>`<div class="r" style="top:${i*384}px">${'100 % '.repeat(5)}</div>`).join('');const RW=[...document.querySelectorAll('.r')];
+window.DUR=12;window.EV={drop:DROP,c1:C1,c2:C2,c3:C3,b:B,steps:PR.map(p=>p[0]),jit:[3.3,3.75,4.1]};
+window.seek=t=>{t+=1e-6;const sh=(q,v)=>$(q).style.display=v?'block':'none';
+ sh('#s1',t<DROP);sh('#s2',t>=DROP&&t<C1);sh('#s3',t>=C1&&t<C2);sh('#s4',t>=C2&&t<C3);sh('#s5',t>=C3);
+ if(t<DROP){const p=prog(t);$('#fill').style.height=p/100*1920+'px';$('#num').innerHTML=Math.floor(p+.001)+'<span style="font-size:230px;margin-left:24px;letter-spacing:0">%</span>';$('#left').textContent=TL.filter(x=>x[0]<=t).pop()[1];
+  /* à 99 %, le chiffre tressaute puis se fige */
+  let j=0;EV.jit.forEach(x=>{const u=t-x;if(u>=0&&u<.22)j=Math.sin(u*110)*16*(1-u/.22)});$('#num').style.transform=`translateX(${j}px)`}
+ else if(t<C1){const u=t-DROP,z=1+.35*(1-out(u/.3));$('#s2').style.transform=`scale(${z})`;RW.forEach((e,i)=>{e.style.transform=`translateX(${i==2?40:-900+(i%2?1:-1)*(u*520)+(i%2?0:260)}px)`;e.style.color=i==2?'#fff':'#0a0a0a'})}
+ word('#n1',t,C1);word('#n2',t,C1,.32,240);word('#p1',t,C2);word('#p2',t,C2+B);word('#f1',t,C3);word('#f2',t,C3+B/2);word('#f3',t,C3+2*B,.3,40);word('#f4',t,C3+2*B,.3,40);
+ $('#ar').style.transform=`translateY(${t>=C3?Math.abs(Math.sin((t-C3)/B*Math.PI))*-28+(1-out((t-C3)/.3))*200:0}px)`;
+};
+seek(0);if(!navigator.webdriver){const z=performance.now();(function f(){seek(((performance.now()-z)/1000)%DUR);requestAnimationFrame(f)})()}
+</script></body></html>
