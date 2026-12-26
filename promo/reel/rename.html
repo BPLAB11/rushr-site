@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>RENAME — Réel « Un par un ? »</title>
+<!-- Réel 1080x1920, 22 s. window.seek(t) dessine l'image à t secondes. Actions et exemples : ceux de la démo de rename.html. -->
+<style>
+@font-face{font-family:Inter;font-weight:100 900;src:url(../../assets/fonts/inter-latin.woff2) format('woff2')}
+@font-face{font-family:JBM;font-weight:100 800;src:url(../../assets/fonts/jetbrains-mono-latin.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#0B0B0D;font-family:Inter,sans-serif;color:#F5F5F7}
+.a{position:absolute}.s{position:absolute;inset:0;overflow:hidden;background:#0B0B0D}
+.h{font-weight:800;letter-spacing:-.045em;line-height:1;white-space:nowrap}.m{font-family:JBM,monospace;font-weight:700;letter-spacing:-.02em;white-space:pre}
+.n{position:absolute;font-size:43px;line-height:62px;width:500px}
+.slab{position:absolute;left:0;width:1080px;background:#D10202;padding:44px 64px 52px}
+.lab{font-size:32px;font-weight:600;color:#A6A6AE}.fld{height:92px;border-radius:20px;background:#0B0B0E;border:3px solid #3a3a40;font-size:42px;padding:16px 24px;margin-top:12px;width:430px}
+.chip{border:2px solid #3a3a40;border-radius:16px;padding:12px 22px;font-size:32px;font-weight:600;color:#A6A6AE}.chip.on{background:#D10202;border-color:#D10202;color:#fff}
+.row{position:absolute;left:0;width:960px;height:78px;border-top:2px solid #222227;font-size:33px;line-height:76px}
+.row .p{position:absolute;left:36px;color:#A6A6AE}.row .q{position:absolute;left:470px}.row b,.r{color:#FF5A55}
+</style></head><body>
+<div class="s" id="s1"><div class="a" id="hk" style="left:0;top:560px;width:1080px;background:#D10202;height:250px"></div><div class="a m" id="h1" style="left:58px;top:600px;font-size:132px;font-weight:800">IMG_4821.MP4</div><div class="a h" id="h2" style="left:58px;top:860px;font-size:172px">C’est quoi ?</div></div>
+<div class="s" id="s2"><div id="wall"></div><div class="slab" id="sl" style="top:560px"><div class="h" id="l1" style="font-size:180px"></div></div></div>
+<div class="s" id="s3"><div class="a h" id="t3" style="left:64px;top:262px;font-size:180px">RENAME</div>
+<div class="a" id="w" style="left:60px;top:500px;width:960px;height:1040px;border-radius:36px;background:#141418;border:2px solid #34343a;overflow:hidden">
+<div class="a" style="left:36px;top:34px;display:flex;gap:14px"><div class="chip on">Remplacer</div><div class="chip">Enlever</div><div class="chip">Ajouter</div><div class="chip">Numéroter</div></div>
+<div class="a" style="left:36px;top:142px"><div class="lab">Rechercher</div><div class="fld m" id="f1"></div></div><div class="a" style="left:494px;top:142px"><div class="lab">Remplacer par</div><div class="fld m" id="f2"></div></div>
+<div class="a lab" style="left:36px;top:316px">Nom actuel</div><div class="a lab" style="left:470px;top:316px">Nouveau nom</div><div class="a" id="rows" style="left:0;top:376px"></div>
+<div class="a" id="bt" style="left:36px;top:878px;width:888px;height:126px;border-radius:26px;background:#D10202;font-size:50px;font-weight:700;display:flex;align-items:center;justify-content:center"></div>
+<svg id="cu" class="a" width="104" height="104" viewBox="0 0 24 24"><path d="M5 2l14 11-6.5.8L16 21l-3 1.300-3.400-7.200L5 19z" fill="#fff" stroke="#000" stroke-width="1.300" stroke-linejoin="round"/></svg></div></div>
+<div class="s" id="s4"><div class="a m" id="an" style="left:66px;top:290px;font-size:64px;font-weight:800"></div><div class="a h" id="ac" style="left:60px;top:560px"></div><div class="a m" id="ol" style="left:66px;top:880px;opacity:.72"></div><div class="a m" id="nw" style="left:66px;top:1010px;font-weight:800"></div></div>
+<div class="s" id="s5"><div class="a h" id="v1" style="left:62px;top:480px;font-size:200px;line-height:1.02">Tu vois<br>avant.</div><div class="a h" id="v2" style="left:62px;top:950px;font-size:188px;line-height:1.02;color:#FF5A55">Tu annules<br>après.</div></div>
+<div class="s" id="s6"><img class="a" id="lg" src="../../assets/rename-favicon-512.png" style="left:380px;top:280px;width:320px"><div class="a h" id="c1" style="left:0;width:1080px;text-align:center;top:650px;font-size:216px">RENAME</div>
+<div class="a" id="c2" style="left:80px;top:930px;width:920px;height:170px;border-radius:44px;background:#D10202;display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:98px;word-spacing:.05em">Bientôt disponible</span></div>
+<div class="a" id="c3" style="left:0;width:1080px;text-align:center;top:1160px;font-size:52px;font-weight:700;line-height:1.35;letter-spacing:-.02em">Abonne-toi pour ne pas rater la sortie.</div>
+<div class="a" id="c4" style="left:0;width:1080px;text-align:center;top:1290px;font-size:40px;font-weight:500;line-height:1.5;color:#B4B4BC">Gratuit jusqu’à 5 fichiers par lot · Windows<br><b style="color:#fff">thebackpacklab.com/rename</b></div></div>
+<script>
+const $=q=>document.querySelector(q),cl=x=>Math.max(0,Math.min(1,x)),mix=(a,b,p)=>a+(b-a)*p,out=x=>1-Math.pow(1-cl(x),4),pop=x=>{x=cl(x);const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const word=(q,t,a,d=.26,dy=100)=>{const p=out((t-a)/d),e=$(q).style;e.opacity=t>=a?1:0;e.transform=`translateY(${(1-p)*dy}px)`};
+/* extrait pris à 22 s : drop à 7,28 s, puis caisse claire tous les 4 temps à partir du 2e temps */
+const B=60/133.16,D=7.28,C=i=>D+(2+4*i)*B,X=C(1),V=C(4),E=C(5);
+const TA=1.82,TB=2.72,TW=3.62,N=248,nm=i=>'IMG_'+(4821+i)+'.MP4',nn=i=>'Marseille_'+(4821+i)+'.MP4';
+const typ=(s,t,a,d)=>s.slice(0,Math.floor(cl((t-a)/d)*s.length+1e-6));
+$('#wall').innerHTML=Array.from({length:62},(_,i)=>`<div class="n m" style="left:${i%2?566:50}px;top:${10+(i>>1)*62}px"></div>`).join('');const NW=[...document.querySelectorAll('.n')];
+$('#rows').innerHTML=Array.from({length:6},()=>'<div class="row m"><span class="p"></span><span class="q"></span></div>').join('');const RW=[...document.querySelectorAll('.row')];
+const AC=[['Remplacer','IMG_4821.MP4','<b>Marseille_</b>4821.MP4'],['Enlever','IMG_4823<b> (1)</b>.MP4','IMG_4823.MP4'],['Ajouter','IMG_4821.MP4','<b>Marseille_</b>IMG_4821.MP4'],['Numéroter','Marseille.MP4','Marseille<b>_01</b>.MP4'],['Majuscules','INTERVIEW_MARIE.MP4','<b>Interview Marie</b>.MP4'],['Nouveau nom','IMG_4821.MP4','<b>Vacances 2026-08-14 01</b>.MP4']];
+window.DUR=22;window.EV={ta:TA,tb:TB,tw:TW,type:[...Array(4).keys()].map(i=>4.1+i*.1).concat([...Array(10).keys()].map(i=>4.85+i*.105)),drop:D,c0:C(0),x:X,v:V,e:E,b:B};
+window.seek=t=>{t+=1e-6;const sh=(q,v)=>$(q).style.display=v?'block':'none';
+ const w2=(t>=TA&&t<TW)||(t>=D&&t<X);sh('#s1',t<TA);sh('#s2',w2);sh('#s3',t>=TW&&t<D);sh('#s4',t>=X&&t<V);sh('#s5',t>=V&&t<E);sh('#s6',t>=E);
+ if(t<TA){word('#h2',t,.9,.25);if(t<.9)$('#h2').style.opacity=1,$('#h2').style.transform='none';const u=t-.9,j=u>0&&u<.2?Math.sin(u*100)*14*(1-u/.2):0;$('#h1').style.transform=`translateX(${j}px)`}
+ if(w2){const dr=t>=D,L=$('#l1');
+  NW.forEach((e,i)=>{if(!dr){e.textContent=nm(i);e.style.opacity=t>=TA+i*.022?1:0;e.style.color='#6c6c75';e.style.transform='none'}
+   else{const y=(i>>1)*62,d=Math.abs(y-1450)/1450*.42+(i%2)*.03,u=t-D-d,p=out(u/.2);e.innerHTML=u>0?'<span class="r">Marseille_</span>'+(4821+i)+'.MP4':nm(i);e.style.color=u>0?'#F5F5F7':'#6c6c75';e.style.opacity=1;e.style.transform=u>0?`translateX(${(1-p)*60}px)`:'none'}});
+  L.innerHTML=dr?(t<C(0)?'Un clic.':'<span style="font-size:130px">Tous renommés.</span>'):(t<TB?'Un par un ?':'Non merci.');
+  const a=dr?(t<C(0)?D:C(0)):(t<TB?TA+.12:TB),p=out((t-a)/.25);$('#sl').style.opacity=t>=a?1:0;L.style.transform=`translateY(${(1-p)*80}px)`;$('#sl').style.transform=`scaleY(${mix(.6,1,p)})`}
+ if(t>=TW&&t<D){word('#t3',t,TW,.3);$('#w').style.transform=`translateY(${(1-out((t-TW)/.4))*1300}px)`;
+  const f=typ('IMG_',t,4.1,.42),g=typ('Marseille_',t,4.85,1.08),ca=Math.floor(t*3.2)%2?'':'<span style="color:#FF5A55">|</span>',c1=t>=4&&t<4.75,c2=t>=4.75&&t<6.15;
+  $('#f1').innerHTML=f+(c1?ca:'');$('#f2').innerHTML=g+(c2?ca:'');$('#f1').style.borderColor=c1?'#FF5A55':'#3a3a40';$('#f2').style.borderColor=c2?'#FF5A55':'#3a3a40';
+  const on=f=='IMG_'&&g;RW.forEach((r,i)=>{r.style.top=i*78+'px';r.children[0].textContent=nm(i);r.children[1].innerHTML=on?'<b>'+g+'</b>'+(4821+i)+'.MP4':nm(i);r.children[1].style.color=on?'#F5F5F7':'#6c6c75'});
+  $('#bt').textContent=on?'Renommer '+N+' éléments':'Aucun nom ne change';$('#bt').style.background=on?'#D10202':'#2a2a2f';$('#bt').style.color=on?'#fff':'#A6A6AE';
+  const m=out((t-6.15)/.7),dn=cl((t-D+.09)/.08);$('#cu').style.left=mix(980,610,m)+'px';$('#cu').style.top=mix(1080,928,m)+'px';$('#cu').style.transform=`scale(${1-dn*.22})`;$('#bt').style.transform=`scale(${1-dn*.035})`}
+ if(t>=X&&t<V){const i=Math.min(5,Math.floor((t-X)/(2*B)+1e-4)),a=X+i*2*B,k=AC[i],red=i%2==0,len=x=>x.replace(/<[^>]*>/g,'').length,fs=x=>Math.min(112,960/(len(x)*.585));
+  $('#s4').style.background=red?'#D10202':'#0B0B0D';$('#an').textContent=(i+1)+'/6';$('#ac').textContent=k[0];$('#ac').style.fontSize=[186,240,240,186,176,144][i]+'px';
+  const hl=red?'#FFC9C7':'#FF5A55';$('#ol').innerHTML=k[1].replace('<b>',`<b style="color:${hl};text-decoration:line-through">`);$('#ol').style.fontSize=fs(k[1])*.72+'px';
+  $('#nw').innerHTML=k[2].replace('<b>',`<b style="color:${red?'#fff':'#FF5A55'}">`);$('#nw').style.color=red?'#FFB3AF':'#F5F5F7';$('#nw').style.fontSize=fs(k[2])+'px';
+  word('#ac',t,a,.22,150);word('#ol',t,a,.2,50);const p=out((t-a-B/2)/.22);$('#nw').style.opacity=t>=a+B/2?1:0;$('#nw').style.transform=`translateX(${(1-p)*160}px)`}
+ word('#v1',t,V);word('#v2',t,V+2*B);
+ if(t>=E){$('#lg').style.transform=`scale(${mix(.4,1,pop((t-E)/.4))})`;word('#c1',t,E+B/2);const a=E+2*B,pu=t>a+2*B?Math.max(0,1-((t-a)%(2*B))/.3)*.035:0;$('#c2').style.opacity=t>=a?1:0;$('#c2').style.transform=`scale(${mix(.7,1,pop((t-a)/.32))+pu})`;word('#c3',t,E+4*B,.3,40);word('#c4',t,E+4*B,.3,40)}
+};
+seek(0);if(!navigator.webdriver){const z=performance.now();(function f(){seek(((performance.now()-z)/1000)%DUR);requestAnimationFrame(f)})()}
+</script></body></html>
