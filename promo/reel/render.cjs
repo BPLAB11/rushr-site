@@ -4,7 +4,7 @@
 // Réel SoundBox : PAGE=soundbox, début à 11.78 ; PAGE=soundbox2, début à 20.73.
 // 30 i/s, 4 sous-images moyennées = flou de mouvement. Requis : playwright, ffmpeg, python3 + numpy.
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),os=require('os'),{execFileSync:x,spawn}=require('child_process');
-const FPS=30,SUB=4,PAGE=process.env.PAGE||'reel',DUR=PAGE=='rename'?22:PAGE=='rename2'?25:PAGE.startsWith('story')?12:25,OUT=PAGE=='soundbox'?'soundbox-01-reel':PAGE=='soundbox2'?'soundbox-02-reel':PAGE.startsWith('rename')?(PAGE=='rename'?'rename-01-reel':'rename-02-reel'):'rushr-05-'+PAGE,W=4,dir=path.join(__dirname,'../clips'),[mus,deb='18']=process.argv.slice(2);
+const FPS=30,SUB=4,PAGE=process.env.PAGE||'reel',DUR=PAGE=='rename'?22:PAGE=='rename2'?25:PAGE.startsWith('story')?12:25,OUT=PAGE=='soundbox'?'soundbox-01-reel':PAGE=='soundbox2'?'soundbox-02-reel-v2':PAGE.startsWith('rename')?(PAGE=='rename'?'rename-01-reel':'rename-02-reel'):'rushr-05-'+PAGE,W=4,dir=path.join(__dirname,'../clips'),[mus,deb='18']=process.argv.slice(2);
 (async()=>{const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'reel-')),n=FPS*DUR,b=await chromium.launch({args:['--allow-file-access-from-files']});
 fs.mkdirSync(dir,{recursive:true});let ev,next=0;const C=10;
 await Promise.all([...Array(W).keys()].map(async w=>{const p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+path.join(__dirname,PAGE+'.html'));

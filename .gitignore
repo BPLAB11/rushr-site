@@ -9,3 +9,6 @@ node_modules/
 
 # clips video de promotion (lourds, regenerables avec promo/make-clips.sh)
 promo/clips/
+
+# visuels des packs pas encore annonces (depot public)
+promo/reel/disks-bientot/

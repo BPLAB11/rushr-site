@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><title>SoundBox — Réel « Tes sons sont sur disquette »</title>
+<html lang="fr"><head><meta charset="utf-8"><title>SoundBox — Réel « Chaque pack a sa disquette »</title>
 <!-- Réel 1080x1920, 25 s, avec le son. window.seek(t) dessine l'image à t secondes ; seek(-1) dessine la couverture.
      Fenêtres reconstruites d'après les .axaml de SoundBox (Sound Banks, Édition, Atelier à nodes), recomposées pour le format vertical.
-     Disquettes : vues de face des modèles 3D assets/packs/*.glb. Formes d'onde : soundbox2-wave.js, calculé par sound-soundbox2.py. -->
+     Disquettes : prochains packs, vues de face du modèle 3D ; images dans disks-bientot/, hors dépôt. Formes d'onde : soundbox2-wave.js, calculé par sound-soundbox2.py. -->
 <style>
 @font-face{font-family:Inter;font-weight:100 900;src:url(../../assets/fonts/inter-latin.woff2) format('woff2')}
 @font-face{font-family:JBM;font-weight:100 800;src:url(../../assets/fonts/jetbrains-mono-latin.woff2) format('woff2')}
@@ -19,8 +19,8 @@ svg.i{display:block;fill:currentColor}
 .br{position:absolute;border-radius:3px}.silk{font-size:19px;font-weight:600;letter-spacing:.12em;color:#A3A3B0;text-align:center;white-space:nowrap}.lcd{font-family:JBM,monospace;color:#D8A8FF;text-shadow:0 0 14px #9510DA}
 .nd{position:absolute;width:280px;height:200px;border-radius:16px;background:#26262D;border:2px solid #3A3A45;box-shadow:0 14px 40px rgba(0,0,0,.5)}.nd .t{height:54px;border-radius:14px 14px 0 0;padding:9px 20px;font-size:27px;font-weight:700;color:#fff}.pt{position:absolute;width:24px;height:24px;border-radius:50%;background:#C07BF5;border:4px solid #1E1E23}
 </style></head><body>
-<div class="s" id="s1" style="background:#960FDC;perspective:1600px"><div class="a h" style="left:62px;top:262px;font-size:168px"><div id="a1">Tes sons</div><div id="a2">sont sur</div><div id="a3" style="color:#0B0F14">disquette.</div></div><div id="hd"></div></div>
-<div class="s" id="s2" style="perspective:1700px"><div class="a h" id="b1" style="left:62px;top:262px;font-size:168px">Un univers</div><div class="a h" id="b2" style="left:62px;top:436px;font-size:128px">par disquette.</div><div id="pd"></div><div class="a h" id="pn" style="left:0;width:1080px;text-align:center;top:1480px;font-size:84px"></div></div>
+<div class="s" id="s1" style="background:#960FDC;perspective:1600px"><div class="a h" style="left:62px;top:270px;font-size:156px"><div id="a1">Chaque pack</div><div id="a2">a sa</div><div id="a3" style="color:#0B0F14">disquette.</div></div><div id="hd"></div></div>
+<div class="s" id="s2" style="perspective:1700px"><div class="a h" id="b1" style="left:62px;top:262px;font-size:168px">Un pack,</div><div class="a h" id="b2" style="left:62px;top:436px;font-size:168px">un univers.</div><div id="pd"></div><div class="a h" id="pn" style="left:0;width:1080px;text-align:center;top:1475px;font-size:88px"></div><div class="a" style="left:0;width:1080px;top:1575px;text-align:center;font-size:44px;font-weight:700">Bientôt disponible</div></div>
 <div class="s dk" id="s3" style="perspective:1700px"><div class="a h" id="c1" style="left:62px;top:240px;font-size:200px">Clac.</div><div class="a h l" id="c2" style="left:62px;top:440px;font-size:128px">C’est installé.</div>
 <div class="w" id="w3" style="top:620px;height:960px"><img class="a" src="../../assets/soundbox-logo.webp" style="left:34px;top:30px;width:290px"><div class="a" style="left:0;top:86px;width:980px;height:2px;background:#2E2E36"></div>
 <div class="a" style="left:34px;top:112px;font-size:50px;font-weight:700">Sound Banks</div><div class="a gh" id="ip" style="right:34px;top:114px"></div><div id="cd"></div>
@@ -28,7 +28,7 @@ svg.i{display:block;fill:currentColor}
 <div class="a" id="ov" style="inset:0;background:rgba(20,20,23,.86)"><div class="a" style="inset:34px;border:4px solid #9510DA;border-radius:26px;background:rgba(149,16,218,.12)"></div><div class="a" style="left:0;width:980px;top:740px;text-align:center;font-size:46px;font-weight:700">Déposez pour installer le pack</div></div></div><div id="fl"></div></div>
 <div class="s dk" id="s4"><div class="a h" id="e1" style="left:62px;top:310px;font-size:156px">Retouche-le.</div><div class="a h" id="e2" style="left:62px;top:240px;font-size:158px">Fabrique<br><span class="l">le tien.</span></div>
 <div class="w" id="w4" style="top:600px;height:980px">
-<div class="a" style="left:0;top:0;width:980px;height:116px;background:#18181C;border-bottom:2px solid #2E2E36"><div class="a sec" style="left:28px;top:18px">ÉDITION</div><div class="a" style="left:28px;top:50px;font-size:32px;font-weight:600">Alerte acide</div>
+<div class="a" style="left:0;top:0;width:980px;height:116px;background:#18181C;border-bottom:2px solid #2E2E36"><div class="a sec" style="left:28px;top:18px">ÉDITION</div><div class="a" style="left:28px;top:50px;font-size:32px;font-weight:600">Orage en ville</div>
 <div class="a" style="left:262px;top:28px;display:flex;background:#111114;border-radius:14px;padding:6px"><div class="a" id="mt" style="top:6px;height:48px;width:146px;border-radius:10px;background:#9510DA"></div><div style="position:relative;width:146px;text-align:center;font-size:27px;font-weight:600;line-height:48px">Timeline</div><div style="position:relative;width:126px;text-align:center;font-size:27px;font-weight:600;line-height:48px">Nodes</div></div>
 <div class="a" style="left:578px;top:22px;width:72px;height:72px;border-radius:50%;background:#9510DA;color:#fff"><svg class="i a" style="left:18px;top:18px" width="36" height="36" viewBox="0 0 24 24"><path id="pp"/></svg></div>
 <div class="a" style="right:26px;top:18px;width:264px;height:80px;border-radius:12px;border:2px solid #2E2638;background:linear-gradient(#0A0A0D,#14101A);text-align:center"><div class="lcd" id="tc" style="font-size:44px;line-height:76px;font-weight:600"></div></div></div>
@@ -46,23 +46,23 @@ const word=(q,t,a,d=.26,dy=100)=>{const p=out((t-a)/d),e=$(q).style;e.opacity=t>
 /* musique prise à 20,73 s : drop à 8,55 s, quand la disquette s'enfiche */
 const B=60/133.16,P=8.55,K=n=>P+n*B,S2=K(-12),S3=K(-2),S4=K(6),S5=K(18),S6=K(28),HIT=.42;
 const W=window.WV||{s:{}},sv=k=>W.s[k]||Array(48).fill(.4),ic=(n,z=26,c='')=>`<svg class="i" width="${z}" height="${z}" viewBox="0 0 24 24" ${c}><path d="${IC[n]}"/></svg>`;
-const PK=[['ACID','ACID & SLIME','#35E06F',0],['GEIGER','GEIGER & RADIATION','#2B2BE0',1],['ALARMS','ALARMS & SIRENS','#19CFE8',0],['GAS','GAS & SMOKE','#FF2FA8',0],['MUTANTS','MUTANTS & CREATURES','#FF4B1F',0],['CAMPFIRE','CAMPFIRE','#FFA51F',0],['AXE','AXE & WOOD','#8BC53F',0],['CAMPERVAN','CAMPER VAN','#F4D35E',0],['SHUTTER','SHUTTER','#960FDC',1],['WHOOSH','WHOOSH','#0B0F14',1]];
+const PK=[['THUNDER','THUNDER','#6E9BFF',0],['FIREWORKS','FIREWORKS','#FFC24A',0],['WATERGUN','WATER GUN','#FF6B1A',0],['CROWD','CROWD','#D45CF0',0],['COMPUTER','COMPUTER','#D92B2B',1],['ENGINE','ENGINE','#FFA23A',0],['KNIFE','KNIFE','#BFE3F7',0],['METALMORPH','METAL MORPH','#5FB3C9',0],['SHUTTER','SHUTTER','#E3C58A',0],['WHOOSH','WHOOSH','#960FDC',1]];
 /* disquette en volume : dos assombri + tranches + face */
-const disk=(n,z,id,k=9)=>`<div class="d3" id="${id}" style="width:${z}px;height:${z}px">`+Array.from({length:k},(_,i)=>`<img class="bk" src="disks/${n}.webp" style="transform:translateZ(${(i-k+1)*z*.1/k}px)">`).join('')+`<img src="disks/${n}.webp" style="transform:translateZ(${z*.012}px)"></div>`;
+const disk=(n,z,id,k=9)=>`<div class="d3" id="${id}" style="width:${z}px;height:${z}px">`+Array.from({length:k},(_,i)=>`<img class="bk" src="disks-bientot/${n}.webp" style="transform:translateZ(${(i-k+1)*z*.1/k}px)">`).join('')+`<img src="disks-bientot/${n}.webp" style="transform:translateZ(${z*.012}px)"></div>`;
 const put=(id,x,y,rx,ry,rz,s=1)=>{const e=$(id),z=parseFloat(e.style.width);e.style.left=x-z/2+'px';e.style.top=y-z/2+'px';e.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale3d(${s},${s},${s})`};
-$('#hd').innerHTML=disk('ACID',820,'h0',14).replace('</div>','<img src="disks/ACID-dos.webp" style="transform:translateZ(-80px) rotateY(180deg)"></div>');$('#pd').innerHTML=PK.map((p,i)=>disk(p[0],800,'p'+i,12)).join('');
-$('#ed').innerHTML=PK.map((p,i)=>disk(p[0],330,'q'+i,7)).join('');$('#fl').innerHTML=disk('ACID',620,'f0',12);
+$('#hd').innerHTML=disk('THUNDER',820,'h0',14).replace('</div>','<img src="disks-bientot/THUNDER-dos.webp" style="transform:translateZ(-80px) rotateY(180deg)"></div>');$('#pd').innerHTML=PK.map((p,i)=>disk(p[0],800,'p'+i,12)).join('');
+$('#ed').innerHTML=PK.map((p,i)=>disk(p[0],330,'q'+i,7)).join('');$('#fl').innerHTML=disk('THUNDER',620,'f0',12);
 const bars=(el,v,x,y,w,h,p,c1,c2,n=v.length)=>{const g=w/n;if(el.childElementCount!=n)el.innerHTML=Array(n).fill('<div class="br"></div>').join('');for(let i=0;i<n;i++){const s=el.children[i].style,a=Math.max(g*.5,(v[Math.floor(i*v.length/n)]||0)*h);s.left=x+i*g+'px';s.width=g*.62+'px';s.height=a+'px';s.top=y-a/2+'px';s.background=i/n<p?c1:c2}};
 /* Sound Banks */
-$('#ip').innerHTML=ic('Pack')+'Installer un pack';const BK=[0,1,2,3,4,8];
-$('#cd').innerHTML=BK.map((k,i)=>`<div class="card" id="k${i}" style="left:${25+i%3*315}px;top:${206+(i/3|0)*350}px"><div class="so"></div><img class="a" src="disks/${PK[k][0]}.webp" style="left:41px;top:0;width:218px"><div class="a" style="left:0;width:300px;top:262px;font-size:25px;font-weight:500;white-space:nowrap;letter-spacing:-.02em">${PK[k][1]}</div><div class="a" style="left:0;width:300px;top:294px;font-size:22px;color:#9A9AA6">${k==8?19:10} sons</div></div>`).join('');
+$('#ip').innerHTML=ic('Pack')+'Installer un pack';const BK=[0,1,3,5,7,9];
+$('#cd').innerHTML=BK.map((k,i)=>`<div class="card" id="k${i}" style="left:${25+i%3*315}px;top:${206+(i/3|0)*350}px"><div class="so"></div><img class="a" src="disks-bientot/${PK[k][0]}.webp" style="left:41px;top:0;width:218px"><div class="a" style="left:0;width:300px;top:262px;font-size:25px;font-weight:500;white-space:nowrap;letter-spacing:-.02em">${PK[k][1]}</div></div>`).join('');
 /* Édition */
 $('#to').innerHTML=['Cursor','Scissors','Eraser','SplitPlayhead','Marker'].map((n,i)=>`<div class="a tt" style="left:${12+i*46}px;top:9px;width:40px;height:40px;border-radius:8px;padding:8px">${ic(n,24)}</div>`).join('');const TT=$$('.tt');
 $('#ru').innerHTML=Array.from({length:9},(_,i)=>`<div class="a" style="left:${i*91}px;top:34px;width:2px;height:24px;background:#44444f"></div><div class="a" style="left:${i*91+9}px;top:10px;font-size:20px;color:#8a8a97;font-family:JBM">${i%2?'':'0:0'+i/2}</div>`).join('');
-const TR=[['Acide','#35C46A'],['Alarme','#19B7D0'],['Whoosh','#9510DA'],['Impact','#F08C2E']];
+const TR=[['Tonnerre','#4F7FE8'],['Moteur','#E0782A'],['Whoosh','#9510DA'],['Impact','#D23B45']];
 $('#hs').innerHTML=TR.map((x,i)=>`<div class="th" style="top:${176+i*118}px"><div class="a" style="left:0;top:0;width:10px;height:116px;background:${x[1]}"></div><div class="a" style="left:26px;top:11px;font-size:26px;font-weight:600">${x[0]}</div><div class="a" style="left:26px;top:50px;white-space:nowrap;font-size:0"><span class="ms">M</span><span class="ms">S</span><span class="ms fx" style="width:48px">FX</span></div><div class="a" style="left:26px;top:98px;width:180px;height:6px;border-radius:3px;background:#101014"><div style="width:${[70,58,82,75][i]}%;height:6px;border-radius:3px;background:${x[1]}"></div></div><div class="a" style="right:12px;top:12px;width:10px;height:92px;border-radius:3px;background:#0b0b0e;overflow:hidden"><div class="vu a" style="left:0;bottom:0;width:10px;background:linear-gradient(#F2C94C,#35C46A)"></div></div></div>`).join('');const VU=$$('.vu');
 /* clips : piste, début et largeur en px, onde, nom ; 364 px = 4 temps de musique */
-const PX=182/(2*B),PLAY=K(12),CL=[[0,0,300,'acid','acid_bubbles_03.wav'],[0,364,170,'acid','acid_drip_01.wav'],[1,182,250,'alarm','alarm_siren_02.wav'],[2,273,260,'cine','whoosh_cinematic_04.wav'],[3,364,190,'imp','impact_metal_02.wav'],[1,432,250,'alarm','alarm_siren_02.wav']];
+const PX=182/(2*B),PLAY=K(12),CL=[[0,0,300,'thun','thunder_strike_03.wav'],[0,364,170,'thun','thunder_far.wav'],[1,182,250,'eng','engine_start_02.wav'],[2,273,260,'cine','whoosh_cinematic_04.wav'],[3,364,190,'imp','impact_metal_02.wav'],[1,432,250,'eng','engine_start_02.wav']];
 $('#tk').innerHTML=TR.map((_,i)=>`<div class="a" style="left:0;top:${i*118+116}px;width:730px;height:2px;background:#0B0B0E"></div>`).join('')+CL.map((c,i)=>`<div class="cp" id="c_${i}" style="background:${TR[c[0]][1]}55;border:2px solid ${TR[c[0]][1]}"><b>${c[4]}</b><div class="cw"></div></div>`).join('');
 CL.forEach((c,i)=>{const e=$('#c_'+i);e.style.width=c[2]+'px';e.style.left=c[1]+'px';e.style.top=c[0]*118+6+'px';bars(e.querySelector('.cw'),sv(c[3]),10,66,c[2]-24,64,0,'','#ffffffd0',Math.round(c[2]/8))});
 const KN=['TAILLE','PRÉ-DÉLAI','AMORTI','LARGEUR','MIX'];
@@ -71,7 +71,7 @@ const KA=$$('.ka'),KP=$$('.kp'),KV=$$('.kv');
 const knob=(i,v,txt)=>{const g=-135+270*v,r=(g-90)*Math.PI/180,x=40*Math.cos(r),y=40*Math.sin(r);KA[i].setAttribute('d',v<.01?'':`M-28.300 28.300A40 40 0 ${v>.667?1:0} 1 ${x} ${y}`);KP[i].setAttribute('transform',`rotate(${g})`);KV[i].textContent=txt};
 /* Atelier à nodes */
 $('#nb').innerHTML=`<div class="gh">${ic('Add',22)}Ajouter un node</div><div class="gh">${ic('Pack',22)}Recettes</div><div class="gh" id="sd">${ic('Download',22)}Envoyer vers la timeline</div>`;
-const ND=[['Bruit',40,150,'#3E6BD6','noise',K(19)],['Filtre',400,60,'#9510DA','filt',K(20)],['Son',40,470,'#35A45E','acid',K(21)],['Réverbération',400,470,'#9510DA','wet',K(22)],['Mix',760,265,'#C77A1E','mixs',K(23)],['Sortie',1120,265,'#D23B45','cine2',K(24)]],LK=[[0,1,K(20)],[2,3,K(22)],[1,4,K(23),70],[3,4,K(23)+B/2,140],[4,5,K(24)+B/2]];
+const ND=[['Bruit',40,150,'#3E6BD6','noise',K(19)],['Filtre',400,60,'#9510DA','filt',K(20)],['Son',40,470,'#35A45E','thun',K(21)],['Réverbération',400,470,'#9510DA','wet',K(22)],['Mix',760,265,'#C77A1E','mixs',K(23)],['Sortie',1120,265,'#D23B45','cine2',K(24)]],LK=[[0,1,K(20)],[2,3,K(22)],[1,4,K(23),70],[3,4,K(23)+B/2,140],[4,5,K(24)+B/2]];
 $('#ns').innerHTML=ND.map((n,i)=>`<div class="nd" id="n${i}" style="left:${n[1]}px;top:${n[2]}px"><div class="t" style="background:${n[3]}">${n[0]}</div><div class="nw"></div>${n[0]=='Mix'?'<div class="pt" style="left:-14px;top:74px"></div><div class="pt" style="left:-14px;top:144px"></div>':n[0]!='Bruit'&&n[0]!='Son'?'<div class="pt" style="left:-14px;top:108px"></div>':''}${n[0]!='Sortie'?'<div class="pt" style="right:-14px;top:108px"></div>':''}</div>`).join('');
 $('#wi').innerHTML=LK.map((_,i)=>`<path id="l${i}" stroke="#C07BF5" stroke-width="8"/>`).join('');
 const FIT=K(24)+B/2,HEAR=K(25),SEND=K(27);
@@ -86,15 +86,15 @@ window.seek=t=>{const cov=t<0;if(cov)t=1.09;t+=1e-6;const sh=(q,v)=>$(q).style.d
   const e=out(u/.24),d=i%2?-1:1;put('#p'+i,540+(1-e)*d*760,1030,-3,d*(1-e)*110-d*12+d*u*34,d*(1-e)*18-d*3,1+u*.06);$('#pn').textContent=p[1];const m=out(u/.16);$('#pn').style.transform=`scale(${mix(1.25,1,m)})`;word('#b1',t,S2);word('#b2',t,S2+B)}
  if(t>=S3&&t<S4){word('#c1',t,P,.2,60);word('#c2',t,K(2));$('#w3').style.transform=`translateY(${(1-out((t-S3)/.3))*1200+(t>P&&t<P+.25?Math.sin((t-P)*80)*16*(1-(t-P)/.25):0)}px)`;const I=t>=P;sh('#ov',!I);
   BK.forEach((_,i)=>{const e=$('#k'+i),a=i==0?P:P-9;e.style.opacity=t>=a&&!(i==0&&t<P+.3)?1:0;const hi=i==0?Math.max(0,1-(t-P-.3)/.7):0;e.children[1].style.filter=hi?`drop-shadow(0 0 ${hi*50}px #C07BF5)`:'none';const w=t>K(3)?Math.max(0,Math.sin((t-K(3)-i*B/2)/B*Math.PI*.9)*(t-K(3)-i*B/2>0&&t-K(3)-i*B/2<B*1.1?1:0)):0;e.children[1].style.transform=`translateY(${-w*34}px)`});
-  $('#sb').textContent=I?'Pack « ACID & SLIME » installé : 10 sons':'';
+  $('#sb').textContent=I?'Pack « THUNDER » installé':'';
   const g=io((t-S3)/(P-S3-.03)),z=out((t-P)/.3);sh('#fl',t<P+.3);if(t<P)put('#f0',540,mix(-330,1000,g*g),mix(-50,0,g),mix(200,0,g),mix(30,0,g),mix(1.25,1,g));else put('#f0',mix(540,50+25+150,z),mix(1000,620+206+109,z),0,0,0,mix(1,218/620,z))}
  if(t>=S4&&t<S6){const nm=t>=S5;sh('#e1',!nm);sh('#e2',nm);word('#e1',t,S4);if(nm)word('#e2',t,S5);$('#w4').style.transform=`translateY(${(1-out((t-S4)/.35))*1300}px)`;sh('#tl',!nm);sh('#nc',nm);
   const mp=out((t-S5)/.2);$('#mt').style.left=mix(6,152,mp)+'px';$('#mt').style.width=mix(146,126,mp)+'px';let c,ck=[];
   const pl=nm?t>=HEAR&&t<HEAR+1:t>=PLAY,sec=nm?Math.max(0,Math.min(1,t-HEAR)):Math.max(0,t-PLAY);$('#pp').setAttribute('d',pl?IC.Pause:IC.Play);$('#tc').textContent='00:0'+sec.toFixed(3).replace('.',',');
   if(!nm){const D1=K(7.5),SC=K(9),MV=K(10),KN0=K(13.2),KN1=K(15.5),x0=273,p=(t-S4)/(D1-S4);
    const cp=$('#c_3'),drop=t>=D1,gx=mix(330,x0,io((p-.2)/.8)),gy=mix(620,2*118+6,io((p-.2)/.8));cp.style.left=(drop?x0:gx)+'px';cp.style.top=(drop?242:gy)+'px';cp.style.transform=drop?`scale(${1+Math.max(0,1-(t-D1)/.25)*.06})`:'rotate(-3deg)';
-   /* ciseaux : l'alarme est coupée, la 2e moitié glisse au temps */
-   const cut=t>=SC,mv=io((t-MV+.35)/.35);$('#c_2').style.width=(cut?248:500)+'px';sh('#c_5',cut);$('#c_5').style.left=mix(432,478,mv)+'px';const w2=cut?224:476;bars($('#c_2').querySelector('.cw'),cut?sv('alarm'):sv('alarm').concat(sv('alarm')),10,66,w2,64,0,'','#ffffffd0',Math.round((cut?250:500)/8));
+   /* ciseaux : le moteur est coupée, la 2e moitié glisse au temps */
+   const cut=t>=SC,mv=io((t-MV+.35)/.35);$('#c_2').style.width=(cut?248:500)+'px';sh('#c_5',cut);$('#c_5').style.left=mix(432,478,mv)+'px';const w2=cut?224:476;bars($('#c_2').querySelector('.cw'),cut?sv('eng'):sv('eng').concat(sv('eng')),10,66,w2,64,0,'','#ffffffd0',Math.round((cut?250:500)/8));
    TT.forEach((e,i)=>{const on=(t>=K(8.3)&&t<K(9.5)?1:0)==i;e.style.background=on?'#9510DA':'none';e.style.color=on?'#fff':'#9A9AA6'});
    const ph=t<PLAY?0:(t-PLAY)*PX;$('#ph').style.left=250+Math.min(ph,726)+'px';
    VU.forEach((e,i)=>{let l=0;if(t>=PLAY)CL.forEach(c=>{const st=c===CL[5]?478:c[1];const q=(ph-st)/c[2];if(c[0]==i&&q>=0&&q<1)l=Math.max(l,sv(c[3])[Math.floor(q*48)]||0)});e.style.height=l*92+'px'});

@@ -1,4 +1,4 @@
-"""Bande-son du réel SoundBox « Tes sons sont sur disquette » : un son par pack, le clac, l'édition, l'atelier.
+"""Bande-son du réel SoundBox « Chaque pack a sa disquette » : un son par pack, le clac, l'édition, l'atelier.
 sound-soundbox2.py ev.json sortie.wav [musique.mp3 début] ; avec WAVE=1, écrit aussi soundbox2-wave.js (formes d'onde affichées à l'écran)."""
 import sys, os, json, wave, subprocess
 import numpy as np
@@ -28,18 +28,27 @@ def chirps(d, ts, f0, f1, dec=.03):
     for a, f in zip(ts, rng.uniform(f0, f1, len(ts))):
         t = T(.12); c = sweep(f*(1+2.2*t/.12))*np.exp(-t/dec)*np.minimum(1, t/.003); i = int(a*SR); m = min(len(c), len(x)-i); x[i:i+m] += c[:m]*rng.uniform(.5, 1)
     return x
-acid = norm(chirps(.8, np.sort(rng.uniform(0, .62, 15)), 180, 620) + filt(noise(.8), 3000, 9000)*.05*np.exp(-T(.8)/.4))
-geig = np.zeros(int(.5*SR))
-for a in np.sort(rng.uniform(0, .45, 17)): c = filt(noise(.02), 1500, 9000)*np.exp(-T(.02)/.0016); i = int(a*SR); m = min(len(c), len(geig)-i); geig[i:i+m] += c[:m]
-geig = norm(geig)
-def siren(d): t = T(d); f = 760+260*np.sign(np.sin(2*np.pi*t/.45+.01)); return norm(filt(sum(sweep(f*k)/k for k in (1, 3, 5)), 300, 4000)*np.minimum(1, t/.01)*np.minimum(1, (d-t)/.04))
-t = T(.55); gas = norm(filt(noise(.55), 3500, 14000)*np.minimum(1, t/.02)*np.exp(-t/.3)); gas[:len(key())] += key()*.6
-t = T(.7); mut = norm(filt(sum(np.sin(2*np.pi*k*np.cumsum(82-34*t/.7+9*np.sin(2*np.pi*27*t))/SR)/k**.5 for k in range(1, 26)) + noise(.7)*1.2, 90, 1300)*(1+.7*np.sin(2*np.pi*31*t))*np.minimum(1, t/.05)*np.exp(-np.maximum(0, t-.3)/.13))
-fire = filt(noise(.55), 60, 500)*.25
-for a in rng.uniform(0, .5, 26): c = filt(noise(.03), 900, 12000)*np.exp(-T(.03)/.002)*rng.uniform(.3, 1.6); i = int(a*SR); m = min(len(c), len(fire)-i); fire[i:i+m] += c[:m]
-fire = norm(fire)
-t = T(.4); axe = norm(np.sin(2*np.pi*(150+140*np.exp(-t/.012))*t)*np.exp(-t/.05) + filt(noise(.4), 700, 6000)*np.exp(-t/.018)*.9)
-t = T(.42); horn = norm(filt(sum(np.sin(2*np.pi*f*k*t)/k for f in (330, 415) for k in range(1, 12)), 250, 3000)*np.minimum(1, t/.01)*np.minimum(1, (.42-t)/.05)*((t < .13)|(t > .19)))
+def crackle(d, n0, a0, a1, lo=1500):
+    x = np.zeros(int(d*SR))
+    for a in rng.uniform(a0, a1, n0): c = filt(noise(.03), lo, 12000)*np.exp(-T(.03)/.002)*rng.uniform(.3, 1.4); i = int(a*SR); m = min(len(c), len(x)-i); x[i:i+m] += c[:m]
+    return x
+fade = lambda d, k=.05: np.minimum(1, (d-T(d))/k)
+t = T(1.4); roll = 1+.6*np.interp(t, np.linspace(0, 1.4, 24), rng.uniform(-1, 1, 24))   # tonnerre : claquement puis roulement
+thun = norm(filt(noise(1.4), 400, 9000)*np.exp(-t/.05)*1.2 + crackle(1.4, 30, 0, .22, 900)*.7 + filt(noise(1.4), 30, 260)*np.exp(-t/.5)*roll*1.3)*fade(1.4, .3)
+t = T(.75); fw = norm(sweep(900+2600*np.minimum(1, t/.13))*np.exp(-((t-.07)/.045)**2)*.3 + np.where(t > .14, 1, 0)*(np.sin(2*np.pi*62*t)*np.exp(-np.maximum(0, t-.14)/.1)*1.2 + filt(noise(.75), 200, 5000)*np.exp(-np.maximum(0, t-.14)/.05)) + crackle(.75, 45, .24, .7)*.6)
+t = T(.5); gun = norm(filt(noise(.5), 1400, 8000)*np.minimum(1, t/.015)*(1+.35*np.sin(2*np.pi*23*t))*np.exp(-np.maximum(0, t-.28)/.07) + chirps(.5, np.sort(rng.uniform(.05, .38, 14)), 500, 1500, .015)*.5)
+t = T(.7); crowd = np.zeros(len(t))   # foule : beaucoup de voix désaccordées, voyelle ouverte, et sifflets
+for f in rng.uniform(140, 420, 34): v = f*(1+.12*np.minimum(1, t/.25)+.012*np.sin(2*np.pi*rng.uniform(4, 7)*t+rng.uniform(0, 6))); ph = 2*np.pi*np.cumsum(v)/SR; crowd += sum(np.sin(k*ph+rng.uniform(0, 6))/k for k in range(1, 9))*rng.uniform(.4, 1)
+crowd = norm(norm(filt(crowd, 550, 1500)) + norm(filt(noise(.7), 700, 4000))*.35 + sweep(2300+500*np.sin(2*np.pi*3*t))*np.where(t > .15, .12, 0))*np.minimum(1, t/.06)*fade(.7, .25)
+comp = np.zeros(int(.5*SR))
+for a in (0, .075, .13, .215, .28): k_ = key(); i = int(a*SR); comp[i:i+len(k_)] += k_*rng.uniform(.7, 1)
+comp = norm(comp)
+def moteur(d, f0, f1): t = T(d); f = np.interp(t, [0, d*.45, d], [f0, f1, f1*.7]); ph = np.cumsum(f)/SR; return norm(filt(((ph % 1)-.5)*(1+.5*np.sin(np.pi*ph)) + noise(d)*.35*(ph % 1 < .25), 45, 1800))*np.minimum(1, t/.02)*fade(d, .12)
+eng = moteur(.95, 48, 135); eng_s = moteur(.5, 60, 150)
+t = T(.6); kn = norm(sum(np.sin(2*np.pi*f*t)*np.exp(-t/d_)*g for f, d_, g in ((3170, .2, 1), (4310, .16, .8), (5870, .12, .6), (7450, .08, .5))) *np.minimum(1, t/.06) + filt(noise(.6), 3500, 12000)*np.exp(-((t-.07)/.05)**2)*1.1)
+t = T(.6); mm = norm(filt(((np.cumsum(np.interp(t, [0, .16, .3, .45], [180, 620, 240, 520]))/SR % 1)-.5), 300, 5000)*np.where(t < .42, .5, 0))
+for a, f in ((.0, 410), (.17, 560), (.3, 350), (.43, 240)): u = T(.15); c = (sum(np.sin(2*np.pi*f*h*u)*np.exp(-u/.035)/h**.5 for h in (1, 2.76, 5.4)) + filt(noise(.15), 1500, 8000)*np.exp(-u/.008)*2); i = int(a*SR); mm[i:i+len(c)] += c*.45
+mm = norm(mm)
 shut = np.zeros(int(.3*SR)); c = filt(noise(.05), 1200, 9000)*np.exp(-T(.05)/.006); shut[:len(c)] += c; i = int(.09*SR); shut[i:i+len(c)] += c*.8; shut = norm(shut)
 cine = whoosh(1.35, B, 120, 6500, 2.4, .24, .5); fast = whoosh(.55, .16, 900, 9000, 2, .07)
 imp = boom(); imp = norm(imp + filt(noise(.9), 300, 4000)*np.exp(-T(.9)/.06)*.6)
@@ -50,26 +59,26 @@ def verb(x, d, mixv):   # réverbération : convolution avec un bruit qui décro
 clac = norm(filt(noise(.16), 900, 9000)*np.exp(-T(.16)/.008) + np.sin(2*np.pi*210*T(.16))*np.exp(-T(.16)/.03)*.9)
 clac2 = np.zeros(int(.3*SR)); clac2[:len(clac)] += clac; i = int(.07*SR); clac2[i:i+len(clac)] += clac*.7
 # atelier : le son se construit node après node
-t = T(1.1); bruit = norm(noise(1.1))*.8; filtre = whoosh(1.1, B, 200, 5000, 2, .22); wet = verb(acid, .9, .9)[:int(1.1*SR)]
+t = T(1.1); bruit = norm(noise(1.1))*.8; filtre = whoosh(1.1, B, 200, 5000, 2, .22); wet = verb(thun, .9, .9)[:int(1.1*SR)]
 fin = filtre.copy(); fin += wet[:len(fin)]*.55; fin = norm(fin); fin2 = verb(fin, .8, .3)
-S = {'acid': acid, 'alarm': siren(.9), 'cine': cine, 'imp': imp, 'noise': bruit, 'filt': filtre, 'wet': wet, 'mixs': fin, 'cine2': fin2[:int(1.4*SR)]}
+S = {'thun': thun, 'eng': eng, 'cine': cine, 'imp': imp, 'noise': bruit, 'filt': filtre, 'wet': wet, 'mixs': fin, 'cine2': fin2[:int(1.4*SR)]}
 # 0-3 s : la disquette tombe
-put(0, fast, .4); put(ev['hit'], boom(), 1); put(ev['hit'], clac, .9); put(ev['hit']+B, key(), .9); put(ev['p']-16.5*B, whoosh(.9, .35, 300, 5000, 1.5, .2), .5)
+put(0, fast, .4); put(ev['hit'], boom(), 1); put(ev['hit'], clac, .9); put(ev['hit'], thun, .8); put(ev['hit']+B, key(), .9); put(ev['p']-16.5*B, whoosh(.9, .35, 300, 5000, 1.5, .2), .5)
 # défilé : un univers par temps
-for i, (x, g) in enumerate(zip((acid, geig, siren(.45), gas, mut, fire, axe, horn, shut, cine), (.95, .8, .5, .8, 1, .95, 1, .5, 1, 1))): put(ev['s2']+i*B, x, g, (-.25, .25)[i % 2]); put(ev['s2']+i*B, boom(.4), .4)
+for i, (x, g) in enumerate(zip((thun, fw, gun, crowd, comp, eng_s, kn, mm, shut, cine), (1.1, 1.1, .8, .9, 1, 1, .8, .9, 1, 1))): put(ev['s2']+i*B, x, g, (-.25, .25)[i % 2]); put(ev['s2']+i*B, boom(.4), .4)
 # installation
 put(ev['s3']+.1, whoosh(ev['p']-ev['s3']-.1, ev['p']-ev['s3']-.12, 200, 5000, 2.2, .02), .6); put(ev['p'], clac2, 1.6); put(ev['p'], boom(), 1); put(ev['p']+2*B, beep(988, .25), .6); put(ev['p']+2*B+.08, beep(1480, .4), .6)
 for i in range(6): put(ev['p']+3*B+i*B/2, tick(), .8, i/6-.4)
 # édition
 put(ev['s4'], boom(), .7); put(ev['p']+7.5*B, key(), 1.2); put(ev['p']+7.5*B, cine[int(.2*SR):int(.7*SR)], .4); put(ev['p']+8.3*B, tick(), 1.2); put(ev['p']+9*B, shut, 1); put(ev['p']+10*B, key(), .9)
-dry = {'acid': acid, 'alarm': siren(.9), 'cine': verb(cine, 1.2, .8), 'imp': verb(imp, 1.4, .8)}
-for k, x in ev['clips']: put(x, dry[k], {'alarm': .4, 'acid': .8, 'cine': 1, 'imp': 1.1}[k])
+dry = {'thun': thun, 'eng': eng, 'cine': verb(cine, 1.2, .8), 'imp': verb(imp, 1.4, .8)}
+for k, x in ev['clips']: put(x, dry[k], {'eng': .75, 'thun': .9, 'cine': 1, 'imp': 1.1}[k])
 put(ev['play'], tick(), 1)
 # atelier
 put(ev['s5'], boom(), .8); put(ev['s5'], key(), 1)
 for x in ev['node']: put(x, beep(520, .1), .7); put(x, key(), .7)
 for x in ev['link']: put(x+.12, clac, .6)
-put(ev['node'][0], bruit[:int(.3*SR)]*np.linspace(1, 0, int(.3*SR)), .35); put(ev['node'][1]+.05, fast, .5); put(ev['node'][2], acid[:int(.4*SR)], .7)
+put(ev['node'][0], bruit[:int(.3*SR)]*np.linspace(1, 0, int(.3*SR)), .35); put(ev['node'][1]+.05, fast, .5); put(ev['node'][2], thun[:int(.4*SR)], .7)
 put(ev['hear'], fin2, 1.4); put(ev['send'], key(), 1); put(ev['send']+.05, fast, .5)
 put(ev['s6'], boom(), 1); put(ev['s6'], clac2, .8)
 for i in range(10): put(ev['s6']+i*.05, clac, .3, i/10-.5)
