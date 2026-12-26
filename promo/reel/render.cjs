@@ -1,9 +1,10 @@
 // Rendu du réel : node promo/reel/render.cjs [musique.mp3] [début de l'extrait en s]
 // Sort deux fichiers dans promo/clips : avec musique, et bruitages seuls (musique à ajouter dans Instagram).
 // Story d'annonce : même commande, avec PAGE=story ou PAGE=story2 devant et un début à 24.78. Réel RENAME : PAGE=rename, début à 22 ; PAGE=rename2, début à 23.28.
+// Réel SoundBox : PAGE=soundbox, début à 11.78.
 // 30 i/s, 4 sous-images moyennées = flou de mouvement. Requis : playwright, ffmpeg, python3 + numpy.
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),os=require('os'),{execFileSync:x,spawn}=require('child_process');
-const FPS=30,SUB=4,PAGE=process.env.PAGE||'reel',DUR=PAGE=='rename'?22:PAGE=='rename2'?25:PAGE.startsWith('story')?12:25,OUT=PAGE.startsWith('rename')?(PAGE=='rename'?'rename-01-reel':'rename-02-reel'):'rushr-05-'+PAGE,W=4,dir=path.join(__dirname,'../clips'),[mus,deb='18']=process.argv.slice(2);
+const FPS=30,SUB=4,PAGE=process.env.PAGE||'reel',DUR=PAGE=='rename'?22:PAGE=='rename2'?25:PAGE.startsWith('story')?12:25,OUT=PAGE=='soundbox'?'soundbox-01-reel':PAGE.startsWith('rename')?(PAGE=='rename'?'rename-01-reel':'rename-02-reel'):'rushr-05-'+PAGE,W=4,dir=path.join(__dirname,'../clips'),[mus,deb='18']=process.argv.slice(2);
 (async()=>{const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'reel-')),n=FPS*DUR,b=await chromium.launch({args:['--allow-file-access-from-files']});
 fs.mkdirSync(dir,{recursive:true});let ev,next=0;const C=10;
 await Promise.all([...Array(W).keys()].map(async w=>{const p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+path.join(__dirname,PAGE+'.html'));

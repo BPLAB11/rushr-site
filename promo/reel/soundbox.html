@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>SoundBox — Réel « Il est où, ce whoosh ? »</title>
+<!-- Réel 1080x1920, 25 s, à regarder avec le son. window.seek(t) dessine l'image à t secondes ; seek(-1) dessine la couverture.
+     Interface : d'après assets/soundbox-app-shot.png. Formes d'onde : soundbox-wave.js, calculé par sound-soundbox.py sur les sons entendus. -->
+<style>
+@font-face{font-family:Inter;font-weight:100 900;src:url(../../assets/fonts/inter-latin.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#101013;font-family:Inter,sans-serif;color:#F5F7FA}
+.a{position:absolute}.s{position:absolute;inset:0;overflow:hidden}.vi{background:#960FDC}.dk{background:#0B0F14}
+.h{font-weight:800;letter-spacing:-.045em;line-height:1.04;white-space:nowrap;left:62px}.l{color:#CC8CFF}
+.fo{position:absolute;width:330px;text-align:center;font-size:34px;font-weight:700;letter-spacing:-.02em;color:#fff}.fo svg{display:block;width:250px;height:190px;margin:0 auto 8px}
+.w{position:absolute;border-radius:30px;overflow:hidden}
+.mw{width:800px;height:420px;background:#F6F3FA;color:#17141c;box-shadow:0 24px 70px rgba(30,0,50,.5)}
+.chip{border-radius:40px;background:#2A2A31;padding:10px 24px;font-size:31px;font-weight:600;color:#A9ACB6}
+.row{position:absolute;left:0;width:960px;height:98px;border-top:2px solid #26262d}.row .t{position:absolute;left:372px;top:27px;font-size:35px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.br{position:absolute;border-radius:4px}
+</style></head><body>
+<div class="s vi" id="s1"><div id="fs"></div><div class="a" id="bd" style="left:0;top:610px;width:1080px;height:640px;background:#0B0F14"></div>
+<div class="a h" id="a1" style="top:650px;font-size:172px">Monte<br>le son <svg id="sp" width="190" height="150" viewBox="0 0 190 150" style="vertical-align:-14px" fill="none" stroke="#CC8CFF" stroke-width="15" stroke-linecap="round"><path d="M12 54h30l42-36v114L42 96H12z" fill="#CC8CFF" stroke-linejoin="round"/><path class="wv" d="M108 52q14 23 0 46"/><path class="wv" d="M132 34q26 41 0 82"/><path class="wv" d="M156 16q38 59 0 118"/></svg></div>
+<div class="a h" id="a2" style="top:650px;font-size:172px">Il est où,<br><span class="l">ce whoosh ?</span></div><div id="v1"></div></div>
+<div class="s vi" id="s2"><div class="a h" id="b1" style="top:262px;font-size:104px">Tu cherches encore<br>tes effets sonores</div><div class="a h" id="b2" style="top:490px;font-size:114px;color:#0B0F14">dans 12 dossiers ?</div>
+<div id="wn"></div><div class="a" id="tm" style="left:62px;top:1455px;background:#0B0F14;border-radius:26px;padding:8px 34px 14px;font-size:104px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums"></div></div>
+<div class="s dk" id="s3"><div class="a h" id="t1" style="top:262px"></div><div class="a h l" id="t2" style="top:398px"></div>
+<div class="w" id="ap" style="left:60px;top:610px;width:960px;height:970px;background:#151518;border:2px solid #34343d">
+<img class="a" src="../../assets/soundbox-logo.webp" style="left:34px;top:32px;width:330px"><div class="a" id="nb" style="right:34px;top:24px;font-size:32px;font-weight:600;color:#A9ACB6">128 sons · 6 banques</div>
+<div class="a" id="sf" style="left:32px;top:92px;width:896px;height:96px;border-radius:20px;background:#26262d;border:3px solid #26262d"><svg class="a" style="left:26px;top:24px" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#A9ACB6" stroke-width="2.600" stroke-linecap="round"><circle cx="10" cy="10" r="6.500"/><path d="M15 15l6 6"/></svg><div class="a" id="sq" style="left:92px;top:17px;font-size:44px;font-weight:600;white-space:pre"></div></div>
+<div class="a" id="cp" style="left:32px;top:208px;display:flex;gap:12px"><div class="chip">Tout</div><div class="chip">Whoosh</div><div class="chip">Impact</div><div class="chip">UI Click</div><div class="chip">Riser</div></div>
+<div class="a" id="rs" style="left:0;top:286px;width:960px;height:492px;overflow:hidden"></div>
+<div class="a" id="pl" style="left:0;top:778px;width:960px;height:192px;background:#1E1E24;border-top:2px solid #34343d"><svg class="a" style="left:32px;top:46px" width="98" height="98" viewBox="0 0 98 98"><circle cx="49" cy="49" r="49" fill="#960FDC"/><path id="pi" fill="#fff"/></svg><div id="pw"></div></div></div></div>
+<div class="s dk" id="s4"><div class="a h" id="d1" style="top:250px;font-size:112px"><span id="g1">Glisse.</span> <span id="g2">Monte.</span></div><div class="a h l" id="g3" style="top:380px;font-size:176px">C’est fait.</div>
+<div class="w" id="mo" style="left:60px;top:620px;width:960px;height:540px;background:#000"><img class="a" id="iA" src="../../assets/hero/rushr-hero-bg-1280.webp" style="height:540px;width:1259px;left:-150px"><img class="a" id="iB" src="../../assets/hero/soundbox-hero-bg-1280.webp" style="height:540px;width:1259px;left:-150px"></div>
+<div class="w" id="tl" style="left:60px;top:1190px;width:960px;height:390px;background:#1A1A20;border:2px solid #34343d">
+<div class="a" style="left:30px;top:44px;width:496px;height:128px;border-radius:14px;background:#3B4A66;padding:14px 22px;font-size:32px;font-weight:700">Plan 1</div><div class="a" style="left:532px;top:44px;width:398px;height:128px;border-radius:14px;background:#5A4A7A;padding:14px 22px;font-size:32px;font-weight:700">Plan 2</div>
+<div class="a" id="tr" style="left:30px;top:196px;width:900px;height:150px;border-radius:14px;background:#101013;border:3px dashed #3b3b45"></div><div class="a" id="ph" style="top:18px;width:6px;height:350px;background:#fff;border-radius:3px"></div></div>
+<div class="a" id="cl" style="width:430px;height:138px;border-radius:14px;background:#960FDC"><div class="a" style="left:18px;top:8px;font-size:26px;font-weight:700">whoosh_cinematic_04.wav</div><div id="cw"></div></div></div>
+<svg id="cu" class="a" width="110" height="110" viewBox="0 0 24 24"><path d="M5 2l14 11-6.500.8L16 21l-3 1.300-3.400-7.200L5 19z" fill="#fff" stroke="#000" stroke-width="1.300" stroke-linejoin="round"/></svg>
+<div class="s dk" id="s5"><img class="a" id="lg" src="../../assets/soundbox-logo.webp" style="left:64px;top:300px;width:940px"><div class="a h" id="e1" style="top:470px;font-size:152px">Bientôt<br>sur Windows<br>et macOS.</div><div class="a" id="e2" style="left:66px;top:1010px;font-size:60px;font-weight:700;line-height:1.3;letter-spacing:-.025em">Suis <span style="background:#960FDC;border-radius:18px;padding:2px 22px 8px">@bpack.lab</span> pour ne pas<br>manquer la sortie.</div><div id="v5"></div></div>
+<script src="soundbox-wave.js"></script><script>
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],cl=x=>Math.max(0,Math.min(1,x)),mix=(a,b,p)=>a+(b-a)*p,out=x=>1-Math.pow(1-cl(x),4),io=x=>{x=cl(x);return x*x*(3-2*x)},pop=x=>{x=cl(x);const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const word=(q,t,a,d=.26,dy=100)=>{const p=out((t-a)/d),e=$(q).style;e.opacity=t>=a?1:0;e.transform=`translateY(${(1-p)*dy}px)`};
+/* musique prise à 11,78 s : le drop tombe à 17,5 s, quand le whoosh passe sur la coupe */
+const CP=60/133.16/1.35; /* crête du whoosh dans le clip, calée sur la coupe */
+const B=60/133.16,P=17.5,K=n=>P+n*B,W=window.WV||{mix:[],step:.05,s:{}},Q=1.25,S2=3,S3=K(-26),S4=K(-17),S5=K(-3),S6=K(6);
+const BAD=[[3.5,'boing.mp3','SFX',.62],[4.24,'klaxon.wav','SFX final',.6],[4.98,'canard_02.wav','sons à trier',.62]];
+const KEY=[...'whoosh'].map((_,i)=>K(-16)+i*B/2),TRY=[[K(-12),0,'fast',.55],[K(-10),1,'air',1],[K(-7),2,'cine',1.35]],FAV=K(-4.5),SNAP=K(-1);
+const FD=['SFX','SFX final','sons à trier','nouveau dossier (2)','whoosh ???','SFX final (2)','bruitages','à renommer','vieux sons','SFX v3','téléchargements','sons client','divers','SFX final OK','nouveau dossier (3)'];
+const fic=c=>`<svg viewBox="0 0 250 190"><path d="M14 34q0-16 16-16h66l24 26h100q16 0 16 16v16H14z" fill="#C9A2EA"/><rect x="14" y="58" width="222" height="122" rx="14" fill="${c}"/></svg>`;
+$('#fs').innerHTML=FD.map((x,i)=>`<div class="fo" style="left:${20+i%3*355}px;top:${[40,330,1310,1600,1890][i/3|0]}px">${fic(i%2?'#EBDDF7':'#fff')}${x}</div>`).join('');const FO=$$('.fo');
+$('#wn').innerHTML=BAD.map((x,i)=>`<div class="w mw" style="left:${50+i*90}px;top:${700+i*150}px"><div class="a" style="left:32px;top:22px;font-size:34px;font-weight:700">${x[2]}</div><div class="a" style="left:0;top:80px;width:800px;height:3px;background:#DDD3E6"></div><div class="a" style="left:32px;top:112px;font-size:52px;font-weight:800;letter-spacing:-.03em">${x[1]}</div><div class="bw"></div></div>`).join('');const WN=$$('.mw');
+/* barres d'une forme d'onde : n barres centrées, jouées jusqu'à p */
+const bars=(el,v,x,y,w,h,p,c1,c2,n=v.length)=>{const g=w/n;if(el.childElementCount!=n)el.innerHTML=Array(n).fill('<div class="br"></div>').join('');for(let i=0;i<n;i++){const s=el.children[i].style,a=Math.max(g*.55,(v[Math.floor(i*v.length/n)]||0)*h);s.left=x+i*g+'px';s.width=g*.6+'px';s.height=a+'px';s.top=y-a/2+'px';s.background=i/n<p?c1:c2}};
+const sv=k=>W.s[k]||Array(48).fill(.3);
+/* onde du mixage réel, défilante, tête de lecture au milieu */
+const live=(el,t,y,h,c1,c2)=>{const n=54,v=[],f=t/W.step,k=Math.floor(f);for(let i=0;i<n;i++)v.push(W.mix[k+i-n/2]||0);bars(el,v,-10-(f-k)*20.4,y,1101,h,.5,c1,c2)};
+const LB=[['whoosh_cinematic_04.wav','cine'],['impact_metal_heavy_02.wav','imp'],['ui_click_soft_01.wav','clk'],['riser_tension_long.wav','rise'],['braam_dark_intro.wav','braam']],RE=[['whoosh_fast_swipe_02.wav','fast'],['whoosh_air_01.wav','air'],['whoosh_cinematic_04.wav','cine']];
+const heart=f=>`<svg class="a" style="left:30px;top:26px" width="48" height="48" viewBox="0 0 24 24"><path d="M12 21C5 15.500 2.500 12.300 2.500 8.600A5 5 0 0 1 12 6.300a5 5 0 0 1 9.500 2.300C21.500 12.300 19 15.500 12 21z" fill="${f?'#CC8CFF':'none'}" stroke="${f?'#CC8CFF':'#6b6e78'}" stroke-width="2"/></svg>`;
+const mk=(L,k)=>`<div id="${k}">`+L.map((x,i)=>`<div class="row" style="top:${i*98}px"><i class="hh"></i><div class="rw"></div><div class="t">${x[0]}</div></div>`).join('')+'</div>';$('#rs').innerHTML=mk(LB,'ra')+mk(RE,'rb');const RA=$$('#ra .row'),RB=$$('#rb .row');
+window.DUR=25;window.EV={b:B,s2:S2,bad:BAD.map(x=>x[0]),s3:S3,s4:S4,key:KEY,tr:TRY.map(x=>x[0]),fav:FAV,s5:S5,snap:SNAP,p:P,s6:S6,q:Q};
+const cur=(t,k)=>{let i=0;while(i<k.length-2&&t>=k[i+1][0])i++;const[a,x,y]=k[i],[b,X,Y]=k[i+1],p=io((t-a)/(b-a));return[mix(x,X,p),mix(y,Y,p)]};
+window.seek=t=>{const cov=t<0;if(cov)t=2.6;t+=1e-6;const sh=(q,v)=>$(q).style.display=v?'block':'none';
+ sh('#s1',t<S2);sh('#s2',t>=S2&&t<S3);sh('#s3',t>=S3&&t<S5);sh('#s4',t>=S5&&t<S6);sh('#s5',t>=S6);sh('#cu',t>=S2&&t<P+.25&&!(t>=S3&&t<S4));let c=[0,0],ck=[];
+ if(t<S2){FO.forEach((e,i)=>{const a=i<3||i>5&&i<9?-1:.12+i*.11,p=pop((t-a)/.25),r=((i*37)%9-4)*1.3;e.style.opacity=t>=a?1:0;e.style.transform=`translateY(${-t*26}px) rotate(${r}deg) scale(${mix(.4,1,p)})`});
+  sh('#a1',t<Q);sh('#a2',t>=Q);word('#a2',t,Q,.24,120);$$('.wv').forEach((e,i)=>e.style.opacity=((t*3.2)%1.35)*3>i?1:.15);live($('#v1'),t,1130,170,'#CC8CFF','#4b3a5e')}
+ if(t>=S2&&t<S3){word('#b1',t,S2);word('#b2',t,S2+.4);BAD.forEach((x,i)=>{const a=x[0]-.22,p=out((t-a)/.2),e=WN[i];e.style.opacity=t>=a?1:0;const u=t-x[0],j=u>0&&u<.4?Math.sin(u*70)*10*(1-u/.4):0;e.style.transform=`translate(${j}px,${(1-p)*140}px)`;bars(e.querySelector('.bw'),sv('bad'+i),32,290,736,170,cl(u/x[3]),'#960FDC','#C6B6D3')});
+  const m=Math.floor(mix(312,1421,cl((t-S2)/(S3-S2))));$('#tm').textContent=String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');c=cur(t,[[3,900,1600],[3.45,560,830],[3.8,560,830],[4.2,650,980],[4.5,650,980],[4.94,740,1130],[6,740,1130]]);ck=BAD.map(x=>x[0])}
+ if(t>=S3&&t<S5){const f=t>=S4,g=t>=TRY[2][0]+B;$('#t1').textContent=f?'Un mot.':'SoundBox range';$('#t2').textContent=f?'Le bon son.':'tous tes sons.';$('#t1').style.fontSize=f?'150px':'126px';$('#t2').style.fontSize=f?'170px':'150px';word('#t1',t,f?S4:S3);word('#t2',t,f?TRY[2][0]+B:K(-24));
+  $('#ap').style.transform=`translateY(${(1-out((t-S3)/.35))*1200}px)`;const s='whoosh'.slice(0,KEY.filter(x=>t>=x).length),R=s.length>=2,car=f&&t<TRY[0][0]&&Math.floor(t*3.2)%2==0;
+  $('#sq').innerHTML=s||car?s+(car?'<span class="l">|</span>':''):'<span style="color:#7b7e88">Rechercher un son</span>';$('#sf').style.borderColor=f&&t<TRY[0][0]?'#CC8CFF':'#26262d';$('#nb').textContent=R?'3 sons trouvés':'128 sons · 6 banques';
+  [...$('#cp').children].forEach((e,i)=>{const on=i==0;e.style.background=on?'#960FDC':'#2A2A31';e.style.color=on?'#fff':'#A9ACB6'});
+  sh('#ra',!R);sh('#rb',R);RA.forEach((r,i)=>{const a=K(-25)+i*B/2,p=out((t-a)/.25);r.style.opacity=t>=a?1:0;r.style.transform=`translateX(${(1-p)*400}px)`;r.children[0].innerHTML=heart(i==2);bars(r.children[1],sv(LB[i][1]),100,49,240,66,0,'','#8A8D98')});
+  let pk=null,pp=0;TRY.forEach(x=>{if(t>=x[0]){pk=x;pp=cl((t-x[0])/x[3])}});
+  RB.forEach((r,i)=>{const on=pk&&pk[1]==i,fv=i==2&&t>=FAV;r.style.background=on?'#3A2150':'none';r.children[0].innerHTML=heart(fv);r.children[0].firstChild.style.transform=`scale(${fv?mix(1.9,1,out((t-FAV)/.35)):1})`;r.children[2].style.color=on?'#CC8CFF':'#F5F7FA';bars(r.children[1],sv(RE[i][1]),100,49,240,70,on?pp:0,'#CC8CFF','#8A8D98')});
+  $('#pi').setAttribute('d',pk&&pp<1?'M34 30h11v38H34zM53 30h11v38H53z':'M37 27l34 22-34 22z');bars($('#pw'),pk?sv(pk[2]):Array(48).fill(0),166,95,762,150,pp,'#CC8CFF','#5b5e69');
+  c=cur(t,[[S4,1000,1500],[K(-16)-.05,760,770],[KEY[5],760,770],[TRY[0][0]-.05,860,960],[K(-11),860,960],[TRY[1][0]-.05,860,1058],[K(-8.4),860,1058],[TRY[2][0]-.05,860,1156],[K(-6),860,1156],[FAV-.05,104,1150],[S5,104,1150]]);ck=[K(-16)-.05,...TRY.map(x=>x[0]),FAV]}
+ if(t>=S5&&t<S6){word('#d1',t,S5);$('#g2').style.opacity=t>=SNAP?1:0;word('#g3',t,P,.22,140);
+  const cx=[60+30+502-430*CP,1190+202],x=out((t-SNAP)/.12);let[X,Y]=cur(t,[[S5,640,1640],[S5+.1,640,1640],[SNAP-.04,cx[0]+14,cx[1]-10],[S6,cx[0]+14,cx[1]-10]]);if(t>=SNAP-.04){X=mix(cx[0]+14,cx[0],x);Y=mix(cx[1]-10,cx[1],x)}
+  const fl=t>=SNAP?Math.max(0,1-(t-SNAP)/.3):0;$('#cl').style.left=X+'px';$('#cl').style.top=Y+'px';$('#cl').style.transform=`rotate(${t<SNAP-.04?-4*(1-io((t-S5)/(SNAP-S5))):0}deg) scale(${1+fl*.05})`;$('#cl').style.boxShadow=t<SNAP?'0 20px 60px rgba(150,15,220,.7)':'none';
+  const v=430/1.35,px=526+(t-P)*v;bars($('#cw'),sv('cine'),16,90,398,80,t<SNAP?0:cl((t-SNAP)/1.35),'#fff','#D9A8F7');$('#ph').style.left=(t<SNAP?526-B*v:Math.min(px,926))+'px';$('#tr').style.borderColor=t<SNAP?'#CC8CFF':'#3b3b45';
+  const w=io((t-P+.13)/.26),k=Math.sin(w*Math.PI);$('#iA').style.transform=`translateX(${-w*1100}px) scale(${1+k*.1})`;$('#iB').style.transform=`translateX(${(1-w)*1100}px) scale(${1.06+Math.max(0,t-P)*.03})`;$('#mo').style.transform=`scale(${1+Math.max(0,1-Math.abs(t-P)/.3)*.035})`;
+  c=[X+300,Y+80];ck=[SNAP]}
+ const k=ck.reduce((m,x)=>Math.max(m,1-Math.abs(t-x)/.09),0);$('#cu').style.left=c[0]+'px';$('#cu').style.top=c[1]+'px';$('#cu').style.transform=`scale(${1-k*.22})`;
+ if(t>=S6){const p=pop((t-S6)/.35);$('#lg').style.transform=`scale(${mix(.7,1,p)})`;word('#e1',t,S6+B);word('#e2',t,S6+4*B,.3,50);live($('#v5'),t,1390,300,'#B02BFF','#3b2a4c')}
+};
+
+seek(0);if(!navigator.webdriver){const z=performance.now();(function f(){seek(((performance.now()-z)/1000)%DUR);requestAnimationFrame(f)})()}
+</script></body></html>
