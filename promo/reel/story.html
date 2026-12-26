@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Rushr — Story d'annonce du réel</title>
+<!-- Story 1080x1920, 12 s. Ne montre rien du réel. Même principe que reel.html : window.seek(t). -->
+<style>
+@font-face{font-family:Inter;font-weight:100 900;src:url(../../assets/fonts/inter-latin.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#070707;font-family:Inter,sans-serif;color:#F5F5F5}
+.a{position:absolute}.h{font-weight:800;letter-spacing:-.045em;line-height:.98;white-space:nowrap}.o{color:#FF6A00}
+#bg{inset:0}.b{position:absolute;height:15px;border-radius:8px;left:50%}
+</style></head><body><div id="bg" class="a"></div><div id="wv"></div>
+<div id="pl" class="a" style="left:0;width:1080px;height:6px"></div>
+<div id="x1"><div class="a h" style="left:64px;top:270px;font-size:166px">Tu montes<br>des vidéos ?</div></div>
+<div id="x2"><div class="a h o" id="m2" style="left:64px;top:270px;font-size:220px">Monte<br>le son.</div></div>
+<div id="x3" style="color:#0a0a0a"><div class="a h" id="m3" style="left:56px;top:276px;font-size:222px">Nouveau</div><div class="a h" id="m4" style="left:50px;top:480px;font-size:440px">réel.</div></div>
+<div id="x4"><div class="a h" id="m5" style="left:64px;top:270px;font-size:226px">On te</div><div class="a h" id="m6" style="left:64px;top:490px;font-size:226px">spoile</div><div class="a h o" id="m7" style="left:64px;top:710px;font-size:226px">rien.</div></div>
+<div id="x5"><svg id="ar" class="a" style="left:72px;top:236px" width="150" height="230" viewBox="0 0 150 230" fill="none" stroke="#FF6A00" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"><path d="M75 214V20M18 76L75 18l57 58"/></svg>
+<div class="a h" id="m8" style="left:64px;top:510px;font-size:212px">Va le voir.</div><div class="a" id="m9" style="left:72px;top:750px;font-size:54px;font-weight:600;letter-spacing:-.02em;line-height:1.25">Il est sur le profil.<br>Touche le nom du compte, en haut.</div>
+<div class="a" id="lo" style="left:64px;top:1440px;display:flex;align-items:center;gap:26px"><img src="../../assets/rushr-favicon-512.png" width="140" height="140"><span class="h" style="font-size:92px">RUSHR</span></div></div>
+<script src="story-wave.js"></script><script>
+const $=q=>document.querySelector(q),cl=x=>Math.max(0,Math.min(1,x)),mix=(a,b,p)=>a+(b-a)*p,out=x=>1-Math.pow(1-cl(x),4);
+const word=(q,t,a,d=.3,dy=90)=>{const p=out((t-a)/d),e=$(q).style;e.opacity=t>=a?1:0;e.transform=`translateY(${(1-p)*dy}px)`};
+/* extrait pris à 24,78 s : drop à 4,5 s ; caisses claires à 5,40 / 7,21 / 9,01 / 10,81 */
+const B=60/133.16,DROP=4.5,C2=DROP+6*B,C3=DROP+10*B,V=WAVE.v,ST=WAVE.step,GAP=26,NB=58;
+$('#wv').innerHTML=Array(NB).fill('<div class="b"></div>').join('');const BR=[...document.querySelectorAll('.b')];
+window.DUR=12;window.EV={drop:DROP,c1:DROP+2*B,c2:C2,c3:C3,c4:DROP+14*B,b:B};
+window.seek=t=>{t+=1e-6;const sh=(q,v)=>$(q).style.display=v?'block':'none',or=t>=DROP&&t<C2;
+ sh('#x1',t<1.7);sh('#x2',t>=1.7&&t<3.55);sh('#x3',or);sh('#x4',t>=C2&&t<C3);sh('#x5',t>=C3);
+ $('#bg').style.background=or?'#FF6A00':'#070707';
+ word('#m2',t,1.7);
+ /* silence : la tête de lecture reste seule, l'onde du drop monte d'en bas */
+ const top=t<DROP?1160:or?1000:t<C3?1010:1010,bot=t>=C3?1370:1920,PY=t<DROP?1240:or?1420:t<C3?1420:1190,p=t/ST,f=p-Math.floor(p),k0=Math.floor(p),up=Math.ceil((PY-top)/GAP)+1;
+ $('#pl').style.top=PY-3+'px';$('#pl').style.background=or?'#fff':'#F5F5F5';
+ BR.forEach((e,i)=>{const j=i-up,k=k0+j,y=PY+(j-f)*GAP+GAP/2,s=e.style;if(k<0||y<top||y>bot||k>=V.length){s.display='none';return}s.display='block';
+  const near=Math.max(0,1-Math.abs(y-PY)/60),w=Math.max(16,V[k]*(t<DROP&&k*ST<DROP-.05?1500:980)*(1+near*.12));
+  s.width=Math.min(1030,w)+'px';s.marginLeft=-Math.min(1030,w)/2+'px';s.top=y-7.5+'px';s.opacity=Math.min(1,(y-top)/70,(bot-y)/70+.15);
+  s.background=or?(y<PY?'#0a0a0a':'rgba(10,10,10,.38)'):(y<PY?'#FF6A00':'#4a4a50')});
+ if(or){word('#m3',t,DROP,.22,160);word('#m4',t,DROP,.3,220);const u=((t-DROP)%(2*B))/.3,z=1+(t>DROP+.4?Math.max(0,1-u)*.025:0);$('#x3').style.transform=`scale(${z})`;$('#x3').style.transformOrigin='60px 600px'}
+ word('#m5',t,C2,.25);word('#m6',t,C2+B/2,.25);word('#m7',t,C2+B,.25);
+ word('#m8',t,C3,.25);word('#m9',t,C3+B,.3,40);word('#lo',t,C3+2*B,.3,40);
+ $('#ar').style.transform=`translateY(${t>=C3?Math.abs(Math.sin((t-C3)/B*Math.PI))*-26+(1-out((t-C3)/.3))*200:0}px)`;
+};
+seek(0);if(!navigator.webdriver){const z=performance.now();(function f(){seek(((performance.now()-z)/1000)%DUR);requestAnimationFrame(f)})()}
+</script></body></html>
