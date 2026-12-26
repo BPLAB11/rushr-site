@@ -48,9 +48,9 @@ const B=60/133.16,P=8.55,K=n=>P+n*B,S2=K(-12),S3=K(-2),S4=K(6),S5=K(18),S6=K(28)
 const W=window.WV||{s:{}},sv=k=>W.s[k]||Array(48).fill(.4),ic=(n,z=26,c='')=>`<svg class="i" width="${z}" height="${z}" viewBox="0 0 24 24" ${c}><path d="${IC[n]}"/></svg>`;
 const PK=[['THUNDER','THUNDER','#6E9BFF',0],['FIREWORKS','FIREWORKS','#FFC24A',0],['WATERGUN','WATER GUN','#FF6B1A',0],['CROWD','CROWD','#D45CF0',0],['COMPUTER','COMPUTER','#D92B2B',1],['ENGINE','ENGINE','#FFA23A',0],['KNIFE','KNIFE','#BFE3F7',0],['METALMORPH','METAL MORPH','#5FB3C9',0],['SHUTTER','SHUTTER','#E3C58A',0],['WHOOSH','WHOOSH','#960FDC',1]];
 /* disquette en volume : dos assombri + tranches + face */
-const disk=(n,z,id,k=9)=>`<div class="d3" id="${id}" style="width:${z}px;height:${z}px">`+Array.from({length:k},(_,i)=>`<img class="bk" src="disks-bientot/${n}.webp" style="transform:translateZ(${(i-k+1)*z*.1/k}px)">`).join('')+`<img src="disks-bientot/${n}.webp" style="transform:translateZ(${z*.012}px)"></div>`;
+const disk=(n,z,id,k=9)=>`<div class="d3" id="${id}" style="width:${z}px;height:${z}px">`+Array.from({length:k},(_,i)=>`<img class="bk" src="disks-bientot/${n}.webp" style="transform:translateZ(${(i-k+1)*z*.1/k}px)">`).join('')+`<img src="disks-bientot/${n}.webp" style="transform:translateZ(${z*.012}px)"><img src="disks-bientot/${n}-dos.webp" style="transform:translateZ(${-z*.112+z*.1/k}px) rotateY(180deg);backface-visibility:hidden"></div>`;
 const put=(id,x,y,rx,ry,rz,s=1)=>{const e=$(id),z=parseFloat(e.style.width);e.style.left=x-z/2+'px';e.style.top=y-z/2+'px';e.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale3d(${s},${s},${s})`};
-$('#hd').innerHTML=disk('THUNDER',820,'h0',14).replace('</div>','<img src="disks-bientot/THUNDER-dos.webp" style="transform:translateZ(-80px) rotateY(180deg)"></div>');$('#pd').innerHTML=PK.map((p,i)=>disk(p[0],800,'p'+i,12)).join('');
+$('#hd').innerHTML=disk('THUNDER',820,'h0',14);$('#pd').innerHTML=PK.map((p,i)=>disk(p[0],800,'p'+i,12)).join('');
 $('#ed').innerHTML=PK.map((p,i)=>disk(p[0],330,'q'+i,7)).join('');$('#fl').innerHTML=disk('THUNDER',620,'f0',12);
 const bars=(el,v,x,y,w,h,p,c1,c2,n=v.length)=>{const g=w/n;if(el.childElementCount!=n)el.innerHTML=Array(n).fill('<div class="br"></div>').join('');for(let i=0;i<n;i++){const s=el.children[i].style,a=Math.max(g*.5,(v[Math.floor(i*v.length/n)]||0)*h);s.left=x+i*g+'px';s.width=g*.62+'px';s.height=a+'px';s.top=y-a/2+'px';s.background=i/n<p?c1:c2}};
 /* Sound Banks */
@@ -79,7 +79,7 @@ window.DUR=25;window.EV={b:B,hit:HIT,s2:S2,s3:S3,p:P,s4:S4,s5:S5,s6:S6,play:PLAY
 const cur=(t,k)=>{let i=0;while(i<k.length-2&&t>=k[i+1][0])i++;const[a,x,y]=k[i],[b,X,Y]=k[i+1],p=io((t-a)/(b-a));return[mix(x,X,p),mix(y,Y,p)]};
 window.seek=t=>{const cov=t<0;if(cov)t=1.09;t+=1e-6;const sh=(q,v)=>$(q).style.display=v?'block':'none';
  sh('#s1',t<S2);sh('#s2',t>=S2&&t<S3);sh('#s3',t>=S3&&t<S4);sh('#s4',t>=S4&&t<S6);sh('#s6',t>=S6);
- if(t<S2){const f=cl(t/HIT),u=t-HIT,sk=u>0&&u<.3?Math.sin(u*75)*20*(1-u/.3):0,sp=out((t-K(-16.5))/1.1)*360;
+ if(t<S2){const f=cl(t/HIT),u=t-HIT,sk=u>0&&u<.3?Math.sin(u*75)*20*(1-u/.3):0,sp=out((t-K(-16.5))/.45)*194+out((t-K(-14))/.6)*166;
   put('#h0',540,mix(700,1230,f*f)+(u>0?-Math.abs(Math.sin(u*9))*70*Math.exp(-u*5):0),mix(60,-4,f)+(u>0?Math.sin(t*2)*3:0),mix(-150,-14,f)+(u>0?Math.sin(t*2.4)*7:0)+sp,mix(-40,-5,f),mix(.75,1,f));
   $('#s1').style.transform=`translate(${sk*.5}px,${sk}px)`;word('#a1',t,-1);word('#a2',t,HIT);word('#a3',t,HIT+B)}
  if(t>=S2&&t<S3){const q=(t-S2)/B,i=Math.min(9,Math.floor(q+1e-4)),u=(q-i)*B,p=PK[i];$('#s2').style.background=p[2];$('#s2').style.color=p[3]?'#fff':'#0B0F14';PK.forEach((_,j)=>$('#p'+j).style.display=j==i?'block':'none');

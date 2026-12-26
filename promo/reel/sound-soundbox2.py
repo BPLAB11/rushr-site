@@ -63,7 +63,7 @@ t = T(1.1); bruit = norm(noise(1.1))*.8; filtre = whoosh(1.1, B, 200, 5000, 2, .
 fin = filtre.copy(); fin += wet[:len(fin)]*.55; fin = norm(fin); fin2 = verb(fin, .8, .3)
 S = {'thun': thun, 'eng': eng, 'cine': cine, 'imp': imp, 'noise': bruit, 'filt': filtre, 'wet': wet, 'mixs': fin, 'cine2': fin2[:int(1.4*SR)]}
 # 0-3 s : la disquette tombe
-put(0, fast, .4); put(ev['hit'], boom(), 1); put(ev['hit'], clac, .9); put(ev['hit'], thun, .8); put(ev['hit']+B, key(), .9); put(ev['p']-16.5*B, whoosh(.9, .35, 300, 5000, 1.5, .2), .5)
+put(0, fast, .4); put(ev['hit'], boom(), 1); put(ev['hit'], clac, .9); put(ev['hit'], thun, .8); put(ev['hit']+B, key(), .9); put(ev['p']-16.5*B, whoosh(.5, .15, 500, 6000, 1.5, .1), .55); put(ev['p']-14*B, whoosh(.5, .15, 500, 6000, 1.5, .1), .55)
 # défilé : un univers par temps
 for i, (x, g) in enumerate(zip((thun, fw, gun, crowd, comp, eng_s, kn, mm, shut, cine), (1.1, 1.1, .8, .9, 1, 1, .8, .9, 1, 1))): put(ev['s2']+i*B, x, g, (-.25, .25)[i % 2]); put(ev['s2']+i*B, boom(.4), .4)
 # installation
