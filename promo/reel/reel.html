@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Rushr — Réel « Remet de l’ordre »</title>
+<!-- Réel 1080x1920, 25 s. window.seek(t) dessine l'image à t secondes. Ouvrir la page = lecture en boucle.
+     Rendu MP4 : node promo/reel/render.cjs -->
+<style>
+@font-face{font-family:Inter;font-weight:100 900;src:url(../../assets/fonts/inter-latin.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Inter,sans-serif;color:#F5F5F5;-webkit-font-smoothing:antialiased}
+.s{position:absolute;inset:0;overflow:hidden;background:#070707}
+.a{position:absolute;will-change:transform}
+.h{font-weight:800;letter-spacing:-.04em;line-height:.98;white-space:nowrap}
+.o{color:#FF6A00}
+.clip{position:absolute;border-radius:26px;background:#141416;border:2px solid #303034;padding:14px;box-shadow:0 24px 50px rgba(0,0,0,.6)}
+.clip svg{display:block;width:100%;border-radius:16px}
+.clip b{display:block;font-weight:700;letter-spacing:-.01em}
+.key{position:absolute;border-radius:34px;background:#0c0c0e}
+.key .cap{position:absolute;left:0;right:0;top:0;border-radius:34px;background:#222226;border:2px solid #3c3c42}
+.key .n{position:absolute;left:28px;top:16px;font-weight:800;font-size:64px;letter-spacing:-.03em}
+.key .l{position:absolute;left:30px;bottom:20px;font-weight:700;font-size:27px}
+.key .c{position:absolute;right:26px;top:26px;font-weight:700;font-size:40px;font-variant-numeric:tabular-nums}
+.row{position:absolute;display:flex;align-items:center;gap:24px;font-weight:600;font-size:46px;letter-spacing:-.01em;white-space:nowrap}
+.row img{width:58px;height:58px;object-fit:contain}
+.row span{font-weight:700;font-variant-numeric:tabular-nums;font-size:40px}
+.f{position:absolute;left:0;right:0;height:92px;padding:0 34px;display:flex;align-items:center;gap:24px;font-size:39px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;border-bottom:1px solid #242428}
+.f svg{width:92px;height:55px;border-radius:7px;flex:none}
+.win{position:absolute;overflow:hidden;border-radius:40px;background:#0f0f11;border:2px solid #38383d}
+.g{position:absolute;width:304px;height:196px;border-radius:22px;overflow:hidden;background:#141416}
+.g svg{width:304px;height:196px;display:block}
+.g .sel{position:absolute;inset:0;border-radius:22px;border:9px solid #FF6A00}
+.g .tag{position:absolute;left:18px;bottom:18px;font-size:28px;font-weight:800;border-radius:11px;padding:5px 14px;color:#0a0a0a}
+.k{position:absolute;width:180px;height:122px;border-radius:24px;background:#0a0a0b}
+.k .cap{position:absolute;inset:0 0 10px;border-radius:24px;background:#222226;border:2px solid #3c3c42}
+.k .n{position:absolute;left:18px;top:8px;font-size:48px;font-weight:800;letter-spacing:-.03em}
+.k .l{position:absolute;left:18px;bottom:12px;font-size:23px;font-weight:800}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1d4e"/><stop offset="1" stop-color="#e2585a"/></linearGradient>
+<linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2547"/><stop offset="1" stop-color="#7d4a68"/></linearGradient>
+</defs></svg>
+<div class="s" id="s1"></div><div class="s" id="s3" style="background:#FF6A00;color:#0a0a0a"></div><div class="s" id="s4"></div><div class="s" id="s5"></div><div class="s" id="s6"></div>
+<script>
+const $=q=>document.querySelector(q),cl=x=>Math.max(0,Math.min(1,x)),mix=(a,b,p)=>a+(b-a)*p;
+const out=x=>1-Math.pow(1-cl(x),4),inn=x=>Math.pow(cl(x),3),io=x=>{x=cl(x);return x<.5?8*x**4:1-Math.pow(-2*x+2,4)/2};
+const pop=x=>{x=cl(x);const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+/* vignettes, dans le style des clips d'exemple de l'app */
+const V=(c)=>`<svg viewBox="0 0 320 190">${c}</svg>`;
+let city='';for(let i=0;i<13;i++){const h=50+((i*53)%80);city+=`<rect x="${i*25}" y="${190-h}" width="23" height="${h}" fill="#10121f"/>`;for(let k=0;k<h/16-1;k++)if((i+k)%3)city+=`<rect x="${i*25+5+(k%2)*8}" y="${198-h+k*15}" width="4" height="6" fill="#f3cf7a"/>`}
+let trees='';for(let i=0;i<14;i++){const h=60+((i*47)%80);trees+=`<path d="M${i*25-14} 190 L${i*25+4} ${190-h} L${i*25+22} 190Z" fill="${i%2?'#1f4a30':'#2f6b45'}"/>`}
+const T={
+ road:V(`<rect width="320" height="190" fill="#5b9be0"/><ellipse cx="80" cy="42" rx="46" ry="11" fill="#c3dbf3"/><ellipse cx="210" cy="28" rx="56" ry="13" fill="#c3dbf3"/><path d="M0 110Q160 78 320 86V190H0Z" fill="#5f9e52"/><path d="M0 138Q160 104 320 118V190H0Z" fill="#417a39"/><path d="M166 106h10l44 84h-84z" fill="#8c9096"/><path d="M170 122h3v14h-3zM170 148h4v18h-4z" fill="#eee3c0"/>`),
+ sun:V(`<rect width="320" height="190" fill="url(#gs)"/><circle cx="210" cy="118" r="58" fill="#f3a06a" opacity=".45"/><circle cx="210" cy="118" r="40" fill="#ffdf95"/><path d="M0 134Q160 104 320 124V190H0Z" fill="#41205a"/><path d="M0 156Q160 140 320 150V190H0Z" fill="#26133f"/>`),
+ man:V(`<rect width="320" height="190" fill="#38302c"/><rect y="130" width="320" height="60" fill="#17171b"/><circle cx="62" cy="54" r="28" fill="#8a6430"/><circle cx="262" cy="42" r="16" fill="#5e4735"/><path d="M116 190q4-62 44-62t44 62z" fill="#2d3c5e"/><rect x="151" y="104" width="18" height="28" fill="#d99a78"/><ellipse cx="160" cy="92" rx="23" ry="26" fill="#e2a987"/><path d="M137 84q0-24 23-24t23 24q-23-10-46 0z" fill="#33241d"/>`),
+ wood:V(`<rect width="320" height="190" fill="#9ac7a0"/>${trees}`),
+ stage:V(`<rect width="320" height="190" fill="#160a26"/><path d="M50 0L10 190H100Z" fill="#7a2ba8" opacity=".75"/><path d="M160 0L112 190H212Z" fill="#d0713a" opacity=".7"/><path d="M270 0L222 190H312Z" fill="#3154b8" opacity=".75"/><path d="M0 172q20-22 40 0 20-22 40 0 20-22 40 0 20-22 40 0 20-22 40 0 20-22 40 0 20-22 40 0 20-22 40 0V190H0Z" fill="#050308"/>`),
+ city:V(`<rect width="320" height="190" fill="url(#gc)"/>${city}`)};
+const CAT=[['1','CEREMONY','#B45CFF'],['2','COCKTAIL','#FF55C8'],['3','SPEECHES','#22C6E0'],['4','DANCE','#FFAE2B'],['5','BROLL','#9BE03F'],['6','DRONE','#3398FF'],['Suppr','REJECT','#FF4242']];
+const name=i=>'C'+String(12+i).padStart(4,'0')+'.MP4';
+const word=(el,t,a,d=.32,dy=70)=>{const p=out((t-a)/d);el.style.opacity=t>=a?1:0;el.style.transform=`translateY(${(1-p)*dy}px) scale(${mix(1.12,1,p)})`};
+
+/* ---- plans 1 et 2 (0-5 s) : le dossier en vrac */
+const FN=['C0012_A7S3(3).MP4','DJI_20261024143522_0047_D.MP4','GX010482.MP4','A001C013_261024_R1VX.mov','MVI_8841.MOV','Sans titre 4 (copie).mov','GH019920.LRV','C0012_A7S3(4).MP4','DJI_20261024143907_0051_D.MP4','A001C014_261024_R1VX.mov','IMG_0097 2.MOV','clip_final_ok_v2.mp4','GX020482.MP4','C0013_A7S3.MP4','00047.MTS','PXL_20261024_161233.mp4','A002C001_261024_R1VX.mov','MVI_8841(1).MOV'];
+const TK=Object.keys(T);
+$('#s1').innerHTML=`<div class="win" id="fw" style="left:60px;top:690px;width:960px;height:880px"><div id="fl" class="a" style="left:0;top:0;width:960px;transform-origin:0 0">`+
+ Array.from({length:90},(_,i)=>`<div class="f" style="top:${i*92}px">${T[TK[(i*7+(i>>2))%6]].replace('<svg','<svg preserveAspectRatio="xMidYMid slice"')}${FN[(i*5+(i>>3))%18]}</div>`).join('')+`</div></div>
+<div id="q1"><div class="a h" style="left:64px;top:258px;font-size:112px;line-height:1.08">Combien d’heures<br>tu perds à trier<br><span class="o">tes rushes ?</span></div></div>
+<div class="a h" id="q2" style="left:64px;top:258px;font-size:98px;line-height:1.08">Avant le montage,<br>c’est souvent</div><div class="a h o" id="q3" style="left:58px;top:462px;font-size:196px">le chaos.</div>`;
+/* ---- plan 3 (5-9 s) : la structure en un clic */
+$('#s3').innerHTML=`<div class="a h" id="a1" style="left:62px;top:252px;font-size:212px">RUSHR</div><div class="a h" id="a2" style="left:68px;top:466px;font-size:110px">remet de l’ordre.</div>
+<div class="win" id="w3" style="left:60px;top:650px;width:960px;height:900px;border-color:#0a0a0a;background:#000"><img id="i3" src="../../assets/rushr-structure-shot.png" style="position:absolute;width:2400px;transform-origin:0 0"><div class="a" id="b3" style="border-radius:26px;border:8px solid #fff"></div>${cur('c3')}</div>`;
+/* ---- plan 4 (9-16 s) : aperçu puis tags au clavier, en multi-sélection */
+const KEYS=[...CAT.slice(0,6),['7'],['8'],['9'],CAT[6]];
+/* [clips sélectionnés], touche, heure de la frappe — 0 à 11 : première page, 12 à 19 : seconde */
+const G=[[[0,1,2],0,11.75],[[3,4,5,7],4,12.5],[[6,9],3,13],[[8,11],5,13.5],[[10],6,14],[[12,13,14],1,14.75],[[15,16],2,15.125],[[17,18],0,15.375],[[19],5,15.625]];
+const SEL=[];G.forEach((g,gi)=>g[0].forEach((c,i)=>SEL.push({c,g:gi,at:gi<5?g[2]-.125*(g[0].length-i)-.125:g[2]-.2})));
+window.GT=G.map(g=>g[2]);window.ST=SEL.map(x=>x.at);
+const IMG=['man','man','man','sun','wood','sun','stage','wood','road','stage','city','road','city','stage','city','man','man','man','man','road'];
+const PV=['man','road','stage','sun'];
+$('#s4').innerHTML=`<div class="a h" id="t1" style="left:64px;top:252px;font-size:106px">Un tag au clavier.</div><div class="a h o" id="t2" style="left:64px;top:362px;font-size:106px">C’est tout.</div>
+<div id="pv">${PV.map((k,i)=>`<div class="a pv" style="left:60px;top:520px;width:960px;height:570px;border-radius:36px;overflow:hidden">${T[k].replace('<svg','<svg width="960" height="570"')}</div>`).join('')}
+<div class="a" style="left:60px;top:1150px;width:960px;height:14px;border-radius:7px;background:#3a3a3f"></div><div class="a" id="pb" style="left:60px;top:1150px;height:14px;border-radius:7px;background:#FF6A00"></div><div class="a" id="ph" style="top:1130px;width:16px;height:54px;border-radius:8px;background:#fff"></div>
+<div class="a" id="pn" style="left:62px;top:1196px;font-size:42px;font-weight:700"></div></div>
+<div class="a" id="gw" style="left:60px;top:500px;width:960px;height:830px;overflow:hidden"><div id="gd">`+IMG.map((k,i)=>`<div class="g" style="left:${(i%3)*328}px;top:${Math.floor(i/3)*208}px">${T[k].replace('<svg','<svg preserveAspectRatio="xMidYMid slice"')}<div class="sel"></div><div class="tag"></div></div>`).join('')+`</div></div>`+
+KEYS.map((k,i)=>`<div class="k" style="left:${60+(i%5)*195}px;top:${1338+Math.floor(i/5)*132}px"><div class="cap"><div class="n" ${i==9?'style="font-size:36px;top:14px"':''}>${k[0]}</div><div class="l" style="color:${k[2]||'#777'}">${k[1]||''}</div></div></div>`).join('');
+const CG=[...document.querySelectorAll('.g')],CK=[...document.querySelectorAll('.k')],CP=[...document.querySelectorAll('.pv')];
+/* ---- plan 5 (16-20 s) : Prepare, puis l'arborescence */
+const N=CAT.map((_,i)=>G.filter(g=>g[1]==i).reduce((a,g)=>a+g[0].length,0)),fo='../../assets/rushr-ui/folder-open.webp',fc='../../assets/rushr-ui/folder-close.webp';
+const TR=[[0,fo,'Dupont_Wedding'],[1,fo,'RUSHES'],...[0,1,2,3,4,5].map(i=>[2,fc,CAT[i][1],N[i],CAT[i][2]]),[1,fc,'REJECTS',N[6],CAT[6][2]]];
+$('#s5').innerHTML=`<div class="win" id="w5" style="left:60px;top:290px;width:960px;height:1240px;background:#000"><img id="i5" src="../../assets/rushr-app-shot.png" style="position:absolute;width:2400px;transform-origin:0 0"><div class="a" id="b5" style="border-radius:30px;border:9px solid #fff"></div>${cur('c5')}</div>
+<div id="tree"><div class="a h" id="r1" style="left:64px;top:252px;font-size:186px">Prêt à</div><div class="a h o" id="r2" style="left:64px;top:432px;font-size:186px">monter.</div>`+
+TR.map((r,i)=>`<div class="row" style="left:${70+r[0]*66}px;top:${694+i*92}px"><img src="${r[1]}">${r[2]}${r[3]?`<span style="color:${r[4]}">${r[3]} clip${r[3]>1?'s':''}</span>`:''}</div>`).join('')+`</div>`;
+const R5=[...document.querySelectorAll('#s5 .row')];
+/* ---- plan 6 (20-25 s) : appel à l'action */
+$('#s6').innerHTML=`<img class="a" id="lg" src="../../assets/rushr-favicon-512.png" style="left:340px;top:280px;width:400px"><div class="a h" id="e0" style="left:0;width:1080px;text-align:center;top:690px;font-size:150px">RUSHR</div>
+<div class="a h" id="e1" style="left:0;width:1080px;text-align:center;top:890px;font-size:146px">Beta gratuite.</div>
+<div class="a" id="e2" style="left:110px;width:860px;height:196px;top:1080px;border-radius:52px;background:#FF6A00;color:#0a0a0a;display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:120px">Lien en bio.</span></div>
+<div class="a" id="e3" style="left:0;width:1080px;text-align:center;top:1340px;font-size:46px;font-weight:700">thebackpacklab.com/rushr</div>
+<div class="a" id="e4" style="left:0;width:1080px;text-align:center;top:1412px;font-size:36px;font-weight:500;color:#A8A8AE">Windows · macOS (Apple Silicon)</div>`;
+
+function cur(id){return `<svg id="${id}" class="a" width="100" height="100" viewBox="0 0 24 24"><path d="M5 2l14 11-6.5.8L16 21l-3 1.300-3.400-7.200L5 19z" fill="#fff" stroke="#000" stroke-width="1.300" stroke-linejoin="round"/></svg>`}
+/* caméra dans une capture : clés [t, x, y, échelle] ; r = bouton [x,y,l,h] en px de la capture ; clic à tc */
+function cam(t,ks,img,box,curEl,r,tc){let a=ks[0],b=a;for(let i=0;i<ks.length;i++)if(t>=ks[i][0]){a=ks[i];b=ks[i+1]||a}
+ const p=a==b?0:io((t-a[0])/(b[0]-a[0])),x=mix(a[1],b[1],p),y=mix(a[2],b[2],p),z=Math.exp(mix(Math.log(a[3]),Math.log(b[3]),p));
+ $(img).style.transform=`scale(${z}) translate(${-x}px,${-y}px)`;
+ const u=t-tc,g=u>=0?out(u/.3):0,B=$(box).style;B.display=u>=0&&u<.3?'block':'none';B.left=(r[0]-x)*z-g*26+'px';B.top=(r[1]-y)*z-g*26+'px';B.width=r[2]*z+g*52+'px';B.height=r[3]*z+g*52+'px';B.opacity=1-g;
+ const m=out((t-tc+.8)/.65),d=u<-.05?0:u<0?1+u/.05:1-out(u/.2),C=$(curEl).style;C.left=(r[0]+r[2]*.66-x)*z+(1-m)*300+'px';C.top=(r[1]+r[3]*.5-y)*z+(1-m)*420+'px';C.transform=`scale(${1-d*.22})`;C.opacity=u>.45?1-cl((u-.45)/.15):cl((t-tc+.8)/.1)}
+window.DUR=25;
+window.seek=t=>{
+ const sh=(q,v)=>$(q).style.display=v?'block':'none';
+ sh('#s1',t<5);sh('#s3',t>=5&&t<9);sh('#s4',t>=9&&t<16);sh('#s5',t>=16&&t<20);sh('#s6',t>=20);
+ if(t<5){
+  sh('#q1',t<2);sh('#q2',t>=2);sh('#q3',t>=2);word($('#q2'),t,2,.28);word($('#q3'),t,2.5,.28);
+  /* défilement de plus en plus rapide, puis trois zooms secs sur les noms */
+  let y=t<2?t*150:300+(t-2)*900+Math.pow(cl((t-2)/1.5),2)*2600,z=1,x=0;
+  if(t>=3.5){const k=Math.min(2,Math.floor((t-3.5)/.5)),u=t-3.5-k*.5;z=[1.7,2.5,3.5][k]*(1+u*.12);x=[120,125,125][k];y=[3680,4508,5336][k]+u*40}
+  $('#fl').style.transform=`scale(${z}) translate(${-x}px,${-y}px)`;
+  const j=t>=3.5?Math.max(0,1-((t-3.5)%.5)/.14)*14:0;$('#fw').style.transform=`translate(${Math.sin(t*90)*j}px,${Math.cos(t*77)*j}px)`;
+ }else if(t<9){
+  word($('#a1'),t,5,.3,110);word($('#a2'),t,5.25,.3);
+  $('#w3').style.transform=`translateY(${(1-out((t-5.6)/.45))*1300}px)`;
+  cam(t,[[5,205,60,.94],[6.1,205,60,.94],[6.75,225,560,1.36],[7.3,225,560,1.36],[8.05,1010,292,1.6]],'#i3','#b3','#c3',[251,820,607,74],7);
+ }else if(t<16){
+  word($('#t1'),t,9,.3);word($('#t2'),t,11.75,.25);
+  const pv=t<11;sh('#pv',pv);sh('#gw',!pv);
+  if(pv){const k=Math.min(3,Math.floor((t-9)/.5)),u=(t-9)-k*.5;CP.forEach((e,i)=>{e.style.display=i==k||(i==k-1&&u<.18)?'block':'none';const p=out(u/.18);e.style.transform=`translateX(${i==k?(1-(k?p:1))*980:-p*980}px)`;e.firstChild.style.transform=`scale(${1.03+u*.12})`});
+   const w=960*([.2,.45,.1,.6][k]+u*.5);$('#pb').style.width=w+'px';$('#ph').style.left=52+w+'px';$('#pn').textContent=name(k*3)}
+  else{const s=io((t-14.1)/.35);$('#gd').style.transform=`translateY(${-s*832}px)`;
+   CG.forEach((e,i)=>{const S=SEL.find(x=>x.c==i),g=G[S.g],on=t>=S.at,tg=t>=g[2],L=CAT[g[1]],en=pop((t-11-(i%12)*.012)/.3);
+    e.style.transform=`scale(${(i<12?mix(.6,1,en):1)*(on&&!tg?.95:1)*(tg?1+.07*(1-out((t-g[2])/.25)):1)})`;
+    const [,q,a]=e.children;q.style.display=on&&t<g[2]+.18?'block':'none';a.style.display=tg?'block':'none';a.style.background=L[2];a.textContent=L[1];a.style.transformOrigin='0 100%';a.style.transform=`scale(${mix(1.9,1,out((t-g[2])/.16))})`})}
+  CK.forEach((e,i)=>{const ci=i<6?i:i==9?6:-1;let d=0,gl=0;G.forEach(g=>{if(g[1]==ci){const u=t-g[2];if(u>-.04){d=Math.max(d,u<0?1+u/.04:1-out((u-.03)/.16));if(u>=0)gl=Math.max(gl,1-cl((u-.08)/.3))}}});
+   e.style.transform=`translateY(${(1-pop((t-9-i*.025)/.35))*600}px)`;const c=e.firstChild;c.style.transform=`translateY(${d*9}px)`;const col=KEYS[i][2]||'#888';
+   c.style.background=gl?`color-mix(in srgb,${col} ${gl*100}%,#222226)`:'#222226';c.children[0].style.color=gl>.4?'#0a0a0a':'';c.children[1].style.color=gl>.4?'#0a0a0a':col});
+ }else if(t<20){
+  sh('#w5',t<17.5);sh('#tree',t>=17.5);
+  if(t<17.5){$('#w5').style.transform=`translateY(${(1-out((t-16)/.35))*400}px)`;cam(t,[[16,600,0,.76],[16.2,600,0,.76],[16.85,1640,440,1.26]],'#i5','#b5','#c5',[1693,1281,523,54],17)}
+  else{word($('#r1'),t,17.5,.28);word($('#r2'),t,17.75,.28);R5.forEach((e,i)=>{const a=17.75+i*.125,p=out((t-a)/.25);e.style.opacity=t>=a?1:0;e.style.transform=`translateX(${(1-p)*-90}px)`})}
+ }else{
+  const p=pop((t-20)/.45);$('#lg').style.transform=`scale(${mix(.4,1,p)}) rotate(${(1-p)*-14}deg)`;
+  word($('#e0'),t,20.25,.28);word($('#e1'),t,20.5,.28);word($('#e3'),t,21.5,.3,30);word($('#e4'),t,21.5,.3,30);
+  const b=pop((t-21)/.35),pu=t>22?Math.max(0,1-((t-22)%.5)/.3)*.04:0;$('#e2').style.opacity=t>=21?1:0;$('#e2').style.transform=`scale(${mix(.7,1,b)+pu})`;
+ }
+};
+seek(0);
+if(!navigator.webdriver){const z=performance.now();(function f(){seek(((performance.now()-z)/1000)%DUR);requestAnimationFrame(f)})()}
+</script></body></html>
